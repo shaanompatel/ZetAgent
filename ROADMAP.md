@@ -11,12 +11,12 @@
 
 ### M1 — Written spec ⬜
 Produce `docs/spec.md`: file formats, frontmatter schemas (zettels, literature notes, structure notes, brain files), link-type definitions and justification format, folder layout, naming conventions, ingestion procedure, search-before-create procedure.
-- ⬜ Propose dedup/search strategy (design doc §6.4 — flagged "decide first"); get user sign-off
-- ⬜ Spec the title-naming convention (most load-bearing piece for grep-based dedup)
-- ⬜ Spec the controlled `concepts:` vocabulary: canonical `concepts.md`, frontmatter field, vocabulary hygiene rules (design doc §5.2)
-- ⬜ Spec link directionality: one-way at newer note; traversal-must-read-backlinks mandate; contradiction-backlink materialization in gardening (design doc §5.2)
-- ⬜ Spec task-time capture: brain-side inbox → promotion via consolidation; add the duty to the consolidation spec (design doc §5.4)
-- ⬜ Draft spec
+- ✅ Propose dedup/search strategy (design doc §6.4 — flagged "decide first"); user signed off 2026-06-12 (Decision #10)
+- ✅ Spec the title-naming convention (spec §2.1)
+- ✅ Spec the controlled `concepts:` vocabulary (spec §4)
+- ✅ Spec link directionality (spec §5.2)
+- ✅ Spec task-time capture: `brain/inbox.md` → consolidation drain duty (spec §6.3)
+- ✅ Draft spec (`docs/spec.md` v0.1)
 - ⬜ Validate by manually role-playing ingestion of ONE corpus document end-to-end (no code); record findings
 - ⬜ Revise spec from role-play findings; user review
 - **Exit criteria:** user-approved spec; role-play produced plausible literature notes, zettels, and justified links
@@ -69,6 +69,7 @@ Pipeline: read → literature notes → zettels → link pass. Built against the
 | 7 | Controlled `concepts:` vocabulary in canonical `concepts.md`; pre-committed embedding-index trigger (dup-rate threshold) | design doc §5.2, §6.4 | 2026-06-12 |
 | 8 | Compounding curve is the headline eval metric; agentic-RAG matched-budget baseline added; cost-per-query reported | design doc §6.1, §7 | 2026-06-12 |
 | 9 | Tier-1 cap: ~100 lines, eviction by demotion to tier 2 (oldest-untouched first) | design doc §4.3 | 2026-06-12 |
+| 10 | Dedup strategy: layered grep (claim-as-filename + concepts.md alias index + fixed 4-step search-before-create + pre-committed embedding trigger); no embedding index or claim registry at start | spec §2.1, §4, §6.1 | 2026-06-12 |
 
 ## Open questions for the user
 
