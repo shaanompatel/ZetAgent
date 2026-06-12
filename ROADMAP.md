@@ -17,8 +17,9 @@ Produce `docs/spec.md`: file formats, frontmatter schemas (zettels, literature n
 - ✅ Spec link directionality (spec §5.2)
 - ✅ Spec task-time capture: `brain/inbox.md` → consolidation drain duty (spec §6.3)
 - ✅ Draft spec (`docs/spec.md` v0.1)
-- ⬜ Validate by manually role-playing ingestion of ONE corpus document end-to-end (no code); record findings
-- ⬜ Revise spec from role-play findings; user review
+- ✅ Validate by manually role-playing ingestion of ONE corpus document end-to-end (no code); findings in `docs/m1-roleplay/findings.md` (artifacts: `docs/m1-roleplay/`)
+- ✅ Revise spec from role-play findings (v0.2: F1–F4 → §6.2, §5.3, §3, §4)
+- ⬜ User review of spec v0.2 ← **awaiting user**
 - **Exit criteria:** user-approved spec; role-play produced plausible literature notes, zettels, and justified links
 
 ### M2 — Single-document ingestion + evaluation harness ⬜
@@ -80,3 +81,5 @@ Pipeline: read → literature notes → zettels → link pass. Built against the
 ## Session log
 
 (append entries here: date, what was done, what changed, next step)
+
+- **2026-06-12** — Repo initialized (corpus/ gitignored by default per CLAUDE.md; user added 5-paper corpus: attention, mamba ×2, gdn, nemotron). Dedup strategy proposed and signed off (Decision #10). Spec v0.1 drafted (`docs/spec.md`). Role-play ingestion of attention-is-all-you-need.pdf completed by hand: 29 literature notes, 11 concepts, 8 zettels, 6 typed links; all artifacts in `docs/m1-roleplay/`, findings F1–F7 in `docs/m1-roleplay/findings.md`. Spec revised to v0.2 (dependency-ordered pass 2, no-forced-links rule, block-ID insertion semantics, concept admission bar). **Next:** user reviews spec v0.2 + role-play artifacts → M1 exit; then M2 (ingestion pipeline + eval harness). Note: stray `corpus/.claude/settings.local.json` came with the corpus copy; harmless, gitignored.

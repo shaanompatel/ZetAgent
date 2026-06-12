@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.1, M1 draft)
+# Spec — Zettelkasten Knowledge Agent (v0.2, M1 — revised after role-play validation)
 
 Operational specification for file formats, naming, procedures, and disciplines.
 The design doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on rationale;
@@ -131,7 +131,9 @@ Rules:
   The anchor must point at a span that actually supports the note
   (this is what anchor-to-span verification checks in M2).
 - **Block IDs:** `^<docabbrev>-<seq>` (e.g. `^aiayn-07`), stable forever — zettels link to them.
-  Never renumber.
+  Never renumber. IDs are assigned in *creation* order: if a missed note is later inserted
+  mid-document, it takes the next unused number, so IDs may appear non-monotonic in the file.
+  That is correct; renumbering to restore order is forbidden.
 - **Quotes:** allowed here only, sparingly, as markdown blockquotes — used when exact wording
   matters, never as a substitute for restating.
 
@@ -161,6 +163,9 @@ Rules:
   concept as a new entry is the vocabulary failure mode.
 - Aliases exist to serve grep: when a document uses different words for a known concept,
   add the document's term to the alias list (a cheap, append-only edit).
+- **Admission bar:** a new concept must plausibly be carried by **two or more zettels**
+  across the corpus; otherwise tag with the nearest more-general existing concept.
+  (Narrow one-off concepts are vocabulary rot in seed form.)
 - **Hygiene (gardening duty, §7):** merge synonymous entries (re-tagging affected zettels);
   prune concepts no zettel uses; flag entries whose definitions have drifted from how
   zettels actually use them. Vocabulary size should grow sublinearly with documents —
@@ -198,6 +203,11 @@ without naming the common mechanism fails review.
 Every link must survive two questions: *would a reader of A genuinely want B?* and
 *does the justification say something specific?* Justifications like "related to" or
 "also discusses" fail. No bare links anywhere in the kasten.
+
+**No link beats a forced link.** The relation vocabulary is deliberately incomplete:
+in particular there is no "sibling"/"related" relation for claims that merely co-inhabit
+a topic or argument. That co-membership is the job of structure notes (§6.4), discovered
+later — not of a stretched `parallels` written at ingestion time.
 
 ## 6. Procedures
 
@@ -240,7 +250,11 @@ the reading strategy.)
    not coverage. Many literature notes yield no zettel; that is correct behavior, since
    the kasten is a connection layer, not a replacement for sources (design doc §6.2).
 2. **For each candidate:** run search-before-create (§6.1) → on link/extend/create, write
-   the zettel (§2.2) with Sources pointing at its literature blocks.
+   the zettel (§2.2) with Sources pointing at its literature blocks. Process candidates in
+   **dependency order** — general claims before their instances/refinements — so links can
+   always be written at the newer note. Zettels created earlier in the same batch are
+   first-class search and link targets (this is what makes search-before-create meaningful
+   on the first document, when the rest of the kasten is empty).
 3. **Link pass (the emphasis).** For each newly created zettel, search for link targets
    beyond those found in step 2: tag-overlap grep, title grep, and reading the brain's
    cluster observations. Write typed, justified links at the new note. Budget: read up to
