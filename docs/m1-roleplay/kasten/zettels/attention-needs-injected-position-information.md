@@ -2,7 +2,7 @@
 type: zettel
 concepts: [positional-encoding, attention, recurrence]
 created: 2026-06-12
-contradicted-by: []
+kind: distilled
 ---
 
 # Attention needs injected position information
@@ -20,6 +20,7 @@ given into a representation choice.
 
 - extends [[attention-is-a-soft-key-value-lookup]] — permutation-invariance is a direct consequence of retrieval by content rather than by position.
 - extends [[attention-removes-the-sequential-bottleneck-of-recurrence]] — names a cost of removing recurrence: the order information recurrence provided for free must now be supplied explicitly.
+- extended-by [[removing-recurrence-makes-sequence-order-a-learned-choice]] — that note generalizes explicit position-injection into the broader claim that order has become a tunable design variable.
 
 ## Sources
 

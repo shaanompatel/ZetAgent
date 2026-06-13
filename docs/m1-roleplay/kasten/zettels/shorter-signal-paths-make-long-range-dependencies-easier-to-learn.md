@@ -2,7 +2,7 @@
 type: zettel
 concepts: [path-length, long-range-dependencies]
 created: 2026-06-12
-contradicted-by: []
+kind: reframing
 ---
 
 # Shorter signal paths make long-range dependencies easier to learn
@@ -16,6 +16,9 @@ it is an architectural claim, not a claim about any one mechanism: any design
 that shortens position-to-position paths should help with long-range structure.
 
 ## Links
+
+- prerequisite-for [[self-attention-connects-all-positions-in-constant-hops]] — that note's constant-hop result only carries significance given this learnability principle.
+- extended-by [[comparing-sequence-layers-needs-three-independent-axes]] — that note promotes this single principle into a three-axis comparison frame.
 
 ## Sources
 

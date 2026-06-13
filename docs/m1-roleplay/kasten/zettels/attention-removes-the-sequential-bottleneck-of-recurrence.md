@@ -2,7 +2,7 @@
 type: zettel
 concepts: [attention, recurrence, parallelization]
 created: 2026-06-12
-contradicted-by: []
+kind: distilled
 ---
 
 # Attention removes the sequential bottleneck of recurrence
@@ -19,6 +19,9 @@ entirely, and the resulting model still reached translation state of the art at
 a fraction of prior training cost.
 
 ## Links
+
+- extended-by [[attention-cost-scales-quadratically-with-sequence-length]] — that note names the price of this parallelism win: sequential cost was traded for quadratic total cost.
+- extended-by [[attention-needs-injected-position-information]] — that note adds a further cost of removing recurrence: word order, previously implicit, must now be supplied explicitly.
 
 ## Sources
 

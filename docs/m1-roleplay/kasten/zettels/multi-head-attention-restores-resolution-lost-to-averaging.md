@@ -2,7 +2,7 @@
 type: zettel
 concepts: [multi-head-attention, attention]
 created: 2026-06-12
-contradicted-by: []
+kind: distilled
 ---
 
 # Multi-head attention restores resolution lost to averaging

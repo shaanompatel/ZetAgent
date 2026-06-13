@@ -1,0 +1,181 @@
+# Spec — Zettels
+
+A zettel is the kasten's unit of world-knowledge: **one atomic claim, in the agent's own
+words, that the agent is willing to assert, source, and link.** Quote-free, always. This file
+is the most important in the spec — most failure modes are zettels that are too shallow, too
+broad, or not self-contained.
+
+## 1. What a zettel is *for*
+
+The kasten's value is connections and synthesis, not factual coverage (raw documents stay
+cheap to re-read; the kasten is a connection layer over them — design doc §6.2). So the test
+of a zettel is not "is this true and from the source?" but **"is this a thought worth linking
+to?"**
+
+A zettel that merely compresses one sentence of the source into the agent's words is barely
+distinguishable from its literature note minus the citation. Those *distilled-claim* zettels
+are legitimate and necessary — they are the nodes the richer notes connect — but **a kasten
+made only of them has failed**, even if every one is accurate. It is an indexed paraphrase of
+the corpus, not a knowledge structure. The agent must also produce zettels that *think*.
+
+## 2. Kinds of zettel
+
+Not a rigid taxonomy — a checklist of the altitudes a healthy kasten spans. Ingestion should
+produce a mix; an ingestion that yields only kind (a) is under-performing.
+
+a. **Distilled claim** — a single durable claim the source makes, restated atomically.
+   *"Self-attention connects all positions in a constant number of hops."* The baseline.
+
+b. **Synthesis** — a claim that combines several source points into one none states verbatim.
+   *"Removing recurrence converts sequence order from an architectural given into a learned
+   representation choice."* (Built from: recurrence encodes order via state updates; dropping
+   it forces explicit positional encoding; sinusoidal and learned encodings perform alike.)
+
+c. **Inference / interpretation** — a claim the agent draws *beyond* what the source asserts,
+   from evidence in it. Must be marked as inference (see §5). *"Dot-product similarity is a
+   fragile compatibility primitive"* — inferred from the √d_k fix plus the d_k ablation plus
+   the authors' own hedge that a better compatibility function may help.
+
+d. **Reframing / abstraction** — lifting a specific mechanism to a general principle future,
+   unrelated documents can attach to. *"Content-addressing trades locality for
+   distance-invariance."* These are the highest-leverage zettels: they are where
+   cross-document links will later anchor, because they are written at a generality other
+   sources can meet.
+
+e. **Connection** — a claim whose *content* is a relationship between ideas (often from
+   different sources). Distinct from a link: the relationship is important enough to be a
+   node, not just an edge. *"State-space recall limits and attention's KV-cache growth are the
+   same memory-capacity tradeoff seen twice."*
+
+f. **Tension / open question** — articulating an unresolved conflict between claims. *"Whether
+   distance-invariance or locality is the better default for sequence modeling is unsettled:
+   attention discards locality and re-injects position; convolution keeps it and pays in path
+   length."*
+
+**The richness bar:** before writing a zettel, ask *what does this add beyond the literature
+note it came from?* If the honest answer is "nothing — it's the same sentence without the page
+number," either elevate it (abstract it, connect it, draw the inference it enables) or leave
+the content in the literature note and don't make a zettel. New evidence about an existing
+claim is usually better as a *link* to the existing zettel than as a near-duplicate node.
+
+## 3. Self-containment (non-negotiable)
+
+A zettel must be fully understandable **on its own**, by a reader who has not seen the source,
+the literature notes, or any linked zettel. Links enrich; they are never required reading for
+the claim to make sense.
+
+Requirements:
+
+- **State the claim and enough context to grasp it.** Do not offload comprehension onto links
+  ("as shown in [[X]], this means…"). If understanding the zettel requires first reading
+  another note, fold the needed context in.
+- **Gloss non-common terms briefly.** A term not in common knowledge and not in
+  `concepts.md` should be defined in a clause. The zettel should not assume the reader has the
+  source's vocabulary.
+- **No source-deixis in the prose.** Avoid "this paper shows," "the authors argue," "as
+  described above." The claim stands as a claim; attribution lives in `## Sources`, not the
+  body. (Exception: when *whose* claim it is is part of the content — e.g., a position a named
+  school holds, or an inference the agent is explicitly owning, §5.)
+- **The test:** if this were the only note a reader ever saw, would they come away
+  understanding the idea? If not, it is not done.
+
+Self-containment is what lets traversal work: an agent following a link lands on a node it can
+use immediately, without unwinding a chain of dependencies.
+
+## 4. Atomicity
+
+One claim per zettel. Signs it is going wrong:
+
+- The title needs an "and," or names a topic rather than asserting something
+  (`attention.md` ✗; `attention-is-content-addressing.md` ✓).
+- The body holds more than one idea that could be linked to independently — split it; each
+  fragment becomes a zettel, possibly linked to its siblings.
+- The note is accreting sections. Zettels have exactly the sections in §6.
+- You are tempted to *edit* it when reading a new document. New evidence is a new zettel that
+  `extends` or `contradicts` the old one (§5 immutability), not an edit.
+
+Atomicity is what makes claims have natural boundaries (design doc §2) and dissolves the
+merge/split pathology of topic pages.
+
+## 5. Inference, ownership, and honesty
+
+Kinds (c) and parts of (b), (d), (f) go beyond what the source literally says. This is wanted —
+but it must never be laundered as if the source said it.
+
+- An inferential claim names its status in the body: *"This suggests…," "By extension…,"* or a
+  short `> agent inference:` aside. The reader must be able to tell what the source asserted
+  from what the agent concluded.
+- The `## Sources` of an inferential zettel cite the literature-note blocks the inference rests
+  on, not a span that "says" the claim (there isn't one). This is honest provenance: *here is
+  the evidence; the conclusion is mine.*
+- This is the structural defense against the §6.3 worst case (impressive but subtly
+  unreliable): a reader can always separate corpus-grounded claims from agent reasoning.
+
+## 6. File format
+
+Filename = the claim, kebab-case (see §7). File:
+
+```markdown
+---
+type: zettel
+concepts: [content-addressing, path-length]   # 2–5 canonical tags from concepts.md
+created: 2026-06-12
+kind: reframing                                # one of: distilled | synthesis | inference | reframing | connection | tension
+---
+
+# Content-addressing trades locality for distance-invariance
+
+3–10 sentences elaborating the single claim, in the agent's own words, self-contained (§3).
+No quotes — ever. No second claim. May give context ("in sequence models…") but must not
+drift into topic-summary prose. Mark any inference as such (§5).
+
+## Links
+
+- extends [[older-claim-title]] — one sentence: *what this adds to that*, from this note's side.
+- contradicts [[other-claim-title]] — one sentence: *the incompatibility*.
+- extended-by [[newer-claim-title]] — (inverse link, written here when that newer note linked in) one sentence from this note's side.
+
+## Sources
+
+- [[attention-is-all-you-need#^aiayn-11]]
+- [[attention-is-all-you-need#^aiayn-18]]
+```
+
+Rules:
+
+- **H1 restates the claim** in natural prose — the filename's readable twin.
+- **`kind:`** records which of §2's altitudes the zettel occupies. Purpose: a one-grep health
+  signal. A `kind:` distribution that is overwhelmingly `distilled` is the shallow-kasten
+  warning (companion to the `parallels`-rate and orphan-rate signals). Not a straitjacket — a
+  zettel may genuinely occupy two altitudes at once (e.g. a claim that both synthesizes several
+  notes and names a tension). Record the dominant kind first; if two are truly co-equal, `kind:`
+  may be a list (`kind: [synthesis, tension]`), dominant first. Health-signal counts use the
+  first entry.
+- **`## Links`** — see [links.md](links.md). Holds both outbound links (written here at
+  creation) and inbound/inverse links (appended here when a later note links to this one —
+  bidirectional, Decision #5R). Each line: `- <relation> [[target]] — <justification>.`
+- **`## Sources`** — ≥1 block-reference into literature notes. The provenance chain
+  (zettel → literature block → document span). A zettel with an empty Sources section is
+  invalid. For inferential zettels, cite the evidence blocks (§5).
+- **`concepts:`** — only canonical tags from `concepts.md`; a tag not in the vocabulary is invalid.
+
+## 7. Naming convention (load-bearing for dedup)
+
+The filename is a **complete declarative assertion**, subject + predicate:
+
+- `attention-is-content-addressing.md` ✓ — a claim.
+- `attention.md` ✗ — a topic. `notes-on-attention.md` ✗ — not a claim.
+- Use **canonical terms from `concepts.md`** wherever one exists for what the claim mentions.
+  This is what makes `ls kasten/zettels/` a real dedup surface — it reads as an inventory of
+  what the kasten asserts, in controlled vocabulary.
+- Target ≤ 9 words. If the claim doesn't fit, it is probably not atomic — split it.
+- Lowercase a–z, digits, hyphens only.
+
+## 8. Immutability (revised in v0.3)
+
+- The **claim** — H1 and body — is fixed once written. New evidence or refinement is a new
+  zettel linked to this one, never an edit. This keeps claims stable link targets.
+- The **`## Links` section is append-only**: it grows as later notes link in (bidirectional
+  linking writes the inverse here). Appending a link line is not a claim edit.
+- The **sole exception** is gardening (merge of confirmed duplicates, correction of a broken
+  link, fixing an invalid tag). Gardening is the one sanctioned editor of existing zettels.

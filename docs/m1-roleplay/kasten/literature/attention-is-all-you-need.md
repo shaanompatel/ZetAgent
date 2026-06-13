@@ -39,3 +39,14 @@ status: distilled
 - Ablations (Table 3): single-head is 0.9 BLEU worse than best; too many heads also degrades; reducing attention key size d_k hurts quality — suggesting compatibility determination is not easy and a more sophisticated function than dot product may help; bigger models better; dropout very helpful; learned positional embeddings ≈ sinusoidal. (p.9, §6.2, Table 3) ^aiayn-27
 - Generalization: a 4-layer Transformer on English constituency parsing beats most prior models even in the WSJ-only 40K-sentence small-data regime, despite no task-specific tuning. (p.9–10, §6.3, Table 4) ^aiayn-28
 - Conclusion/future work: extend to other modalities, investigate local/restricted attention for large inputs and outputs, make generation less sequential. (p.10, §7) ^aiayn-29
+
+## Pass 1b — recall sweep (finer ideas; block IDs continue in creation order, so they read non-monotonically against document order — never renumbered)
+
+- The decoder is auto-regressive: at each generation step it consumes the previously generated symbols as additional input. (p.2–3, §3) ^aiayn-30
+- All sublayers and the embedding layers output the same dimension d_model=512 specifically so the residual connections can sum their inputs and outputs. (p.3, §3.1) ^aiayn-31
+- Encoder–decoder attention is explicitly framed as mimicking the typical attention of sequence-to-sequence models. (p.5, §3.2.3) ^aiayn-32
+- Effective resolution is reduced by averaging attention-weighted positions — the cost of relating positions in a constant number of operations — and multi-head attention is the stated counter to this averaging. (p.2, §2; p.4–5, §3.2.2) ^aiayn-33
+- Inference uses beam search (beam size 4, length penalty α=0.6); maximum output length set to input length + 50, with early termination when possible. (p.8, §6.1) ^aiayn-34
+- Reported single models are checkpoint averages: last 5 checkpoints (10-minute intervals) for base, last 20 for big. (p.8, §6.1) ^aiayn-35
+- Separable convolutions cut convolution complexity to O(k·n·d + n·d²); even at kernel width k=n, a separable convolution equals the cost of a self-attention layer plus a point-wise feed-forward layer — the combination the Transformer uses. (p.7, §4) ^aiayn-36
+- The position-wise feed-forward network is equivalently described as two convolutions with kernel size 1. (p.5, §3.3) ^aiayn-37

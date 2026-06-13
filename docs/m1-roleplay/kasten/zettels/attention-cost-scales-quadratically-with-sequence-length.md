@@ -2,7 +2,7 @@
 type: zettel
 concepts: [self-attention, computational-complexity]
 created: 2026-06-12
-contradicted-by: []
+kind: synthesis
 ---
 
 # Attention cost scales quadratically with sequence length

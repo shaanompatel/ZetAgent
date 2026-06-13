@@ -2,7 +2,7 @@
 type: zettel
 concepts: [self-attention, path-length, long-range-dependencies]
 created: 2026-06-12
-contradicted-by: []
+kind: distilled
 ---
 
 # Self-attention connects all positions in constant hops
@@ -19,6 +19,7 @@ many hops apart, as convolution does.
 ## Links
 
 - prerequisite [[shorter-signal-paths-make-long-range-dependencies-easier-to-learn]] — the constant-hop fact only carries significance given the principle that path length governs learnability.
+- instance-of [[content-addressing-trades-locality-for-distance-invariance]] — constant-hop connectivity is the concrete payoff of the distance-invariance that tradeoff describes.
 
 ## Sources
 

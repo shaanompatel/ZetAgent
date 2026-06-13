@@ -9,6 +9,9 @@ One entry per concept, alphabetical. Format:
 
 - **attention** — computing an output as a sum of values weighted by query–key compatibility. *aliases:* attention mechanism, dot-product attention, scaled dot-product attention
 - **computational-complexity** — asymptotic compute/memory cost of a layer or operation. *aliases:* complexity, flops, quadratic cost
+- **content-addressing** — retrieval keyed on content match rather than position. *aliases:* associative retrieval, soft lookup, key-value lookup, soft key-value lookup
+- **distance-invariance** — cost/path between two elements being independent of their positional distance. *aliases:* position-independence
+- **inductive-bias** — structural assumptions an architecture builds in about its data. *aliases:* architectural prior
 - **long-range-dependencies** — dependencies between distant sequence positions. *aliases:* distant dependencies, long-term dependencies
 - **multi-head-attention** — running several attention functions in parallel over projected subspaces. *aliases:* attention heads, single-head attention
 - **parallelization** — how far computation avoids sequential ordering across positions. *aliases:* sequential computation, parallelism, sequential operations

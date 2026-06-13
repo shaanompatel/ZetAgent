@@ -2,7 +2,7 @@
 type: zettel
 concepts: [attention, training-stability]
 created: 2026-06-12
-contradicted-by: []
+kind: distilled
 ---
 
 # Scaling dot products prevents softmax gradient collapse
@@ -19,6 +19,7 @@ bottleneck.
 ## Links
 
 - extends [[attention-is-a-soft-key-value-lookup]] — a numerical conditioning fix the soft lookup requires once key dimensionality grows.
+- extended-by [[dot-product-similarity-is-a-fragile-compatibility-primitive]] — that note generalizes this single conditioning fix into the claim that the dot-product primitive is fundamentally fragile.
 
 ## Sources
 

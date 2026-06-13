@@ -1,8 +1,8 @@
 ---
 type: zettel
-concepts: [attention]
+concepts: [attention, content-addressing]
 created: 2026-06-12
-contradicted-by: []
+kind: distilled
 ---
 
 # Attention is a soft key-value lookup
@@ -17,6 +17,11 @@ machinery (scaling, multiple heads, masking) legible as engineering around a
 lookup primitive.
 
 ## Links
+
+- extended-by [[multi-head-attention-restores-resolution-lost-to-averaging]] — that note refines the single lookup into several parallel lookups across different subspaces.
+- extended-by [[attention-needs-injected-position-information]] — that note derives permutation-invariance from content-keyed retrieval and the position-injection it forces.
+- extended-by [[scaling-dot-products-prevents-softmax-gradient-collapse]] — that note adds the numerical conditioning this lookup requires once key dimension grows.
+- extended-by [[content-addressing-trades-locality-for-distance-invariance]] — that note reframes the lookup as a tradeoff: distance-invariance bought by discarding locality.
 
 ## Sources
 

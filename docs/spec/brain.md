@@ -1,0 +1,38 @@
+# Spec — Primary brain
+
+The primary brain is **agent-centric meta-knowledge only** (Option A, design doc §4.2): focus,
+user observations, construction insights, cross-domain hunches, reasoning exhaust. The kasten is
+the sole home of world-knowledge. **Strict promotion rule:** any brain item that is really a
+claim about the world is promoted into a zettel; the brain keeps at most a pointer.
+
+Built in M4; formats fixed here so earlier milestones log correctly.
+
+## Tiers
+
+- **`brain/core.md`** (tier 1) — always-in-context, CLAUDE.md-style. **Hard cap ~100 lines.**
+  Sections: `## Current focus`, `## User`, `## Active threads`, `## Pointers` (into tier-2
+  files and kasten structure notes). Eviction: during consolidation, oldest-untouched entries
+  are demoted to tier-2 files (never silently deleted) until the cap holds.
+- **`brain/topics/<slug>.md`** (tier 2) — agent-centric observations on one area: cluster
+  formation, construction insights, cross-domain hunches. **No world-claims** — if an entry
+  asserts something about the world rather than about the kasten/user/work, consolidation
+  promotes it to a zettel and leaves a pointer.
+- **`brain/log/<YYYY-MM-DD>-<n>.md`** (tier 3) — append-only per-session log: what was
+  ingested/answered, search-before-create decisions ([ingestion.md](ingestion.md) §3),
+  rejected candidates with reasons, surprises, observations. Never edited after the session.
+- **`brain/inbox.md`** — task-time eureka capture ([ingestion.md](ingestion.md) §4).
+
+## Consolidation pass
+
+Periodic (≈ every 10 documents in testing). Duties:
+
+1. **Distill tier 3 → tiers 1–2.** Fold durable observations from session logs into topic
+   files and core; logs stay as the append-only record.
+2. **Enforce the tier-1 cap** by demotion (oldest-untouched first).
+3. **Apply the promotion rule.** Sweep brain files for world-claims; promote each to a zettel
+   (via full search-before-create) and replace it with a pointer. This is where brain/kasten
+   redundancy is prevented.
+4. **Drain the inbox.** Each item → zettel, tier-2 note, or discarded-with-logged-reason.
+
+Consolidation is the calm moment where search-before-create discipline is applied to everything
+captured cheaply under task pressure.
