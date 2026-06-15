@@ -1,35 +1,23 @@
 ---
 type: zettel
-concepts: [content-addressing, distance-invariance, attention]
-created: 2026-06-12
+concepts: [content-addressing, attention, path-length]
+created: 2026-06-15
 kind: reframing
 ---
 
 # Content-addressing trades locality for distance-invariance
 
-When a mechanism retrieves information by content match rather than by position, every element
-becomes equidistant from every other: the cost and difficulty of relating two elements no longer
-depend on how far apart they sit in the sequence. This distance-invariance is the source of
-attention's signature strengths — constant-length paths between any two positions, indifference
-to long-range gaps. But it is a *trade*, not a free win: discarding position also discards
-locality, the assumption (which recurrence and convolution exploit) that nearby elements are
-specially related. The architecture must then pay locality back two ways — by re-injecting
-position as an explicit signal, and by accepting that "relate everything to everything" costs
-quadratically in the number of elements. Framed this way, the design choice generalizes beyond
-attention: any content-addressed mechanism faces the same locality-for-invariance bargain.
-
-> agent inference: the "locality vs. distance-invariance" framing is the agent's abstraction
-> over the paper's separate observations about path length, cost, and position injection; the
-> paper does not state the tradeoff in these terms.
+A retrieval mechanism can be keyed on position (fetch item at index i) or on content (fetch item most compatible with query q). Position-based access is local by design: nearness in the index implies something about the relationship. Content-based access discards the index entirely, treating all items as equally accessible candidates regardless of where they sit. The Transformer's attention mechanism embodies this trade: by computing compatibility between a query and every key simultaneously, every output position can draw from every input position at equal cost, independent of distance. The gain is distance-invariance — no position is structurally harder to reach than another. The cost is that sequence order, which position-keyed access encoded for free, must now be supplied externally. In the Transformer this cost is paid by adding positional encodings to the input embeddings before the first attention layer.
 
 ## Links
 
-- extends [[attention-is-a-soft-key-value-lookup]] — reframes the content-keyed lookup as a tradeoff, making explicit the locality it gives up to gain distance-invariance.
-- generalizes [[self-attention-connects-all-positions-in-constant-hops]] — constant-hop connectivity is one concrete payoff of the distance-invariance this tradeoff describes.
+- generalizes [[attention-is-content-addressing]] — attention in the Transformer is the specific instance; this claim names the general mechanism and its trade-off, applicable to any content-addressable memory system.
+- contextualized-by [[removing-recurrence-makes-sequence-order-a-learned-representation-choice]] — this trade is what makes order-as-choice possible: once positions are equally accessible, the architecture has no built-in order preference, so order must be explicitly injected and learned.
+- qualified-by [[self-attention-quadratic-cost-is-the-price-of-distance-invariance]] — distance-invariance is not free; achieving it by attending over all pairs costs O(n^2) per layer, so the trade has a computational price as well as the representational one.
+- qualified-by [[distance-invariance-vs-locality-as-default-for-sequence-modeling-is-unresolved]] — whether abandoning locality in favor of full distance-invariance is always the right trade is unresolved; the tension note complicates this note's framing.
 
 ## Sources
 
-- [[attention-is-all-you-need#^aiayn-10]]
-- [[attention-is-all-you-need#^aiayn-05]]
+- [[attention-is-all-you-need#^aiayn-11]]
 - [[attention-is-all-you-need#^aiayn-18]]
-- [[attention-is-all-you-need#^aiayn-20]]
+- [[attention-is-all-you-need#^aiayn-28]]

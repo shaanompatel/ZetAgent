@@ -1,8 +1,16 @@
 # M1 role-play findings — manual ingestion of attention-is-all-you-need.pdf
 
-One document ingested end-to-end by hand following `docs/spec.md` v0.1.
-Artifacts mirror the kasten layout under `docs/m1-roleplay/` (the real `kasten/`
-stays clean for M2's pipeline output). Each finding states the spec consequence.
+> **Status: M1 complete, signed off 2026-06-15.** This document is the narrative record of how
+> the spec evolved through four review/validation rounds (v0.1 → v0.6). The **canonical M1
+> artifacts** — the worked kasten this all converged on — now live alongside this file in
+> `docs/m1-roleplay/kasten/` and `docs/m1-roleplay/brain/` (the v0.6 cold-run output, formerly
+> `m1-roleplay-sonnet-2/`). The two superseded role-play sets (the author's v0.3-era set and the
+> first v0.4 cold-run) were pruned in the M1-exit cleanup; their lessons are preserved in rounds
+> 1–4 below. Historical path references to `m1-roleplay-sonnet-2/` etc. in the round notes refer
+> to artifacts now consolidated here.
+
+One document was ingested end-to-end by hand to validate the spec before any code. Each finding
+states the spec consequence.
 
 ## F1 — First-document ingestion degenerates search-before-create (spec gap → fixed)
 
