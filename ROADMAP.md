@@ -4,8 +4,8 @@
 
 ## Status
 
-**Current milestone:** 2 — Single-document ingestion + evaluation harness (M1 complete)
-**Last session:** 2026-06-15 — M1 signed off (spec v0.6). Repo cleaned: role-play consolidated to one canonical set under `docs/m1-roleplay/`; empty scaffold dirs (`src/ eval/ brain/ kasten/`) removed, to be recreated when their milestone populates them.
+**Current milestone:** 2 — Single-document ingestion + integrity script (M1 complete)
+**Last session:** 2026-06-15 — M1 signed off (spec v0.6); repo cleaned. **Evaluation harness dropped (Decision #12):** no baselines/compounding-curve/LLM-judge; replaced by a deterministic integrity/health script.
 
 ## Milestones
 
@@ -27,21 +27,23 @@ Produce `docs/spec.md`: file formats, frontmatter schemas (zettels, literature n
 - ✅ Repo cleanup: consolidated 3 role-play sets → 1 canonical (`docs/m1-roleplay/`, the v0.6 cold-run output); removed empty scaffold dirs
 - **Exit criteria:** ✅ user-approved spec (v0.6); role-play produced plausible, well-scoped literature notes, zettels, and a diversely-typed justified link network. Canonical worked example kept at `docs/m1-roleplay/` as the M1 reference / M2 gold standard.
 
-### M2 — Single-document ingestion + evaluation harness ⬜
+### M2 — Single-document ingestion + integrity script ⬜
 Pipeline: read → literature notes → zettels → link pass. Built against the user-provided corpus.
-- ⬜ Document-reading approach (chunking/pass strategy) designed and tested deliberately
+(The ingestion *procedure* is already specified and twice-demonstrated end-to-end by the M1 cold runs — see `docs/m1-roleplay/findings.md`. The remaining ingestion work is operationalizing it — a repeatable invocation and large-document handling — not inventing it.)
+- ⬜ Document-reading approach (chunking/pass strategy) designed and tested deliberately — **the genuinely open part**: the small attention paper fit in one read, but large PDFs (e.g. `nemotron.pdf`, ~5 MB) do not
 - ⬜ Literature-note generation with source anchors
 - ⬜ Zettel distillation + typed/justified link pass
-- ⬜ Note for anchor-to-span verifier: block IDs are creation-ordered, so they are non-monotonic vs document order (spec literature-notes.md §3) — the verifier must not assume numeric order matches span order
-- ⬜ Evaluation harness: compounding-curve protocol (fixed question set re-run every N documents, kasten vs. RAG slopes), ingestion-quality-over-time tracking, link-precision sampling protocol, near-duplicate rate measurement (with embedding-index trigger threshold), anchor-to-span verification of literature notes, health signals (`parallels` base rate, orphan rate, tier-1 size), synthesis question sets written pre-ingestion, long-context baseline runner, RAG baseline runner, agentic-RAG matched-budget baseline runner, cost-per-query reporting
-- **Exit criteria:** one document ingests cleanly; user judges note/link quality acceptable on inspection; harness runs end to end
+- ⬜ **Integrity/health script** (deterministic, **NO LLM-as-judge** — Decision #12): run periodically after test ingestions.
+  - *Validity checks* (spec validity rules 1–7, 9): every zettel has ≥1 Sources block-ref; every `concepts:` tag exists in `concepts.md`; every link line has a valid relation + non-empty justification; every link is materialized at both ends with the correct inverse; no quotes outside literature notes; every literature-note line has a page anchor + block ID; every structure note has `prompted-by:`; `brain/core.md` ≤100 lines (once brain exists).
+  - *Graph integrity*: no broken `[[wikilinks]]`; every literature block-ref (`#^id`) resolves; orphan report (zettels with no links).
+  - *Health signals* (reported, not pass/fail): relation distribution (flag if `extends`/`extended-by` >~50%), `kind` distribution (flag if distilled-dominant), `parallels` rate, tag-overlap near-duplicate candidate pairs (for human review), basic counts.
+- **Exit criteria:** one document ingests cleanly into `kasten/`; user judges note/link quality acceptable on inspection; integrity script passes validity checks and reports health signals
 
 ### M3 — Multi-document ingestion ⬜ (hardest; bulk of testing budget)
 - ⬜ Search-before-create under growing kasten
 - ⬜ Dedup strategy from M1 implemented and stress-tested
-- ⬜ Cross-document linking quality measured
-- ⬜ Run evaluation harness vs. baselines on synthesis questions ← **central hypothesis test (design doc §6.1)**
-- **Exit criteria:** 10+ documents ingested; dup rate and link precision within targets set in M2; baseline comparison results recorded here
+- ⬜ Cross-document linking quality assessed **by inspection** (the rigorous baseline comparison / compounding-curve test is dropped — Decision #12). Optional lightweight check if a hypothesis answer is ever wanted: hand-answer a few pre-written synthesis questions from the kasten vs. from raw docs — no code, no judge.
+- **Exit criteria:** 10+ documents ingested; integrity script clean; dup rate (script's tag-overlap candidates + spot human review) and link quality (inspection) judged acceptable by user
 
 ### M4 — Primary brain + consolidation ⬜ (Option A — strict, see design doc §4.2)
 - ⬜ Tier structure (core/topics/log) + size caps
@@ -57,7 +59,7 @@ Pipeline: read → literature notes → zettels → link pass. Built against the
 ### M6 — Gardening ⬜
 - ⬜ Orphan detection, near-duplicate merge, link audit (kasten)
 - ⬜ Tier-2 brain file merge/hygiene
-- **Exit criteria:** gardening pass measurably improves harness metrics on an aged kasten
+- **Exit criteria:** gardening pass measurably improves the integrity script's health signals (orphan rate, relation diversity, near-duplicate candidate count) on an aged kasten
 
 ### Deferred (do not build now)
 - Option B gist layer — design doc §8.1; revisit after M3 results
@@ -70,15 +72,16 @@ Pipeline: read → literature notes → zettels → link pass. Built against the
 | 1 | Option A (strict brain/kasten separation) for initial build; B deferred | design doc §4.2, §8.1 | 2026-06-12 |
 | 2 | Markdown-only, file-based memory; no external memory service | design doc §4.3, §8.1 | 2026-06-12 |
 | 3 | Ahrens taxonomy + typed justified links; no Folgezettel IDs | design doc §5 | 2026-06-12 |
-| 4 | Eval harness built at M2, not at the end | design doc §7 | 2026-06-12 |
+| 4 | ~~Eval harness built at M2, not at the end~~ — **superseded by #12** | design doc §7 | 2026-06-12 |
 | 5 | ~~One-way links at newer note; backlinks mandatory in traversal; `contradicts` backlinks materialized by gardening~~ — **superseded by #5R** | design doc §5.2 | 2026-06-12 |
 | 5R | Links are **bidirectional**, materialized at both notes, each end independently justified; no separate contradiction-backlink mechanism (contradicts is a symmetric link). Revises #5 per user review. | design doc §5.2, spec/links.md | 2026-06-12 |
 | 11 | **Two-axis link model** (replaces the 5-relation set, which proved an `extends` monoculture): anchoring axis = subsumption triad (derivative/correlative/superordinate); logical axis = the relation label (`exemplifies`/`generalizes`, `extends`, `supports`, `qualifies`, `contradicts`, `contextualizes`, `parallels`, `prerequisite`). Relation-diversity, hierarchy-present, and tension-present added as health signals. Per user review. | design doc §5.2, spec/links.md §1–2, §5 | 2026-06-15 |
 | 6 | Task-time eureka capture via brain inbox → consolidation promotion (no direct kasten writes under task pressure) | design doc §5.4 | 2026-06-12 |
 | 7 | Controlled `concepts:` vocabulary in canonical `concepts.md`; pre-committed embedding-index trigger (dup-rate threshold) | design doc §5.2, §6.4 | 2026-06-12 |
-| 8 | Compounding curve is the headline eval metric; agentic-RAG matched-budget baseline added; cost-per-query reported | design doc §6.1, §7 | 2026-06-12 |
+| 8 | ~~Compounding curve is the headline eval metric; agentic-RAG matched-budget baseline added; cost-per-query reported~~ — **superseded by #12** | design doc §6.1, §7 | 2026-06-12 |
 | 9 | Tier-1 cap: ~100 lines, eviction by demotion to tier 2 (oldest-untouched first) | design doc §4.3 | 2026-06-12 |
 | 10 | Dedup strategy: layered grep (claim-as-filename + concepts.md alias index + fixed 4-step search-before-create + pre-committed embedding trigger); no embedding index or claim registry at start | spec §2.1, §4, §6.1 | 2026-06-12 |
+| 12 | **Drop the evaluation harness entirely** — no compounding curve, no long-context/RAG/agentic-RAG baselines, no cost-per-query, no pre-registered synthesis-question scoring, and **no LLM-as-judge** (faithfulness / link-precision / self-containment scoring). Replace with a single **deterministic integrity/health script** (built in M2) run after test runs. **Trade-off accepted:** the project's central hypothesis (does the kasten beat RAG/long-context on synthesis?) will not be rigorously tested; note/link quality is judged by user inspection instead. Supersedes #4 and #8. **Conflicts with source docs that still carry the old plan and need amending if we want them consistent:** CLAUDE.md non-negotiable invariant ("eval harness built at M2"), design doc §6.1/§7, spec/layout.md (`eval/` description). Per user direction. | ROADMAP §M2; flagged: CLAUDE.md, design doc §6–7, spec/layout.md | 2026-06-15 |
 
 ## Open question raised this session (needs user awareness, not necessarily a decision)
 
@@ -89,13 +92,16 @@ Pipeline: read → literature notes → zettels → link pass. Built against the
 
 ## Open questions for the user
 
-- Dedup/search-before-create mechanism at scale (§6.4) — agent to propose in M1
-- Test corpus: needs to be placed in `corpus/` before M2 (10–20 documents the user knows well, with real cross-document connections)
-- Quality targets for M2/M3 (link precision %, acceptable dup rate) — set together when harness exists
+- ~~Dedup/search-before-create mechanism at scale (§6.4)~~ — resolved by Decision #10
+- ~~Test corpus placed in `corpus/` before M2~~ — resolved (5 papers added: attention, mamba ×2, gdn, nemotron)
+- Quality targets for M2/M3 — with the harness dropped (Decision #12), there are no automated link-precision/dup-rate numbers; "acceptable" is now a **user judgment on inspection** plus the integrity script's health-signal flags. Worth deciding informally: roughly what orphan rate / `extends`-share / near-dup count should trip a "go garden it" reaction.
+- **Should the source docs be amended to match Decision #12?** CLAUDE.md's "harness at M2" invariant, design doc §6.1/§7, and spec/layout.md's `eval/` line still describe the dropped harness. ROADMAP is now the source of truth, but say the word and I'll reconcile those.
 
 ## Session log
 
 (append entries here: date, what was done, what changed, next step)
+
+- **2026-06-15 (scope change)** — User decided to **drop the evaluation harness entirely** (Decision #12): no compounding curve, no RAG/long-context/agentic-RAG baselines, no cost-per-query, no LLM-as-judge. Replaced by a deterministic **integrity/health script** (M2) run after test runs — validity-rule checks + graph integrity + reported health signals. Flagged the consequence (no rigorous central-hypothesis test; quality judged by inspection) and the no-code fallback if a hypothesis answer is ever wanted. Updated M2 (retitled, harness bullet → integrity-script bullet, exit criteria), M3 (central-test bullet → inspection), M6 (exit criteria), decisions (#4/#8 superseded, #12 added), status, open questions. **Source docs still carry the old harness plan (CLAUDE.md invariant, design doc §6–7, spec/layout.md `eval/`) — awaiting user call on whether to reconcile them.** **Next:** M2 — reading approach (esp. large docs) + ingestion as a repeatable invocation + the integrity script; first real ingest into `kasten/`.
 
 - **2026-06-15 (M1 exit)** — User signed off spec **v0.6**; **M1 complete**. Repo cleanup: pruned the two superseded role-play sets and consolidated the canonical (v0.6 cold-run) artifacts into a single `docs/m1-roleplay/` (findings.md + kasten/ + brain/); removed empty top-level scaffold dirs `src/ eval/ brain/ kasten/` (documented in spec/layout.md; recreated when their milestone populates them). User refined the canonical `concepts.md` and literature notes by hand. **Next:** M2 — design/test the document-reading approach, build the ingestion pipeline (read → literature notes → zettels → typed-link pass) in `src/`, and stand up the evaluation harness in `eval/`. Place the real corpus run output in `kasten/`. Use `docs/m1-roleplay/` as the gold-standard reference for output quality.
 - **2026-06-15** — Second user review of role-play artifacts → spec **v0.5**: two-axis link model replacing the `extends` monoculture (Decision #11; design doc §5.2 updated), self-containment split into dangling-references + scope-conditions, relevance bar + central-coverage check, stronger push on non-obvious zettel kinds. Per user request, validated by a fresh Sonnet cold-run (not by hand-patching old zettels): `docs/m1-roleplay-sonnet-2/`. Result confirmed the fixes cold — `extends` fell from 38/38 of links to 4/45, decoder machinery covered, claims scoped, 2 tension zettels. Cold-run surfaced minor gaps → spec **v0.6** (exemplifies/generalizes inverse-naming warning, forward-link-table-first sweep, relevance/coverage counter-example, session-log format). Findings round 4. **Next:** user sign-off on v0.6 + sonnet-2 artifacts → M1 exit; then M2.
