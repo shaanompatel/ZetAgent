@@ -222,3 +222,80 @@ Improvement confirmed against a clean slate. The spec's strongest part (what a
 zettel is — zettels.md §2–5) survived cold contact; its weakest (batch procedure
 mechanics) was the thing the cold run broke, and is now fixed. M1 is ready for
 exit pending user sign-off on v0.4.
+
+---
+
+# Round 4 — second user review (→ v0.5) + second cold-run (→ v0.6)
+
+User reviewed both artifact sets and gave four directions. Each became a spec
+change (v0.5), then a fresh Sonnet cold-run validated them and surfaced minor
+gaps (v0.6). Artifacts of the new run: `docs/m1-roleplay-sonnet-2/` (now the
+**canonical** M1 demonstration; the earlier two sets are superseded historical
+evidence). The user asked for a clean cold run rather than hand-patching the
+older zettels, so the older sets were left as-is.
+
+## The four directions → v0.5 spec changes
+
+- **Self-containment has two failure modes, not one.** *Dangling references*
+  (e.g. "(Figures 3–5)" in the first cold-run's multi-head zettel) — fix by
+  cutting, not crutching. *Unstated scope conditions* (e.g. "attention heads
+  specialize…" is really "…in transformers for machine translation") — the more
+  dangerous one, because the note reads fine while being quietly over-general,
+  which manufactures false links later. → zettels.md §3 now separates and names
+  both; validity test 8 covers scope.
+- **Link `extends` monoculture.** The strongest point: ~all links were
+  "extends," collapsing real distinctions (content-addressing ↔ dot-product
+  fragility is `qualifies`/`contradicts`, not `extends`). Imported subsumption
+  theory's anchoring triad (derivative/correlative/superordinate) as one axis and
+  a richer logical-relation vocabulary as the other — but kept the *label* the
+  fine-grained logical relation so the triad doesn't become a new 3-way
+  monoculture. → links.md rewritten (Decision #11): `exemplifies`/`generalizes`,
+  `extends`, `supports`, `qualifies`, `contradicts`, `contextualizes`,
+  `parallels`, `prerequisite`; relation-diversity / hierarchy / tension health
+  signals added.
+- **Push harder on non-obvious notes; avoid noise.** → zettels.md §2 adds a
+  relevance bar (central or genuinely interesting; reject obvious statements even
+  when atomic+true+sourced) and "lead with the rich kinds" in harvesting.
+- **Coverage of central machinery (the decoder gap).** → zettels.md §2 +
+  ingestion.md §2 add an explicit coverage check, balanced against the relevance
+  bar (skip peripheral/obvious, never central).
+
+## What the v0.5 cold-run showed (the validation)
+
+Following v0.5 cold, a fresh agent produced — without being told to optimize for
+any of it:
+- **Link diversity: `extends` only 4 of 45 links** (vs **38 of 38** in the v0.4
+  cold-run). Distribution spread across `qualifies` (12), `contextualizes` (10),
+  `supports`/`supported-by` (9), `exemplifies`/`generalizes` (6), `contradicts`
+  (2), `prerequisite` (2). The monoculture is gone.
+- **Decoder covered:** `decoder-causal-masking-converts-attention-into-
+  autoregressive-generation`, `transformer-decoder-adds-cross-attention-over-
+  encoder-output`.
+- **Scope conditions stated** (in titles, even): `…specialize…in-transformer-
+  encoder`, `…sota-translation…`.
+- **8/15 non-distilled**, including **2 tension** zettels (e.g.
+  `distance-invariance-vs-locality…is-unresolved`). All links bidirectional, all
+  sourced, zero `parallels`, zero bare links.
+
+So the four directions are fixed *in the spec*, not just in the author's hands.
+
+## v0.6 fixes (gaps the v0.5 cold-run surfaced)
+
+- **`exemplifies`/`generalizes` break the `-by` inverse convention.** The agent
+  naturally coined `exemplified-by` before catching it. → links.md §2 now warns
+  explicitly; ingestion.md §2.4 repeats it at the sweep.
+- **Bidirectionalization sweep mechanics.** → ingestion.md §2.4 now says build
+  the complete forward-link table *first*, then append inverses (don't append
+  against partially-updated files).
+- **Relevance vs coverage needed a counter-example.** → ingestion.md §2.1 adds
+  the training recipe as the "section-length but correctly excluded" case.
+- **Anchoring axis is a guardrail, not a discriminator** (its honest report). →
+  links.md §1 reworded.
+- **Session log had no format.** → brain.md §tier-3 adds a minimal format.
+
+## Verdict (round 4)
+
+The two biggest open quality risks — link monoculture and coverage gaps — are
+demonstrably closed by a cold agent. The link model (Decision #11) is now the
+spec's load-bearing quality mechanism and it holds. M1 is ready for exit pending
+user sign-off on v0.6 + the `docs/m1-roleplay-sonnet-2/` artifacts.

@@ -17,9 +17,29 @@ Built in M4; formats fixed here so earlier milestones log correctly.
   formation, construction insights, cross-domain hunches. **No world-claims** — if an entry
   asserts something about the world rather than about the kasten/user/work, consolidation
   promotes it to a zettel and leaves a pointer.
-- **`brain/log/<YYYY-MM-DD>-<n>.md`** (tier 3) — append-only per-session log: what was
-  ingested/answered, search-before-create decisions ([ingestion.md](ingestion.md) §3),
-  rejected candidates with reasons, surprises, observations. Never edited after the session.
+- **`brain/log/<YYYY-MM-DD>-<n>.md`** (tier 3) — append-only per-session log; never edited after
+  the session. Minimal format (consistency matters once sessions are automated):
+
+  ```markdown
+  ---
+  type: brain-log
+  session: 2026-06-15-1
+  ---
+
+  # Session log — 2026-06-15
+
+  ## Ingested / answered
+  - <document(s) ingested, or task answered>
+
+  ## Search-before-create decisions (ingestion.md §3)
+  - <candidate claim> — <link | extend | merge | create> — <one-line rationale>
+
+  ## Rejected candidates
+  - <candidate> — <why not a zettel>
+
+  ## Observations / surprises
+  - <agent-centric notes: emerging clusters, coverage gaps left, distilled-only flag, etc.>
+  ```
 - **`brain/inbox.md`** — task-time eureka capture ([ingestion.md](ingestion.md) §4).
 
 ## Consolidation pass

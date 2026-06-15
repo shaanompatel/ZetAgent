@@ -58,6 +58,29 @@ number," either elevate it (abstract it, connect it, draw the inference it enabl
 the content in the literature note and don't make a zettel. New evidence about an existing
 claim is usually better as a *link* to the existing zettel than as a near-duplicate node.
 
+**The relevance bar (against noise):** a zettel must earn its place by being **central to the
+source or genuinely interesting/non-obvious**. Atomic + true + sourced is *not* sufficient — an
+obvious or incidental statement that happens to meet those tests is still noise, and a kasten
+full of obvious statements is messy and hard to use even if every note is "correct." When in
+doubt: would this claim be worth surfacing to someone who knows the field? If not, it belongs in
+the literature notes, not the kasten.
+
+**Prioritize the non-obvious kinds.** The kinds that say something the source does *not* state
+outright — `reframing`, `synthesis`, `inference`, `tension`, `connection` — are the kasten's
+highest-value output and should be actively hunted, not stumbled into. Start pass-2 harvesting by
+asking "what is the interesting/non-obvious claim here?" before walking the notes for distilled
+ones. An ingestion that produces only distilled zettels has almost certainly missed the
+synthesis the document actually enables (and must be flagged — [ingestion.md](ingestion.md) §2).
+
+**But coverage of central machinery is not optional.** Prioritizing rich notes does *not* license
+skipping a source's core mechanisms. A reader of the kasten should still come away with a faithful
+picture of what the source is about; a central component with **zero** zettels is a coverage gap,
+not a tasteful omission. A distilled zettel for central-but-not-thrilling machinery is correct and
+expected — the relevance bar excuses skipping the *peripheral and the obvious*, never the
+*central*. (Concretely: the Transformer's decoder — causal masking, the train-time/inference-time
+asymmetry — is central machinery; a Transformer kasten that notes the encoder and skips the
+decoder has a hole.) Pass 2 includes an explicit coverage check ([ingestion.md](ingestion.md) §2).
+
 ## 3. Self-containment (non-negotiable)
 
 A zettel must be fully understandable **on its own**, by a reader who has not seen the source,
@@ -69,18 +92,36 @@ Requirements:
 - **State the claim and enough context to grasp it.** Do not offload comprehension onto links
   ("as shown in [[X]], this means…"). If understanding the zettel requires first reading
   another note, fold the needed context in.
+- **No dangling references.** A zettel must never point at something the reader cannot see from
+  the zettel: "(Figures 3–5)", "see Table 2", "as described above", "the equation below",
+  "in the diagram". These are artifacts of the source that leak into the note. **The fix is
+  usually to cut the reference, not to add a crutch** — if the figure's content matters, state
+  the content in words; if it doesn't, delete the pointer. A reference is dangling whenever the
+  thing referred to lives outside the kasten.
+- **State scope conditions; do not let a scoped finding sound universal.** This is the subtler
+  and more dangerous failure. Much of a source's evidence holds only under conditions — a
+  specific task, dataset, model size, regime — yet the natural distillation drops the condition
+  and the claim reads as a law of nature. "Attention heads specialize on distinct linguistic
+  tasks" is really "...in transformer models trained for machine translation"; "parallelism
+  makes the model faster" is really "...at training time." If a claim's support is
+  conditional, the **condition is part of the claim** and must be in the zettel. Over-general
+  claims are not just imprecise — they manufacture false links later, when an unrelated document
+  appears to connect to a universal claim that was never actually universal. When unsure whether
+  a finding generalizes, scope it to what the evidence shows and let a future document earn the
+  generalization (often as its own `generalizes` zettel).
 - **Gloss non-common terms briefly.** A term not in common knowledge and not in
-  `concepts.md` should be defined in a clause. The zettel should not assume the reader has the
-  source's vocabulary.
+  `concepts.md` should be defined in a clause. Spell out a metric or symbol the first time it
+  carries weight (e.g. say "BLEU, a machine-translation quality score" rather than bare "BLEU").
 - **No source-deixis in the prose.** Avoid "this paper shows," "the authors argue," "as
   described above." The claim stands as a claim; attribution lives in `## Sources`, not the
   body. (Exception: when *whose* claim it is is part of the content — e.g., a position a named
   school holds, or an inference the agent is explicitly owning, §5.)
 - **The test:** if this were the only note a reader ever saw, would they come away
-  understanding the idea? If not, it is not done.
+  understanding the idea *and its scope*, with nothing they cannot follow? If not, it is not done.
 
 Self-containment is what lets traversal work: an agent following a link lands on a node it can
-use immediately, without unwinding a chain of dependencies.
+use immediately, without unwinding a chain of dependencies — and without being misled about how
+far the claim reaches.
 
 ## 4. Atomicity
 

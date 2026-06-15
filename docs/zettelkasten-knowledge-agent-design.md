@@ -98,7 +98,7 @@ The literature-note layer is retained as a distinct intermediate for two agent-s
 
 Folgezettel (Luhmann's 21/3a7 branching IDs) was a workaround for paper's lack of hyperlinks — ceremony in Obsidian. But it encoded something real ("this thought continues/branches from that one"), so it is preserved as **typed links**:
 
-- Every link carries a **relation** from a small vocabulary: `extends`, `contradicts`, `instance-of`, `parallels`, `prerequisite`.
+- Every link carries a **relation** chosen on two axes: *anchoring* (the subsumption-theory triad — derivative / correlative / superordinate: where the note attaches) and *logical relation* (what it does to the target). The relation label is the fine-grained logical one — `exemplifies`/`generalizes` (the hierarchical pair), `extends`, `supports`, `qualifies`, `contradicts`, `contextualizes`, `parallels`, `prerequisite` — grouped by anchoring so both axes are visible at choice time. The original five-relation set proved an `extends` monoculture in testing; the expanded vocabulary (spec/links.md, ROADMAP Decision #11) is the countermeasure. The defining discipline: **never default to `extends`** — the more specific relation is almost always the true one.
 - Every link carries a **one-sentence prose justification**, e.g. `[[attention-is-content-addressing]] — extends this by ...`
 
 This is the direct countermeasure to the link-quality problem: bare wikilinks are cheap for an LLM to hallucinate; links that must articulate *why* are self-auditing. The justification text also pays for itself again at traversal time.

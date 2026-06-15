@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.4)
+# Spec — Zettelkasten Knowledge Agent (v0.6)
 
 Operational specification: file formats, naming, procedures, disciplines. The design
 doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on *why*; this spec is
@@ -20,6 +20,24 @@ The spec is split into focused files (this is the index). Read in order on first
 
 ## Version history
 
+- **v0.6** (2026-06-15) — Fixes from a second cold-run validation against v0.5 (artifacts in
+  `docs/m1-roleplay-sonnet-2/`). The run confirmed v0.5 fixed the link monoculture (4/45 links
+  were `extends` vs 38/38 before), covered the decoder, and scoped its claims — then surfaced:
+  the `exemplifies`/`generalizes` pair breaks the `-by` inverse convention and must say so
+  explicitly (links.md); the bidirectionalization sweep needs "build the full forward-link table
+  first" (ingestion.md §2.4); the relevance/coverage balance needed a counter-example
+  (training recipe = section-length but correctly excluded — ingestion.md §2.1); the anchoring
+  axis is a guardrail, not a positive discriminator (links.md §1); tier-3 session log now has a
+  format (brain.md).
+- **v0.5** (2026-06-15) — Second user review of the artifacts. **Two-axis link model**
+  (Decision #11) replaces the `extends` monoculture: anchoring (subsumption triad) ×
+  logical relation, with an expanded relation vocabulary and relation-diversity / hierarchy /
+  tension health signals (links.md rewritten). **Self-containment** split into its real failure
+  modes — *dangling references* (cut, don't crutch) and *unstated scope conditions* (a scoped
+  finding must not read as universal) — zettels.md §3. Added a **relevance bar** (central or
+  non-obvious; reject noise) and an explicit **central-coverage check** balancing it
+  (zettels.md §2, ingestion.md §2). Stronger emphasis on hunting reframing/synthesis/inference/
+  tension. (Artifact demonstrations updated; findings round 4 in `docs/m1-roleplay/findings.md`.)
 - **v0.4** (2026-06-12) — Fixes from an independent **cold-run validation** (a fresh agent
   ingested the same document following only the spec; artifacts in `docs/m1-roleplay-sonnet/`,
   analysis in `docs/m1-roleplay/findings.md` round 3). Made the pass-2 **bidirectionalization
