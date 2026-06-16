@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.6)
+# Spec — Zettelkasten Knowledge Agent (v0.7)
 
 Operational specification: file formats, naming, procedures, disciplines. The design
 doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on *why*; this spec is
@@ -13,13 +13,24 @@ The spec is split into focused files (this is the index). Read in order on first
 | [spec/literature-notes.md](spec/literature-notes.md) | Faithful per-document notes; high-recall extraction; anchors and block IDs |
 | [spec/links.md](spec/links.md) | Typed, **bidirectional**, justified links; relations and their inverses; quality bar |
 | [spec/concepts.md](spec/concepts.md) | The controlled concept vocabulary (`kasten/concepts.md`) and its hygiene |
-| [spec/ingestion.md](spec/ingestion.md) | Multi-pass reading; two-pass ingestion; search-before-create; task-time capture |
+| [spec/reading.md](spec/reading.md) | **How a document is read** — navigation not scan; orient → metabolize-before-advance → recall sweep; large docs |
+| [spec/ingestion.md](spec/ingestion.md) | Two-pass ingestion; search-before-create; task-time capture (reading lives in reading.md) |
 | [spec/structure-notes.md](spec/structure-notes.md) | Lazy MOCs |
 | [spec/brain.md](spec/brain.md) | Primary-brain tiers, consolidation, inbox |
 | [spec/gardening.md](spec/gardening.md) | Scheduled maintenance duties |
 
 ## Version history
 
+- **v0.7** (2026-06-16) — M2 step 1: the reading strategy promoted out of `ingestion.md §1` into
+  its own file, [spec/reading.md](spec/reading.md), and made concrete. Reading is framed as
+  **navigation, not a scan** — linear by default, with non-linear moves (reconcile back, verify
+  forward, re-read) as a natural part of understanding, *not* an encouragement to read out of
+  order. The load-bearing discipline is **metabolize-before-advance** (write the region's
+  literature notes before fetching more — the forcing function against rapid successive fetches
+  with thin reasoning between, observable in the run transcript). Closing discipline stays light
+  (recall sweep; load-bearing coverage is checked downstream at zettel time, not via a reading
+  ledger). Large documents fall out of the same method — no special windowing. `ingestion.md §1`
+  reduced to a pointer.
 - **v0.6** (2026-06-15) — Fixes from a second cold-run validation against v0.5 (artifacts in
   `docs/m1-roleplay-sonnet-2/`). The run confirmed v0.5 fixed the link monoculture (4/45 links
   were `extends` vs 38/38 before), covered the decoder, and scoped its claims — then surfaced:

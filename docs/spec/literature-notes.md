@@ -21,8 +21,8 @@ Practical bar:
 - **Over-capture is cheap and correct.** Notes that turn out to matter to nothing show up only
   as un-cited blocks — harmless. Ideas never captured are invisible losses. Bias toward more.
 - A document of substance yields *many* literature notes. If a multi-page paper produced only
-  a couple dozen, suspect under-extraction and re-read (see [ingestion.md](ingestion.md)
-  multi-pass reading).
+  a couple dozen, suspect under-extraction and re-read (the recall sweep, [reading.md](reading.md)
+  §5).
 - **Faithful, not interpretive.** Record what the document says, including what seems
   unimportant. Distillation judgment, synthesis, and inference are deferred entirely to pass 2.
 

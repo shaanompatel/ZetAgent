@@ -1,25 +1,12 @@
 # Spec — Ingestion, reading, search-before-create, task-time capture
 
-## 1. Reading process (multi-pass, not one-shot)
+## 1. Reading process
 
-A document is not read in a single linear pass. Reading produces the literature notes
-([literature-notes.md](literature-notes.md)), whose discipline is high recall, and recall
-requires more than one look. The intended process:
-
-- **Pass 0 — structural skim.** Read abstract/intro, headings, figures and their captions,
-  tables, conclusion. Produce a map of the document's regions and its main claims. No notes yet
-  beyond a skeleton; the goal is orientation so later reading knows what matters and where.
-- **Pass 1 — close read, region by region.** Read each region carefully and write literature
-  notes at high recall (one per distinct idea). Faithful only — no distillation.
-- **Pass 1b — recall sweep.** Re-scan for ideas missed on first read: things that only make
-  sense in hindsight, cross-references resolved later in the document, caveats in footnotes,
-  ideas implied by figures/tables not stated in prose. Added notes take the next block IDs
-  (creation-order; never renumber).
-
-The mechanics of chunking very large documents (e.g. token-budget-driven windowing) are an **M2
-design item**; this spec fixes the *artifact* (high-recall literature notes) and the *shape*
-(skim → close read → recall sweep), not the chunking implementation. The reading approach is to
-be designed and tested deliberately in M2 — even small behaviors here matter (design doc §7).
+Reading a document — orient to a map, read region by region metabolizing each before advancing,
+navigating non-linearly (reconcile back, verify forward, re-read) when the material calls for it,
+then a recall sweep — is specified in its own file, [reading.md](reading.md). It produces the
+literature notes ([literature-notes.md](literature-notes.md)) at high recall. Large documents need
+no special windowing procedure; the same navigation handles them (reading.md §6).
 
 **Invariant:** no zettel exists before its literature notes do. Pass 2 reads literature notes,
 not the source — except to verify an anchor.
