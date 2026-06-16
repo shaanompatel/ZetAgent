@@ -115,7 +115,7 @@ With ingestion → upkeep → usage all specified and stress-tested, package the
 - ~~Dedup/search-before-create mechanism at scale (§6.4)~~ — resolved by Decision #10
 - ~~Test corpus placed in `corpus/` before M2~~ — resolved (5 papers added: attention, mamba ×2, gdn, nemotron)
 - Quality targets for M2/M3 — with the harness dropped (Decision #12), there are no automated link-precision/dup-rate numbers; "acceptable" is now a **user judgment on inspection** plus the integrity script's health-signal flags. Worth deciding informally: roughly what orphan rate / `extends`-share / near-dup count should trip a "go garden it" reaction.
-- **Should the source docs be amended to match Decision #12?** CLAUDE.md's "harness at M2" invariant, design doc §6.1/§7, and spec/layout.md's `eval/` line still describe the dropped harness. ROADMAP is now the source of truth, but say the word and I'll reconcile those.
+- ~~Should the source docs be amended to match Decision #12?~~ **Resolved (2026-06-16):** CLAUDE.md harness invariant removed (user); `spec/layout.md` `eval/` line + other spec harness refs scrubbed; design doc §6.1/§6.3/§7 carry "superseded by Decision #12" notes (original rationale retained as history). All source docs now consistent with Decisions #12/#13.
 
 ## Session log
 
