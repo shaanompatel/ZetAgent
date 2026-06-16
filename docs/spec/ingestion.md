@@ -110,8 +110,9 @@ Before creating **any** new zettel:
    Record the decision and a one-line rationale in the session log — every dedup judgment
    auditable.
 
-Escalation (Decision #7): if gardening's near-duplicate rate exceeds the M2 target, the
-disposable embedding index gets built. Pre-committed; no re-litigating.
+Escalation (Decision #7/#10): if the validity script's near-duplicate candidates (or a gardening
+audit) show grep-based search-before-create is missing semantically-same / lexically-different
+duplicates, the disposable embedding index gets built.
 
 ## 4. Task-time capture (Decision #6)
 

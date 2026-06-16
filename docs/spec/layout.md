@@ -14,8 +14,8 @@ brain/
   topics/                   tier 2 — agent-centric topic files, loaded on demand
   log/                      tier 3 — append-only session logs
   inbox.md                  task-time eureka capture, drained by consolidation
-src/                        plugin implementation
-eval/                       harness, question sets, baselines, results
+src/                        plugin implementation (built at the end — see ROADMAP M7)
+eval/                       the validity / health script and its outputs
 ```
 
 ## The `type:` discriminator
@@ -39,8 +39,8 @@ A kasten state is valid iff:
 6. Every literature note line has a page anchor and a block ID.
 7. Every structure note cites a `prompted-by:` observation.
 8. Every zettel is self-contained (understandable without reading source or linked notes — see
-   [zettels.md](zettels.md) §self-containment). *Judged, not mechanically checkable; sampled in the harness.*
+   [zettels.md](zettels.md) §self-containment). *Judged by inspection, not mechanically checkable.*
 9. `brain/core.md` ≤ 100 lines; no world-claims in any brain file (post-M4).
 
-Rules 1–7 and 9 are mechanically checkable and form the basis of the M2 harness's automated
-checks; rule 8 is sampled with an LLM-judge.
+Rules 1–7 and 9 are mechanically checkable and form the basis of the **validity / health script**
+(ROADMAP M2). Rule 8 is judged by inspection (no automated scoring — Decision #12).

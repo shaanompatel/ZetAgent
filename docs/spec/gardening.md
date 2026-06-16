@@ -8,8 +8,9 @@ Duties:
 
 - **Orphan audit.** Zettels with no links in either direction → find homes or flag. Orphan rate
   is a tracked health signal (design doc §7).
-- **Near-duplicate audit.** Sample tag-overlapping zettel pairs; measure the dup rate. This is
-  the embedding-index trigger metric (Decision #7): exceeding the M2 target builds the index.
+- **Near-duplicate audit.** Review the validity script's tag-overlap near-duplicate candidates
+  (and sample beyond them). This is the embedding-index trigger signal (Decision #7/#10): if
+  grep-based dedup is shown to be missing semantic near-duplicates, build the index.
 - **Merge execution.** For confirmed duplicates: merge bodies, keep the better title, grep and
   rewrite all inbound links to the survivor, delete the loser. The one sanctioned
   note-deletion path.

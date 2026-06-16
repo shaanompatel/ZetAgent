@@ -113,7 +113,7 @@ Every link (each end) must survive:
 **No link beats a forced link.** When no relation honestly fits but two claims feel connected,
 make no link and note the cluster for a possible future structure note.
 
-## 5. Health signals (tracked by gardening / the harness)
+## 5. Health signals (reported by the validity / health script; acted on by gardening)
 
 - **Relation diversity.** If `extends`/`extended-by` is more than ~half of all links, the kasten
   is probably under-discriminating — re-audit (this is the monoculture alarm).

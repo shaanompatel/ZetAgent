@@ -54,9 +54,11 @@ anchor and (b) an Obsidian block ID for inbound links from zettels.
 ## 3. Anchors and block IDs
 
 - **Anchor format:** `(p.<page>, §<section>)` — page mandatory, section when available. The
-  anchor must point at a span that genuinely supports the note (this is what M2's
-  anchor-to-span verification checks). One anchor may serve several notes when a dense
-  span supports multiple ideas; that is expected, not a defect.
+  anchor must point at a span that genuinely supports the note — an authoring discipline. (The
+  validity script checks the anchor and block ID are *present* and that block-refs *resolve*;
+  whether the span actually supports the note is verified by inspection — Decision #12.) One
+  anchor may serve several notes when a dense span supports multiple ideas; that is expected,
+  not a defect.
 - **Block IDs:** `^<docabbrev>-<seq>` (e.g. `^aiayn-07`), stable forever — zettels link to
   them. Assigned in **creation order**: a note added in a later reading pass takes the next
   unused number, so IDs may read non-monotonically against document order. That is correct;

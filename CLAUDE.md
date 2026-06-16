@@ -21,7 +21,6 @@ We are building a knowledge agent (as a Claude Code plugin) that constructs and 
 - **Search-before-create**: before any new zettel or brain file, search existing ones and explicitly decide link / extend / merge vs. create.
 - **Zettels are atomic claims**, never topic summaries. If a note is turning into a wiki page, it's wrong.
 - **Structure notes (MOCs) are lazy**: created only when a cluster has been observed, never preemptively.
-- **The evaluation harness is built at milestone 2, not later.** Baselines (long-context, RAG) and synthesis-question sets are part of the build, not an afterthought.
 
 ## Repository layout
 

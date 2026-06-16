@@ -2,10 +2,16 @@
 
 > Persistent state across Claude Code sessions. Read at session start; update at session end and after each completed task. Design doc: `docs/zettelkasten-knowledge-agent-design.md` (authoritative).
 
+## Approach (Decision #13)
+
+**Spec-first, plugin-at-the-end.** We write and stress-test the *full* spec — ingestion → upkeep (consolidation, gardening) → usage (task-time traversal) — as plain markdown that an agent follows, and **distill it into a Claude Code plugin only at the very end** (M7). The hard part is the *method* (what makes a good read, a good zettel, a good link), not the packaging; proving the method as inspectable, debuggable docs before committing to plugin machinery keeps every weakness visible. (This is where plugin-conversion lives — the final milestone, not woven through earlier ones.)
+
+**Validation by subagent role-play.** Each milestone refines a slice of the spec and tests it by handing the spec, cold, to fresh Sonnet subagents and watching them work — observing **both the end product (notes, links, graph) and the reading / note-taking behavior** — then revising the spec from what we see. A deterministic integrity script (built in M2) measures graph validity and health signals; quality is judged by inspection (no evaluation harness — Decision #12).
+
 ## Status
 
-**Current milestone:** 2 — Single-document ingestion + integrity script (M1 complete)
-**Last session:** 2026-06-15 — M1 signed off (spec v0.6); repo cleaned. **Evaluation harness dropped (Decision #12):** no baselines/compounding-curve/LLM-judge; replaced by a deterministic integrity/health script.
+**Current milestone:** 2 — Ingestion deepening (reading strategy + single-doc stress test + validity script)
+**Last session:** 2026-06-16 — ROADMAP restructured around the spec-first / plugin-at-end philosophy (Decision #13); M2 reframed as ingestion deepening + corpus stress test. M1 complete (spec v0.6, validated on the attention paper). Eval harness dropped (Decision #12).
 
 ## Milestones
 
@@ -27,39 +33,52 @@ Produce `docs/spec.md`: file formats, frontmatter schemas (zettels, literature n
 - ✅ Repo cleanup: consolidated 3 role-play sets → 1 canonical (`docs/m1-roleplay/`, the v0.6 cold-run output); removed empty scaffold dirs
 - **Exit criteria:** ✅ user-approved spec (v0.6); role-play produced plausible, well-scoped literature notes, zettels, and a diversely-typed justified link network. Canonical worked example kept at `docs/m1-roleplay/` as the M1 reference / M2 gold standard.
 
-### M2 — Single-document ingestion + integrity script ⬜
-Pipeline: read → literature notes → zettels → link pass. Built against the user-provided corpus.
-(The ingestion *procedure* is already specified and twice-demonstrated end-to-end by the M1 cold runs — see `docs/m1-roleplay/findings.md`. The remaining ingestion work is operationalizing it — a repeatable invocation and large-document handling — not inventing it.)
-- ⬜ Document-reading approach (chunking/pass strategy) designed and tested deliberately — **the genuinely open part**: the small attention paper fit in one read, but large PDFs (e.g. `nemotron.pdf`, ~5 MB) do not
-- ⬜ Literature-note generation with source anchors
-- ⬜ Zettel distillation + typed/justified link pass
-- ⬜ **Integrity/health script** (deterministic, **NO LLM-as-judge** — Decision #12): run periodically after test ingestions.
-  - *Validity checks* (spec validity rules 1–7, 9): every zettel has ≥1 Sources block-ref; every `concepts:` tag exists in `concepts.md`; every link line has a valid relation + non-empty justification; every link is materialized at both ends with the correct inverse; no quotes outside literature notes; every literature-note line has a page anchor + block ID; every structure note has `prompted-by:`; `brain/core.md` ≤100 lines (once brain exists).
-  - *Graph integrity*: no broken `[[wikilinks]]`; every literature block-ref (`#^id`) resolves; orphan report (zettels with no links).
-  - *Health signals* (reported, not pass/fail): relation distribution (flag if `extends`/`extended-by` >~50%), `kind` distribution (flag if distilled-dominant), `parallels` rate, tag-overlap near-duplicate candidate pairs (for human review), basic counts.
-- **Exit criteria:** one document ingests cleanly into `kasten/`; user judges note/link quality acceptable on inspection; integrity script passes validity checks and reports health signals
+### M2 — Ingestion deepening: reading strategy + single-doc stress test ⬜
+The ingestion *procedure* was proven on one document (the attention paper) at M1 — a fresh subagent given the spec produced good literature notes, zettels, and a diversely-typed link graph (`docs/m1-roleplay/`). M2 makes the procedure **concrete and robust**, with the **reading strategy** as the main gap, and stress-tests it across diverse documents. Still the **single-document case**: each run ingests one document into its own fresh/empty kasten; the shared, growing kasten is M3.
 
-### M3 — Multi-document ingestion ⬜ (hardest; bulk of testing budget)
-- ⬜ Search-before-create under growing kasten
-- ⬜ Dedup strategy from M1 implemented and stress-tested
-- ⬜ Cross-document linking quality assessed **by inspection** (the rigorous baseline comparison / compounding-curve test is dropped — Decision #12). Optional lightweight check if a hypothesis answer is ever wanted: hand-answer a few pre-written synthesis questions from the kasten vs. from raw docs — no code, no judge.
-- **Exit criteria:** 10+ documents ingested; integrity script clean; dup rate (script's tag-overlap candidates + spot human review) and link quality (inspection) judged acceptable by user
+- ⬜ **Concretize the reading strategy.** It is currently only sketched in `spec/ingestion.md §1` (a thin skim → close read → recall-sweep shape); promote it to its own `spec/reading.md` and make it concrete. Target behavior: the agent **walks the document at its own pace — pausing to reflect, to question, to re-read, to jump back and reconcile, to jump forward and check — rather than a fixed linear scan.** Chunking is encouraged and **need not be linear**. The non-negotiable is *active thinking and reflection while reading*, not coverage mechanics. The previously-deferred token-budget windowing for oversized docs (`nemotron.pdf`, ~5 MB) falls out naturally from chunked, non-linear reading.
+- ⬜ **Validity / measurement script** (deterministic, **NO LLM-as-judge** — Decision #12), run after each test ingest:
+  - *Validity* (spec rules 1–7, 9): every zettel has ≥1 Sources block-ref; every `concepts:` tag exists in `concepts.md`; every link line has a valid relation + non-empty justification; every link materialized at both ends with the correct inverse; no quotes outside literature notes; every literature-note line has a page anchor + block ID; every structure note has `prompted-by:`; `brain/core.md` ≤100 lines (once brain exists).
+  - *Graph integrity*: no broken `[[wikilinks]]`; every literature block-ref (`#^id`) resolves; orphan report.
+  - *Measures / health signals*: relation distribution (flag if `extends`/`extended-by` >~50%), `kind` distribution (flag if distilled-dominant), `parallels` rate, tag-overlap near-duplicate candidates, basic counts.
+- ⬜ **Single-document stress test across the corpus — iterative.** Observe **both the behavior and the output**, not just the artifacts.
+  1. Run **one** fresh Sonnet subagent on a not-yet-used corpus document (e.g. a Mamba paper), ingesting per the revised spec into its own run dir under `docs/m2-stress/`.
+  2. Observe: the *reading/note-taking behavior* (does it actually pause, reflect, question, jump? how does it decide what becomes a zettel?) and the *end product* (notes, zettels, links) + the validity script's report.
+  3. Revise the spec from what we see.
+  4. Then run the **remaining** corpus documents through fresh subagents (each single-doc, independent), refining until ingestion is stable.
+- **Exit criteria:** a concrete, robust ingestion spec — especially the reading strategy — that holds up across several independent single-document ingests of diverse corpus documents; validity script working and run on each; user satisfied with **both** the subagents' reading behavior and their output.
 
-### M4 — Primary brain + consolidation ⬜ (Option A — strict, see design doc §4.2)
+### M3 — Multi-document ingestion ⬜ (hardest; the bulk of the testing budget)
+Begins once M2's ingestion spec is concrete and the single-doc stress tests satisfy. The shared, **growing** kasten is a different class of problem and introduces its own issues to spec and stress-test:
+- ⬜ Search-before-create under a **growing** kasten (never exercised in M1/M2 — every run there started from an empty kasten)
+- ⬜ Dedup strategy (Decision #10) stress-tested against the hard case: semantically-same / lexically-different claims across documents
+- ⬜ Cross-document linking quality, assessed **by inspection** (no baseline/compounding-curve comparison — Decision #12). Optional no-code check if ever wanted: hand-answer a few synthesis questions from the kasten vs. raw docs.
+- ⬜ Embedding-index trigger watch (Decision #7/#10): if the validity script's near-duplicate candidates show grep-based dedup is missing semantic duplicates, revisit the deferred embedding index
+- **Exit criteria:** 10+ documents ingested into one shared kasten; validity script clean; dup rate (script candidates + spot human review) and cross-doc link quality judged acceptable by user on inspection
+
+### M4 — Primary brain + consolidation ⬜ (upkeep; spec + stress-test; Option A — strict, see design doc §4.2)
 - ⬜ Tier structure (core/topics/log) + size caps
 - ⬜ Consolidation pass with explicit merge/supersede/delete and promotion rule
 - ⬜ Test: run consolidation every ~10 documents; inspect that the brain got better, not just bigger
 - **Exit criteria:** brain stays within caps over a 20-document run; no world-claims accumulating in brain
 
-### M5 — Task-time usage ⬜
+### M5 — Task-time usage ⬜ (usage; spec + stress-test)
 - ⬜ Traversal strategies for answering queries from the kasten
 - ⬜ Mid-task kasten updates (new zettels from eureka moments during work)
 - **Exit criteria:** synthesis questions answered via traversal with citations to zettels→literature→source spans
 
-### M6 — Gardening ⬜
+### M6 — Gardening ⬜ (upkeep; spec + stress-test)
 - ⬜ Orphan detection, near-duplicate merge, link audit (kasten)
 - ⬜ Tier-2 brain file merge/hygiene
 - **Exit criteria:** gardening pass measurably improves the integrity script's health signals (orphan rate, relation diversity, near-duplicate candidate count) on an aged kasten
+
+### M7 — Distill into the plugin ⬜ (only after the full spec is stable)
+With ingestion → upkeep → usage all specified and stress-tested, package the method as a Claude Code plugin. The heavy logic stays in the spec; the plugin components point at it.
+- ⬜ `plugin.json` manifest
+- ⬜ Commands / skills for each capability (ingest, consolidate, garden, query/traverse), referencing the spec
+- ⬜ Any agents/hooks needed; bundle the validity script
+- ⬜ Install + usage docs
+- **Exit criteria:** an installable plugin that reproduces the spec-driven workflow end to end. (Tooling: the `plugin-dev` and `skill-creator` skills.)
 
 ### Deferred (do not build now)
 - Option B gist layer — design doc §8.1; revisit after M3 results
@@ -81,6 +100,7 @@ Pipeline: read → literature notes → zettels → link pass. Built against the
 | 8 | ~~Compounding curve is the headline eval metric; agentic-RAG matched-budget baseline added; cost-per-query reported~~ — **superseded by #12** | design doc §6.1, §7 | 2026-06-12 |
 | 9 | Tier-1 cap: ~100 lines, eviction by demotion to tier 2 (oldest-untouched first) | design doc §4.3 | 2026-06-12 |
 | 10 | Dedup strategy: layered grep (claim-as-filename + concepts.md alias index + fixed 4-step search-before-create + pre-committed embedding trigger); no embedding index or claim registry at start | spec §2.1, §4, §6.1 | 2026-06-12 |
+| 13 | **Spec-first, plugin-at-the-end + validate-by-subagent-role-play.** Develop and stress-test the full spec (ingestion → upkeep → usage) as inspectable markdown; distill into a Claude Code plugin only at the end (M7). Each milestone refines a spec slice and tests it by handing it cold to fresh Sonnet subagents, observing **both behavior and output**, and revising. Resolves the earlier open question of where plugin-conversion lives. Per user direction. | ROADMAP Approach, §M2, §M7 | 2026-06-16 |
 | 12 | **Drop the evaluation harness entirely** — no compounding curve, no long-context/RAG/agentic-RAG baselines, no cost-per-query, no pre-registered synthesis-question scoring, and **no LLM-as-judge** (faithfulness / link-precision / self-containment scoring). Replace with a single **deterministic integrity/health script** (built in M2) run after test runs. **Trade-off accepted:** the project's central hypothesis (does the kasten beat RAG/long-context on synthesis?) will not be rigorously tested; note/link quality is judged by user inspection instead. Supersedes #4 and #8. **Conflicts with source docs that still carry the old plan and need amending if we want them consistent:** CLAUDE.md non-negotiable invariant ("eval harness built at M2"), design doc §6.1/§7, spec/layout.md (`eval/` description). Per user direction. | ROADMAP §M2; flagged: CLAUDE.md, design doc §6–7, spec/layout.md | 2026-06-15 |
 
 ## Open question raised this session (needs user awareness, not necessarily a decision)
@@ -100,6 +120,8 @@ Pipeline: read → literature notes → zettels → link pass. Built against the
 ## Session log
 
 (append entries here: date, what was done, what changed, next step)
+
+- **2026-06-16 (ROADMAP restructure)** — Reframed the roadmap around an explicit **spec-first / plugin-at-the-end** philosophy (Decision #13): the full spec (ingestion → upkeep → usage) is developed and stress-tested via subagent role-play, and the plugin is a final distillation milestone (**M7**, newly added) — this is where plugin-conversion lives. **M2 rewritten** from "single-doc ingestion + integrity script" to **"ingestion deepening"**: (1) concretize the reading strategy (promote to `spec/reading.md`; agent reads at its own pace — pause, reflect, question, jump back/forward; non-linear chunking; active reflection over coverage mechanics), (2) build the deterministic validity/measurement script, (3) iterative single-doc stress test across the corpus — one fresh Sonnet subagent per not-yet-used document, observing **behavior and output**, revise spec, then run the rest. M3 reframed as the multi-doc (shared growing kasten) problem set. M4–M6 labeled as upkeep/usage spec+test milestones. **Next:** M2 step 1 — rewrite the reading strategy into a concrete `spec/reading.md`.
 
 - **2026-06-15 (scope change)** — User decided to **drop the evaluation harness entirely** (Decision #12): no compounding curve, no RAG/long-context/agentic-RAG baselines, no cost-per-query, no LLM-as-judge. Replaced by a deterministic **integrity/health script** (M2) run after test runs — validity-rule checks + graph integrity + reported health signals. Flagged the consequence (no rigorous central-hypothesis test; quality judged by inspection) and the no-code fallback if a hypothesis answer is ever wanted. Updated M2 (retitled, harness bullet → integrity-script bullet, exit criteria), M3 (central-test bullet → inspection), M6 (exit criteria), decisions (#4/#8 superseded, #12 added), status, open questions. **Source docs still carry the old harness plan (CLAUDE.md invariant, design doc §6–7, spec/layout.md `eval/`) — awaiting user call on whether to reconcile them.** **Next:** M2 — reading approach (esp. large docs) + ingestion as a repeatable invocation + the integrity script; first real ingest into `kasten/`.
 
