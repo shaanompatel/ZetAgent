@@ -127,3 +127,51 @@ def test_integrity_flags_block_ref_to_missing_doc(tmp_path):
     (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
     findings = validate.check_integrity(validate.load_kasten(root))
     assert any(f.rule == 'integrity' and 'nodoc' in f.message for f in findings)
+
+
+def test_rule4_valid_kasten_passes(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    assert validate.check_bidirectional(k) == []
+
+
+def test_rule4_flags_inverse_mismatch(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    # B says extended-by instead of the correct exemplifies
+    bad = helpers.ZET_B.replace('exemplifies [[attention-is-content-addressing]]',
+                                'extended-by [[attention-is-content-addressing]]')
+    (root / 'kasten' / 'zettels' / 'self-attention-connects-all-positions.md').write_text(bad)
+    findings = validate.check_bidirectional(validate.load_kasten(root))
+    assert any(f.rule == 'rule4' and 'inverse' in f.message for f in findings)
+
+
+def test_rule4_flags_missing_inverse(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    # remove B's reciprocal link line entirely
+    out = [ln for ln in helpers.ZET_B.splitlines()
+           if not ln.startswith('- exemplifies')]
+    (root / 'kasten' / 'zettels' / 'self-attention-connects-all-positions.md').write_text('\n'.join(out) + '\n')
+    findings = validate.check_bidirectional(validate.load_kasten(root))
+    assert any(f.rule == 'rule4' and 'not materialized' in f.message for f in findings)
+
+
+def test_rule4_flags_duplicate_link_line(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    # A carries a second, conflicting line to the same target (the fixture bug class)
+    extra = ('- generalizes [[self-attention-connects-all-positions]] — one instance.\n'
+             '- contextualized-by [[self-attention-connects-all-positions]] — duplicate edge.')
+    bad = helpers.ZET_A.replace(
+        '- generalizes [[self-attention-connects-all-positions]] — the constant-hop '
+        "connectivity is one instance of content-addressing's position-blind retrieval.",
+        extra)
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.check_bidirectional(validate.load_kasten(root))
+    assert any(f.rule == 'rule4' and 'two link lines' in f.message for f in findings)
+
+
+def test_rule4_flags_self_link(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.ZET_A.replace('[[self-attention-connects-all-positions]]',
+                                '[[attention-is-content-addressing]]')
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.check_bidirectional(validate.load_kasten(root))
+    assert any(f.rule == 'rule4' and 'self-link' in f.message for f in findings)

@@ -255,6 +255,57 @@ def check_link_lines(k: Kasten) -> list:
     return findings
 
 
+def check_bidirectional(k: Kasten) -> list:
+    findings = []
+    edges = {}  # (src_slug, dst_slug) -> list[LinkLine]
+    for z in k.zettels.values():
+        for link in z.links:
+            edges.setdefault((z.slug, link.target), []).append(link)
+
+    # self-links and duplicate same-direction lines
+    for (src, dst), lines in edges.items():
+        if src == dst:
+            findings.append(Finding(
+                'error', 'rule4', f'self-link [[{dst}]]',
+                f'{src}.md:{lines[0].lineno}'))
+            continue
+        if len(lines) > 1:
+            rels = ' + '.join(l.relation for l in lines)
+            findings.append(Finding(
+                'error', 'rule4',
+                f'two link lines to [[{dst}]] ({rels}); one relationship per pair',
+                f'{src}.md:{lines[0].lineno}'))
+
+    # reconcile each unordered pair once
+    seen = set()
+    for (src, dst), lines in edges.items():
+        if src == dst or dst not in k.zettels:
+            continue
+        pair = frozenset((src, dst))
+        if pair in seen:
+            continue
+        seen.add(pair)
+        fwd = edges.get((src, dst), [])
+        rev = edges.get((dst, src), [])
+        if not rev:
+            findings.append(Finding(
+                'error', 'rule4',
+                f'link [[{src}]] -> [[{dst}]] not materialized at [[{dst}]]',
+                f'{src}.md:{fwd[0].lineno}'))
+            continue
+        r_fwd = fwd[0].relation
+        r_rev = rev[0].relation
+        if r_fwd not in RELATIONS or r_rev not in RELATIONS:
+            continue  # rule 3 already reports invalid relations
+        if INVERSE[r_fwd] != r_rev:
+            findings.append(Finding(
+                'error', 'rule4',
+                f'inverse mismatch: [[{src}]] "{r_fwd}" but [[{dst}]] says '
+                f'"{r_rev}" (expected "{INVERSE[r_fwd]}")',
+                f'{src}.md:{fwd[0].lineno}'))
+    return findings
+
+
 def check_integrity(k: Kasten) -> list:
     findings = []
     linkable = set(k.zettels) | set(k.structures)
