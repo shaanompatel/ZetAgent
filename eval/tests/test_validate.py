@@ -239,3 +239,33 @@ def test_rule6_flags_reader_note_missing_block_id(tmp_path):
     (root / 'kasten' / 'literature' / 'src.md').write_text(bad)
     findings = validate.check_litnotes(validate.load_kasten(root))
     assert any(f.rule == 'rule6' and 'block ID' in f.message for f in findings)
+
+
+STRUCT_OK = """---
+type: structure
+prompted-by: "brain/log/2026-06-18-1.md — cluster: attention"
+created: 2026-06-18
+---
+
+# Attention cluster
+
+A cluster about attention.
+
+- [[attention-is-content-addressing]] — entry point.
+- [[self-attention-connects-all-positions]] — the connectivity axis.
+"""
+
+
+def test_rule7_valid_structure_note_passes(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    helpers.write_kasten(root, structures=[('attention-cluster', STRUCT_OK)])
+    assert validate.check_structure(validate.load_kasten(root)) == []
+
+
+def test_rule7_flags_missing_prompted_by(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = '\n'.join(ln for ln in STRUCT_OK.splitlines()
+                    if not ln.startswith('prompted-by:')) + '\n'
+    helpers.write_kasten(root, structures=[('attention-cluster', bad)])
+    findings = validate.check_structure(validate.load_kasten(root))
+    assert any(f.rule == 'rule7' for f in findings)

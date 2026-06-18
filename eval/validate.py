@@ -362,6 +362,17 @@ def check_litnotes(k: Kasten) -> list:
     return findings
 
 
+def check_structure(k: Kasten) -> list:
+    findings = []
+    for s in k.structures.values():
+        if not s.fm.get('prompted-by', '').strip():
+            findings.append(Finding(
+                'error', 'rule7',
+                'structure note missing prompted-by:',
+                f'{s.path.name}'))
+    return findings
+
+
 def check_integrity(k: Kasten) -> list:
     findings = []
     linkable = set(k.zettels) | set(k.structures)
