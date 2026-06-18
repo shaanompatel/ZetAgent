@@ -53,3 +53,19 @@ def test_load_kasten_parses_zettels_links_sources(tmp_path):
 
     lit = k.litnotes['src']
     assert {'src-01', 'src-02', 'src-03'} <= lit.block_ids
+
+
+def test_rule2_valid_kasten_has_no_concept_errors(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    assert validate.check_concepts(k) == []
+
+
+def test_rule2_flags_unknown_concept_tag(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.ZET_A.replace('concepts: [attention]', 'concepts: [made-up-concept]')
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.check_concepts(validate.load_kasten(root))
+    assert len(findings) == 1
+    assert findings[0].severity == 'error'
+    assert findings[0].rule == 'rule2'
+    assert 'made-up-concept' in findings[0].message

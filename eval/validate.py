@@ -104,6 +104,16 @@ class Kasten:
     brain_core: Path = None
 
 
+# ---------------------------------------------------------------- findings
+
+@dataclass
+class Finding:
+    severity: str   # 'error' | 'flag'
+    rule: str
+    message: str
+    location: str = ''
+
+
 # ---------------------------------------------------------------- regexes
 
 LINK_RE = re.compile(r'^-\s+([A-Za-z][A-Za-z-]*)\s+\[\[([^\]]+?)\]\]\s*(?:[—–-]\s*(.*\S))?\s*$')
@@ -197,3 +207,17 @@ def load_kasten(run_dir) -> Kasten:
     brain_core = run_dir / 'brain' / 'core.md'
     brain_core = brain_core if brain_core.exists() else None
     return Kasten(run_dir, zettels, litnotes, structures, concepts, brain_core)
+
+
+# ---------------------------------------------------------------- checks
+
+def check_concepts(k: Kasten) -> list:
+    findings = []
+    for z in k.zettels.values():
+        for tag in z.concepts:
+            if tag not in k.concepts:
+                findings.append(Finding(
+                    'error', 'rule2',
+                    f'concept tag "{tag}" not in concepts.md',
+                    f'{z.path.name}'))
+    return findings
