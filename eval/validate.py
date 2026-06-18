@@ -5,13 +5,6 @@ Spec: docs/spec/validity-script.md. Standard library only.
 """
 from __future__ import annotations
 
-import re
-import sys
-import statistics
-from collections import Counter
-from dataclasses import dataclass, field
-from pathlib import Path
-
 
 def parse_frontmatter(fm_text: str) -> dict:
     """Parse the YAML subset the spec uses: key: value, [a, b] lists, quotes."""
