@@ -322,6 +322,46 @@ def check_quotes(k: Kasten) -> list:
     return findings
 
 
+def check_litnotes(k: Kasten) -> list:
+    findings = []
+    for lit in k.litnotes.values():
+        for lineno, raw in lit.lines:
+            body = raw.strip()
+            if not body or body.startswith('#') or body.startswith('---'):
+                continue
+            is_bullet = body.startswith('- ')
+            remainder = body[2:].strip() if is_bullet else body
+            has_id = bool(BLOCKID_RE.search(raw))
+            has_anchor = bool(ANCHOR_RE.search(raw))
+
+            if remainder.startswith('>'):
+                if ASIDE_RE.match(remainder):          # reader note
+                    if not has_id:
+                        findings.append(Finding(
+                            'error', 'rule6',
+                            'reader note missing block ID',
+                            f'{lit.path.name}:{lineno}'))
+                else:                                  # quote == source note
+                    if not has_anchor:
+                        findings.append(Finding(
+                            'error', 'rule6', 'quote missing page anchor',
+                            f'{lit.path.name}:{lineno}'))
+                    if not has_id:
+                        findings.append(Finding(
+                            'error', 'rule6', 'quote missing block ID',
+                            f'{lit.path.name}:{lineno}'))
+            elif is_bullet:                            # source note
+                if not has_anchor:
+                    findings.append(Finding(
+                        'error', 'rule6', 'source note missing page anchor',
+                        f'{lit.path.name}:{lineno}'))
+                if not has_id:
+                    findings.append(Finding(
+                        'error', 'rule6', 'source note missing block ID',
+                        f'{lit.path.name}:{lineno}'))
+    return findings
+
+
 def check_integrity(k: Kasten) -> list:
     findings = []
     linkable = set(k.zettels) | set(k.structures)

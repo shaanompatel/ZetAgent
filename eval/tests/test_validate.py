@@ -204,3 +204,38 @@ def test_rule5_flags_bare_quote_in_zettel(tmp_path):
     (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
     findings = validate.check_quotes(validate.load_kasten(root))
     assert any(f.rule == 'rule5' for f in findings)
+
+
+def test_rule6_valid_litnote_passes(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    assert validate.check_litnotes(k) == []
+
+
+def test_rule6_flags_source_note_missing_anchor(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.LIT_SRC.replace(
+        '- Self-attention links all positions directly. (p.1, §1) ^src-01',
+        '- Self-attention links all positions directly. ^src-01')
+    (root / 'kasten' / 'literature' / 'src.md').write_text(bad)
+    findings = validate.check_litnotes(validate.load_kasten(root))
+    assert any(f.rule == 'rule6' and 'anchor' in f.message for f in findings)
+
+
+def test_rule6_flags_source_note_missing_block_id(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.LIT_SRC.replace(
+        '- Self-attention links all positions directly. (p.1, §1) ^src-01',
+        '- Self-attention links all positions directly. (p.1, §1)')
+    (root / 'kasten' / 'literature' / 'src.md').write_text(bad)
+    findings = validate.check_litnotes(validate.load_kasten(root))
+    assert any(f.rule == 'rule6' and 'block ID' in f.message for f in findings)
+
+
+def test_rule6_flags_reader_note_missing_block_id(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.LIT_SRC.replace(
+        '  > comment: feels like content addressing. ^src-03',
+        '  > comment: feels like content addressing.')
+    (root / 'kasten' / 'literature' / 'src.md').write_text(bad)
+    findings = validate.check_litnotes(validate.load_kasten(root))
+    assert any(f.rule == 'rule6' and 'block ID' in f.message for f in findings)
