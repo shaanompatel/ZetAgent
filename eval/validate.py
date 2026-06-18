@@ -120,6 +120,9 @@ LINK_RE = re.compile(r'^-\s+([A-Za-z][A-Za-z-]*)\s+\[\[([^\]]+?)\]\]\s*(?:[—�
 WIKILINK_RE = re.compile(r'\[\[([^\]]+)\]\]')
 SRC_RE = re.compile(r'\[\[([^\]#]+)#\^([^\]]+)\]\]')
 BLOCKID_RE = re.compile(r'\^([A-Za-z0-9][A-Za-z0-9-]*)')
+# A reader/agent aside: '> <tag>: ...' where <tag> is lowercase words.
+ASIDE_RE = re.compile(r'^>\s*[a-z][a-z ]*:')
+ANCHOR_RE = re.compile(r'\(p\.\s*\d')
 
 
 def _as_list(val):
@@ -303,6 +306,19 @@ def check_bidirectional(k: Kasten) -> list:
                 f'inverse mismatch: [[{src}]] "{r_fwd}" but [[{dst}]] says '
                 f'"{r_rev}" (expected "{INVERSE[r_fwd]}")',
                 f'{src}.md:{fwd[0].lineno}'))
+    return findings
+
+
+def check_quotes(k: Kasten) -> list:
+    findings = []
+    for z in k.zettels.values():
+        for lineno, text in z.blockquotes:
+            if not ASIDE_RE.match(text):
+                findings.append(Finding(
+                    'error', 'rule5',
+                    'blockquote in zettel is not a "> <tag>:" aside '
+                    '(possible quote — quotes belong only in literature notes)',
+                    f'{z.path.name}:{lineno}'))
     return findings
 
 

@@ -175,3 +175,32 @@ def test_rule4_flags_self_link(tmp_path):
     (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
     findings = validate.check_bidirectional(validate.load_kasten(root))
     assert any(f.rule == 'rule4' and 'self-link' in f.message for f in findings)
+
+
+def test_rule5_allows_agent_inference_aside(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    aside = (
+        'Attention retrieves values by query-key similarity rather than by position, '
+        'a soft form of associative lookup.\n\n'
+        '> agent inference: this generalizes beyond sequences.')
+    bad = helpers.ZET_A.replace(
+        'Attention retrieves values by query-key similarity rather than by position, '
+        'a soft form of associative lookup.',
+        aside)
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    assert validate.check_quotes(validate.load_kasten(root)) == []
+
+
+def test_rule5_flags_bare_quote_in_zettel(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    quoted = (
+        'Attention retrieves values by query-key similarity rather than by position, '
+        'a soft form of associative lookup.\n\n'
+        '> "Attention is all you need."')
+    bad = helpers.ZET_A.replace(
+        'Attention retrieves values by query-key similarity rather than by position, '
+        'a soft form of associative lookup.',
+        quoted)
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.check_quotes(validate.load_kasten(root))
+    assert any(f.rule == 'rule5' for f in findings)
