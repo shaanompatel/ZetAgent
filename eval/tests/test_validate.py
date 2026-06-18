@@ -97,3 +97,33 @@ def test_rule3_flags_empty_justification(tmp_path):
     (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text('\n'.join(out) + '\n')
     findings = validate.check_link_lines(validate.load_kasten(root))
     assert any(f.rule == 'rule3' and 'justification' in f.message for f in findings)
+
+
+def test_integrity_valid_kasten_passes(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    assert validate.check_integrity(k) == []
+
+
+def test_integrity_flags_broken_wikilink(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.ZET_A.replace('[[self-attention-connects-all-positions]]',
+                                '[[does-not-exist]]')
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.check_integrity(validate.load_kasten(root))
+    assert any(f.rule == 'integrity' and 'does-not-exist' in f.message for f in findings)
+
+
+def test_integrity_flags_dangling_block_ref(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.ZET_A.replace('[[src#^src-02]]', '[[src#^src-99]]')
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.check_integrity(validate.load_kasten(root))
+    assert any(f.rule == 'integrity' and 'src-99' in f.message for f in findings)
+
+
+def test_integrity_flags_block_ref_to_missing_doc(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.ZET_A.replace('[[src#^src-02]]', '[[nodoc#^x-01]]')
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.check_integrity(validate.load_kasten(root))
+    assert any(f.rule == 'integrity' and 'nodoc' in f.message for f in findings)

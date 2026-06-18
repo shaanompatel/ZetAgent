@@ -253,3 +253,38 @@ def check_link_lines(k: Kasten) -> list:
                     f'empty justification on link to [[{link.target}]]',
                     f'{z.path.name}:{link.lineno}'))
     return findings
+
+
+def check_integrity(k: Kasten) -> list:
+    findings = []
+    linkable = set(k.zettels) | set(k.structures)
+    # link targets resolve to a zettel or structure note
+    for z in k.zettels.values():
+        for link in z.links:
+            if link.target and link.target not in linkable:
+                findings.append(Finding(
+                    'error', 'integrity',
+                    f'broken wikilink [[{link.target}]]',
+                    f'{z.path.name}:{link.lineno}'))
+    for s in k.structures.values():
+        for target, lineno in s.link_targets:
+            if target not in k.zettels:
+                findings.append(Finding(
+                    'error', 'integrity',
+                    f'broken wikilink [[{target}]]',
+                    f'{s.path.name}:{lineno}'))
+    # source block-refs resolve to an existing block id in an existing litnote
+    for z in k.zettels.values():
+        for src in z.sources:
+            lit = k.litnotes.get(src.doc)
+            if lit is None:
+                findings.append(Finding(
+                    'error', 'integrity',
+                    f'source ref to missing literature note [[{src.doc}]]',
+                    f'{z.path.name}:{src.lineno}'))
+            elif src.block_id not in lit.block_ids:
+                findings.append(Finding(
+                    'error', 'integrity',
+                    f'dangling block-ref [[{src.doc}#^{src.block_id}]]',
+                    f'{z.path.name}:{src.lineno}'))
+    return findings
