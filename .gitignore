@@ -1,2 +1,7 @@
 # Source documents are user-provided and may be copyrighted; kept out of the repo by default (CLAUDE.md).
 corpus/
+
+# Python test artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
