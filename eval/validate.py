@@ -211,6 +211,20 @@ def load_kasten(run_dir) -> Kasten:
 
 # ---------------------------------------------------------------- checks
 
+INVERSE = {
+    'exemplifies': 'generalizes', 'generalizes': 'exemplifies',
+    'extends': 'extended-by', 'extended-by': 'extends',
+    'supports': 'supported-by', 'supported-by': 'supports',
+    'qualifies': 'qualified-by', 'qualified-by': 'qualifies',
+    'contextualizes': 'contextualized-by', 'contextualized-by': 'contextualizes',
+    'prerequisite': 'prerequisite-for', 'prerequisite-for': 'prerequisite',
+    'contradicts': 'contradicts',
+    'parallels': 'parallels',
+}
+RELATIONS = set(INVERSE)
+SYMMETRIC = {'contradicts', 'parallels'}
+
+
 def check_concepts(k: Kasten) -> list:
     findings = []
     for z in k.zettels.values():
@@ -220,4 +234,22 @@ def check_concepts(k: Kasten) -> list:
                     'error', 'rule2',
                     f'concept tag "{tag}" not in concepts.md',
                     f'{z.path.name}'))
+    return findings
+
+
+def check_link_lines(k: Kasten) -> list:
+    findings = []
+    for z in k.zettels.values():
+        for link in z.links:
+            if link.relation not in RELATIONS:
+                findings.append(Finding(
+                    'error', 'rule3',
+                    f'invalid or missing relation "{link.relation}" on link to '
+                    f'[[{link.target}]]',
+                    f'{z.path.name}:{link.lineno}'))
+            if not link.justification:
+                findings.append(Finding(
+                    'error', 'rule3',
+                    f'empty justification on link to [[{link.target}]]',
+                    f'{z.path.name}:{link.lineno}'))
     return findings

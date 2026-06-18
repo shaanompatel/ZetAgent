@@ -69,3 +69,31 @@ def test_rule2_flags_unknown_concept_tag(tmp_path):
     assert findings[0].severity == 'error'
     assert findings[0].rule == 'rule2'
     assert 'made-up-concept' in findings[0].message
+
+
+def test_rule3_valid_kasten_passes(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    assert validate.check_link_lines(k) == []
+
+
+def test_rule3_flags_unknown_relation(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.ZET_A.replace('generalizes [[self-attention',
+                                'relatesto [[self-attention')
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.check_link_lines(validate.load_kasten(root))
+    assert any(f.rule == 'rule3' and 'relatesto' in f.message for f in findings)
+
+
+def test_rule3_flags_empty_justification(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    lines = helpers.ZET_A.splitlines()
+    out = []
+    for ln in lines:
+        if ln.startswith('- generalizes'):
+            out.append('- generalizes [[self-attention-connects-all-positions]]')
+        else:
+            out.append(ln)
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text('\n'.join(out) + '\n')
+    findings = validate.check_link_lines(validate.load_kasten(root))
+    assert any(f.rule == 'rule3' and 'justification' in f.message for f in findings)
