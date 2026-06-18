@@ -26,3 +26,4 @@ def test_split_frontmatter_no_frontmatter():
     fm, body, body_start = validate.split_frontmatter('# Title\nbody\n')
     assert fm == {}
     assert body_start == 1
+    assert body == '# Title\nbody\n'

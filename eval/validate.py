@@ -35,4 +35,6 @@ def split_frontmatter(text: str):
                 fm = parse_frontmatter('\n'.join(lines[1:i]))
                 body = '\n'.join(lines[i + 1:])
                 return fm, body, i + 2
+        # Opening --- found but no closing --- — return malformed sentinel
+        return {'_malformed': True}, text, 1
     return {}, text, 1
