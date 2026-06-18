@@ -269,3 +269,22 @@ def test_rule7_flags_missing_prompted_by(tmp_path):
     helpers.write_kasten(root, structures=[('attention-cluster', bad)])
     findings = validate.check_structure(validate.load_kasten(root))
     assert any(f.rule == 'rule7' for f in findings)
+
+
+def test_rule9_no_brain_is_fine(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    assert k.brain_core is None
+    assert validate.check_brain(k) == []
+
+
+def test_rule9_brain_core_within_cap_passes(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    helpers.write_kasten(root, brain_core='\n'.join(f'line {i}' for i in range(50)))
+    assert validate.check_brain(validate.load_kasten(root)) == []
+
+
+def test_rule9_flags_oversized_brain_core(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    helpers.write_kasten(root, brain_core='\n'.join(f'line {i}' for i in range(101)))
+    findings = validate.check_brain(validate.load_kasten(root))
+    assert any(f.rule == 'rule9' for f in findings)

@@ -373,6 +373,21 @@ def check_structure(k: Kasten) -> list:
     return findings
 
 
+BRAIN_CORE_CAP = 100
+
+
+def check_brain(k: Kasten) -> list:
+    findings = []
+    if k.brain_core is not None:
+        n = len(k.brain_core.read_text().splitlines())
+        if n > BRAIN_CORE_CAP:
+            findings.append(Finding(
+                'error', 'rule9',
+                f'brain/core.md is {n} lines (cap {BRAIN_CORE_CAP})',
+                'brain/core.md'))
+    return findings
+
+
 def check_integrity(k: Kasten) -> list:
     findings = []
     linkable = set(k.zettels) | set(k.structures)
