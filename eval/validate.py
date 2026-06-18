@@ -106,7 +106,7 @@ class Kasten:
 
 # ---------------------------------------------------------------- regexes
 
-LINK_RE = re.compile(r'^-\s+([A-Za-z-]+)\s+\[\[([^\]]+?)\]\]\s*(?:[—–-]\s*(.*\S))?\s*$')
+LINK_RE = re.compile(r'^-\s+([A-Za-z][A-Za-z-]*)\s+\[\[([^\]]+?)\]\]\s*(?:[—–-]\s*(.*\S))?\s*$')
 WIKILINK_RE = re.compile(r'\[\[([^\]]+)\]\]')
 SRC_RE = re.compile(r'\[\[([^\]#]+)#\^([^\]]+)\]\]')
 BLOCKID_RE = re.compile(r'\^([A-Za-z0-9][A-Za-z0-9-]*)')
