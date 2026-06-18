@@ -86,13 +86,13 @@ Overall approach: **Ahrens' note taxonomy + Luhmann's linking discipline, minus 
 | Note type | Role in this system |
 |---|---|
 | Fleeting notes | Primary-brain entries (§4) |
-| Literature notes | Per-document artifacts in `literature/`: atomic-ish notes **with** source anchors and page references |
+| Literature notes | Per-document artifacts in `literature/`: an engaged reader's notes — faithful **source notes** (with anchors and page references) plus the reader's own **marked thoughts** (comments, questions, predictions, connections). *(Update 2026-06-18, Decision #14: originally faithful-only; reader thoughts are now welcomed in this layer, clearly marked, so corpus-fact stays distinguishable from agent voice — see spec/literature-notes.md.)* |
 | Permanent notes | The zettels proper: agent's own words, source-cited, quote-free |
 
 The literature-note layer is retained as a distinct intermediate for two agent-specific reasons:
 
 - **Provenance.** Every zettel traces to literature notes, which trace to a document span — the structural defense against hallucinated content.
-- **Two-pass ingestion.** Extract faithfully (pass 1), then distill freely (pass 2), instead of asking the model to do both simultaneously.
+- **Two-pass ingestion.** Read and capture (pass 1), then distill and synthesize (pass 2), instead of asking the model to do both simultaneously. *(Update 2026-06-18, Decision #14: pass 1 is engaged reading — faithful source notes plus the reader's marked thoughts — not pure extraction; and pass 2 may re-enter the source, not only the literature notes. The provenance chain is unchanged: every zettel still traces to a literature-note block to a document span.)*
 
 ### 5.2 Linking: Typed and Justified
 

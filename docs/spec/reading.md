@@ -2,9 +2,10 @@
 
 Reading is the act of *understanding* a document, not scanning it. It is the first half of
 ingestion ([ingestion.md](ingestion.md)): its product is the literature notes
-([literature-notes.md](literature-notes.md)), whose discipline is **high recall** — and recall
-requires more than one look. This file specifies *how a document is read*; literature-notes.md
-owns the resulting artifact, and ingestion.md owns the two-pass flow that reading feeds.
+([literature-notes.md](literature-notes.md)) — faithful source notes plus the reader's own marked
+thoughts — and good, engaged reading requires more than one look. This file specifies *how a
+document is read*; literature-notes.md owns the resulting artifact, and ingestion.md owns the
+two-pass flow that reading feeds.
 
 This is a spec for the *approach*, not a script of tool calls. It describes what good reading is;
 the mechanics of carrying it out are distilled into the plugin later (ROADMAP M7).
@@ -43,8 +44,10 @@ follows.
 ## 3. Metabolize before advancing
 
 The load-bearing discipline. Before moving on from the region you are reading, **understand it,
-and capture that understanding as literature notes** ([literature-notes.md](literature-notes.md)).
-You do not reach for more material while the current material is still unmetabolized.
+and capture that understanding as literature notes** ([literature-notes.md](literature-notes.md)) —
+both faithful *source notes* of what the region says and your own *reader notes* reacting to it
+(questions it raises, predictions, connections). You do not reach for more material while the
+current material is still unmetabolized.
 
 This is the forcing function. The next move through the document is *earned* by understanding the
 current region — the literature notes are the evidence that the metabolizing actually happened.
@@ -55,7 +58,9 @@ eventually writes.
 ## 4. The moves, named
 
 The non-linear moves of §1, with the trigger that should prompt each. They are reading behaviors,
-not numbered steps — use the one the material calls for, when it calls for it.
+not numbered steps — use the one the material calls for, when it calls for it. Each move tends to
+produce a *reader note* ([literature-notes.md](literature-notes.md)): a reconcile becomes a
+connection or a noted tension, a verify-forward resolves (or sharpens) a question.
 
 - **Reconcile (jump back).** A new claim touches something read earlier. Go back and ask: does
   this agree with it, refine it, or contradict it? Reconciling as you read is what surfaces
@@ -75,10 +80,10 @@ only make sense in hindsight, caveats in footnotes, cross-references resolved la
 by a figure or table but never stated in prose. Notes added here take the next block IDs in
 creation order; never renumber ([literature-notes.md](literature-notes.md)).
 
-Reading's own bar is understanding and recall, not page-count coverage. Whether every
-*load-bearing* region produced a durable claim is checked downstream, at zettel time, by the
-central-mechanism coverage check ([ingestion.md](ingestion.md) §2) — reading does not also carry a
-separate coverage ledger.
+Reading's own bar is understanding and meaningful coverage, not page-count completeness or
+transcription. Whether a *load-bearing* region was worth a durable claim is considered downstream,
+at zettel time (the coverage prompt in [ingestion.md](ingestion.md) §2) — reading does not also
+carry a separate coverage ledger.
 
 ## 6. Large documents
 

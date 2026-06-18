@@ -33,10 +33,14 @@ A kasten state is valid iff:
 2. Every zettel's `concepts:` tags all exist in `kasten/concepts.md`.
 3. Every link line (either end) has a relation from [links.md](links.md) and a non-empty,
    specific justification.
-4. **Every link is materialized at both notes** (the relationship appears, with the inverse
-   relation, in the target note too).
+4. **Every link is materialized at both notes** (the relationship appears, with the correct
+   *inverse* relation, in the target note too), and **each unordered pair of zettels carries
+   exactly one relationship** (no duplicate or conflicting relations between the same two notes —
+   see [links.md](links.md) §2–3, [ingestion.md](ingestion.md) §2 step 4).
 5. No quotes outside literature notes.
-6. Every literature note line has a page anchor and a block ID.
+6. Every **source** note line has a page anchor and a block ID; every **reader** note line is
+   marked as such (a `> <tag>:` aside) and has a block ID (page anchor optional — present only
+   when a span prompted it). See [literature-notes.md](literature-notes.md) §1–3.
 7. Every structure note cites a `prompted-by:` observation.
 8. Every zettel is self-contained (understandable without reading source or linked notes — see
    [zettels.md](zettels.md) §self-containment). *Judged by inspection, not mechanically checkable.*

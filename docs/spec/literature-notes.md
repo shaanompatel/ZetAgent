@@ -1,30 +1,44 @@
 # Spec — Literature notes
 
 One file per ingested document: `kasten/literature/<doc-slug>.md`, where `<doc-slug>` matches
-the corpus filename minus extension. Literature notes are the faithful, source-anchored layer
-(Ahrens' "literature notes"); they are the first link of the provenance chain and the raw
-material pass 2 distills from.
+the corpus filename minus extension. Literature notes are the agent's **engaged reading** of the
+document — a mix of faithful, source-anchored capture and the reader's own marked thinking. The
+faithful captures are the first link of the provenance chain; the whole layer is what pass 2
+reads, explores, and distills from (pass 2 may also re-enter the source — [ingestion.md](ingestion.md)).
 
-## 1. Extraction is high-recall, not selective
+## 1. Active reading, not transcription
 
-The defining discipline of this layer is **coverage**. Pass 1 captures *every distinct idea
-the document contains that could plausibly matter later* — findings, definitions,
-argument-steps, design choices, motivations, caveats, results, even asides — at fine
-granularity. Selection (what deserves a zettel) is pass 2's job and must not be pre-empted
-here; under-extracting in pass 1 silently caps everything downstream, because a zettel can
-only distill an idea that was captured.
+Literature notes are what an engaged reader writes while reading: the important and interesting
+ideas, plus their own reactions to them — comments, questions, predictions, connections. They
+are **not** a bulleted rewrite of the source into atomic fragments. A literature layer that
+merely restates every sentence of the document is high-effort and low-value: it adds nothing a
+re-read of the source wouldn't, and it buries the few ideas that matter under transcription. The
+failure mode this section exists to prevent is exactly that — notes that "do nothing more than
+rewrite the source document into atomic, bulleted form."
 
-Practical bar:
+Two kinds of line, always visibly distinct:
 
-- **One note per distinct idea, not per section.** A paragraph often holds several ideas; a
-  section often holds a dozen. If a literature note bundles two ideas, split it.
-- **Over-capture is cheap and correct.** Notes that turn out to matter to nothing show up only
-  as un-cited blocks — harmless. Ideas never captured are invisible losses. Bias toward more.
-- A document of substance yields *many* literature notes. If a multi-page paper produced only
-  a couple dozen, suspect under-extraction and re-read (the recall sweep, [reading.md](reading.md)
-  §5).
-- **Faithful, not interpretive.** Record what the document says, including what seems
-  unimportant. Distillation judgment, synthesis, and inference are deferred entirely to pass 2.
+- **Source notes — what the document says.** Faithful restatements of the document's actual
+  content (findings, definitions, mechanisms, design choices, results, caveats), in the agent's
+  own words, each carrying a page/section anchor and a block ID. These are the non-negotiable
+  truths drawn straight from the text, and they are the provenance anchors zettels cite.
+  *Faithful, not interpretive:* a source note records what the document claims, never what the
+  agent makes of it (that goes in a reader note).
+- **Reader notes — what you think about it.** The agent's own voice while reading: a comment, a
+  question the text raises, a prediction about where it is going, a connection to something
+  elsewhere. Written as a `> <tag>:` blockquote aside (§2) so it can **never** be mistaken for
+  the document's own claim. This is where critical engagement lives — and it is where many of the
+  richest zettels (inference, tension, connection) later come from. Reader notes are encouraged,
+  not incidental; a reading that produced none is a reading that didn't think.
+
+**Coverage, not exhaustiveness.** Cover the document's substance — the important ideas across the
+*whole* document, not just the opening pages or the exciting parts. But coverage means *not
+missing what matters*, not *transcribing everything*: skip the obvious and the incidental,
+capture what an engaged reader would actually note and react to. Because pass 2 may re-enter the
+source ([ingestion.md](ingestion.md)), a missed idea is recoverable — so pass 1 does **not** have
+to be exhaustive to protect downstream work; it has to be *thoughtful*. (Selection of what
+becomes a *zettel* is still pass 2's job — but pass 1 is already a reading mind at work, not a
+scanner.)
 
 ## 2. File format
 
@@ -41,31 +55,42 @@ status: pass1            # pass1 → distilled (set after pass 2 completes for t
 
 # Attention Is All You Need — literature notes
 
-Notes appear in document order. Each is atomic-ish, faithful, and carries (a) a page/section
-anchor and (b) an Obsidian block ID for inbound links from zettels.
+Notes follow the document, grouped by region. **Source notes** (plain bullets) restate what the
+document says and carry a page/section anchor + block ID. **Reader notes** (`> <tag>:` blockquote
+asides) are the agent's own thinking and carry a block ID; an anchor only when a span prompted them.
 
-- Recurrent models compute h_t from h_{t−1} and input t, so a training example is processed
-  position by position — inherently sequential. (p.2, §1) ^aiayn-03
-- Scaled dot-product attention divides scores by √d_k to counter softmax saturation at large
-  d_k. (p.4, §3.2.1) ^aiayn-11
-- > "exact quote, only when the wording itself matters" (p.5, §3.3) ^aiayn-xx
+## §3.2 Attention (p.4–5)
+
+- An attention output is a weighted sum of values, weighted by query–key compatibility. (p.4, §3.2) ^aiayn-23
+- Scaled dot-product attention divides scores by √d_k to counter softmax saturation at large d_k. (p.4, §3.2.1) ^aiayn-24
+  > question: Why √d_k specifically and not a learned temperature? The variance argument fixes the scale, not whether dot-product is the right similarity at all. ^aiayn-25
+  > connection: Same shape as associative-memory lookup — this is content-addressing. Likely a zettel. ^aiayn-26
+- > prediction: If d_k is a bottleneck, later work will swap the similarity function. (confirmed below, ablation row B) ^aiayn-27
 ```
+
+**Reader-note tags** are a small open set — `comment`, `question`, `prediction`, `connection`
+(plus `agent inference` when you draw a conclusion the source does not state). Not a rigid
+taxonomy; the point is that the aside is visibly *yours*, not the document's.
 
 ## 3. Anchors and block IDs
 
-- **Anchor format:** `(p.<page>, §<section>)` — page mandatory, section when available. The
-  anchor must point at a span that genuinely supports the note — an authoring discipline. (The
-  validity script checks the anchor and block ID are *present* and that block-refs *resolve*;
-  whether the span actually supports the note is verified by inspection — Decision #12.) One
-  anchor may serve several notes when a dense span supports multiple ideas; that is expected,
-  not a defect.
-- **Block IDs:** `^<docabbrev>-<seq>` (e.g. `^aiayn-07`), stable forever — zettels link to
-  them. Assigned in **creation order**: a note added in a later reading pass takes the next
-  unused number, so IDs may read non-monotonically against document order. That is correct;
-  **never renumber** (renumbering breaks inbound zettel links).
+- **Anchor format:** `(p.<page>, §<section>)` — page mandatory on **source notes**, section when
+  available. The anchor must point at a span that genuinely supports the note — an authoring
+  discipline. (The validity script checks the anchor and block ID are *present* and that
+  block-refs *resolve*; whether the span actually supports the note is verified by inspection —
+  Decision #12.) One anchor may serve several notes when a dense span supports multiple ideas.
+  **Reader notes** carry an anchor only when a specific span prompted them; a prediction or a
+  cross-document connection often has no single supporting span, and that is correct.
+- **Block IDs:** `^<docabbrev>-<seq>` (e.g. `^aiayn-07`), on **both** kinds of note, stable
+  forever — zettels link to them (a zettel may cite a reader-note block when it elevates an
+  inference recorded during reading). Assigned in **creation order**: a note added in a later
+  reading pass takes the next unused number, so IDs may read non-monotonically against document
+  order. That is correct; **never renumber** (renumbering breaks inbound zettel links).
 
 ## 4. Quotes
 
 Allowed **here only**, sparingly, as markdown blockquotes — and only when the exact wording
-itself matters (a definition, a coined term, a precisely-hedged claim). Never as a substitute
-for restating in the agent's words. Quotes never appear in zettels, structure notes, or the brain.
+itself matters (a definition, a coined term, a precisely-hedged claim). A quote is a kind of
+source note (it reports the document verbatim); it is never a substitute for restating in the
+agent's words, and is distinct from a `> <tag>:` reader aside, which is the agent's own voice.
+Quotes never appear in zettels, structure notes, or the brain.

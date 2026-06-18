@@ -5,43 +5,54 @@
 Reading a document — orient to a map, read region by region metabolizing each before advancing,
 navigating non-linearly (reconcile back, verify forward, re-read) when the material calls for it,
 then a recall sweep — is specified in its own file, [reading.md](reading.md). It produces the
-literature notes ([literature-notes.md](literature-notes.md)) at high recall. Large documents need
-no special windowing procedure; the same navigation handles them (reading.md §6).
+literature notes ([literature-notes.md](literature-notes.md)): faithful source notes plus the
+reader's own marked thinking. Large documents need no special windowing procedure; the same
+navigation handles them (reading.md §6).
 
-**Invariant:** no zettel exists before its literature notes do. Pass 2 reads literature notes,
-not the source — except to verify an anchor.
+**Invariant:** no zettel exists before its literature notes do — every zettel traces to a
+literature-note block ([zettels.md](zettels.md) §5–6). Pass 2 works *from* the literature notes
+(reading, analyzing, and exploring them) and **may re-enter the source** to reread, clarify, or
+search. Anything a source revisit turns up that becomes a zettel is first captured as a literature
+note (append-only, next block ID), so the provenance chain always holds.
 
 ## 2. Two-pass ingestion
 
-**Pass 1 — literature notes (faithful).** Read the document per §1, producing the literature
-file. No kasten searches, no linking, no distillation judgment — fidelity, coverage, anchors.
+**Pass 1 — literature notes (engaged reading).** Read the document per §1, producing the
+literature file: faithful source notes covering the document's substance, plus your own marked
+reader notes (comments, questions, predictions, connections — [literature-notes.md](literature-notes.md)).
+No kasten searches, no linking, no zettel-selection judgment yet — read thoughtfully and cover
+what matters, not exhaustively.
 
-**Pass 2 — zettels (distilled + synthesized).** With the completed literature file in hand:
+**Pass 2 — zettels (distilled + synthesized).** With the literature file in hand — *read and
+explore it*, and re-enter the source as needed to reread or clarify:
 
-1. **Harvest candidate claims.** Walk the literature notes and list candidate atomic claims
-   worth keeping, judged for **durability and richness** ("will this matter beyond this paper?
-   does it add a thought, or just compress a sentence?" — [zettels.md](zettels.md) §2). Many
-   literature notes yield no zettel; that is correct (the kasten is a connection layer, not a
-   coverage replacement). Explicitly look for the richer kinds — synthesis across several
-   notes, abstractions that future documents could attach to, inferences the evidence supports,
-   tensions — not only one-to-one distilled claims. **Lead with the rich kinds:** before walking
+1. **Harvest candidate claims and questions.** Read and explore the literature notes — both the
+   source notes and your own reader notes — and list the candidates worth keeping, judged for
+   **durability and richness** ("will this matter beyond this paper? does it add a thought, or
+   just compress a sentence?" — [zettels.md](zettels.md) §2). The candidates can be the author's
+   ideas or your own (a reader note's question, prediction, or connection is often the seed of
+   the richest zettels). Many literature notes yield no zettel; that is correct (the kasten is a
+   connection layer, not a coverage replacement). **Lead with the rich kinds:** before walking
    the notes for distilled claims, ask "what is the interesting / non-obvious thing this document
-   lets me say?" **Treat producing at least one non-distilled zettel per document of substance as
-   a target.** If the material genuinely supports none, that is allowed — but it must be *noted in
-   the session log* (step 5), because a distilled-only ingestion is the shallow-kasten warning
-   sign ([zettels.md](zettels.md) §2) and should be a conscious finding, never a default an agent
-   slides into under time pressure. Apply the **relevance bar** ([zettels.md](zettels.md) §2):
-   reject obvious/incidental claims even when atomic, true, and sourced — they are noise.
-   **Then run a coverage check:** list the source's central mechanisms/sections and confirm each
-   is represented by ≥1 zettel. A central mechanism with zero zettels is a coverage gap to fill
-   (a distilled zettel is fine for central-but-unexciting machinery) — distinct from
-   deliberately skipping peripheral or obvious content. Record any gap you consciously leave.
-   *Worked distinction:* "central machinery" means a load-bearing idea of the source (the
-   Transformer's decoder — causal masking, the train-time/inference-time asymmetry — qualifies).
-   It does **not** mean everything the paper spends a section on: the training recipe (optimizer,
-   learning-rate warmup, dropout rate) is section-length but is operational detail, not a durably
-   linkable claim — correctly left in the literature notes. The test is "would this matter beyond
-   this paper?", not "how much space did the source give it?"
+   lets me say?" — synthesis across several notes, abstractions future documents could attach to,
+   inferences the evidence supports, tensions, open questions. The non-distilled kinds are the
+   high-value output and take critical thinking and curiosity; hunt for them, don't stumble into
+   them. Apply the **relevance bar** ([zettels.md](zettels.md) §2): reject obvious/incidental
+   claims even when atomic, true, and sourced — they are noise.
+
+   **There is no quota — no minimum and no maximum.** The number of zettels follows the number of
+   genuine insights, ideas, and questions the material raises: a rich document yields many, a thin
+   one few. Do not manufacture zettels to hit a count, and do not cap them. (A document that
+   produced *only* distilled zettels usually means you didn't engage critically — a prompt to look
+   again, not a rule to log.) As a final pass, glance over the source's central mechanisms: if a
+   load-bearing idea prompted *no* zettel, look again — did nothing about it seem worth saying? If
+   there is genuinely no important point to make, leaving it in the literature notes is fine;
+   coverage is a prompt, not a quota. *Worked distinction:* "central machinery" means a
+   load-bearing idea of the source (the Transformer's decoder — causal masking, the
+   train-time/inference-time asymmetry — qualifies); it does **not** mean everything the paper
+   spends a section on (the training recipe — optimizer, warmup, dropout rate — is operational
+   detail, correctly left in the literature notes). The test is "would this matter beyond this
+   paper?", not "how much space did the source give it?"
 2. **Draft the zettels.** For each surviving candidate, run search-before-create (§3); on
    link / extend / create, write the zettel ([zettels.md](zettels.md) §6) with `## Sources`
    into its literature blocks and its **forward** links — the relationships *this* note
@@ -59,22 +70,38 @@ file. No kasten searches, no linking, no distillation judgment — fidelity, cov
    or `exemplifies` is usually more accurate). Every link must pass the §4 quality bar in
    [links.md](links.md); *no link beats a forced link.*
 4. **Bidirectionalization sweep.** Now that all of this document's zettels exist, walk every
-   forward link written in steps 2–3 and **append its inverse** to the target note's `## Links`
-   ([links.md](links.md) §1–2), justified from the target's side. This is a distinct sweep, run
-   after drafting — not interleaved — precisely because when you draft zettel B you usually
-   cannot yet append to a target A that is also being created this batch. **Procedure: first
-   build the complete forward-link table** (every `source → relation → target` triple across all
-   the document's zettels), *then* append inverses from that table — do not append while still
-   reading/writing other zettels, or you will be appending against partially-updated files and
-   lose track of edges. The sweep is where bidirectional materialization actually happens; after
-   it, validity rule 4 (every link present at both ends, with the correct inverse label) holds.
-   Watch the hierarchical pair: the inverse of `exemplifies` is `generalizes`, not `exemplified-by`
-   ([links.md](links.md) §2).
+   forward link written in steps 2–3 and **materialize its inverse** at the target note's
+   `## Links` ([links.md](links.md) §1–2), justified from the target's side. This is a distinct
+   sweep, run after drafting — not interleaved — precisely because when you draft zettel B you
+   usually cannot yet append to a target A that is also being created this batch. **Procedure:
+   first build the complete forward-link table** (every `source → relation → target` triple across
+   all the document's zettels), *then* reconcile inverses from that table — do not append while
+   still reading/writing other zettels, or you will be appending against partially-updated files
+   and lose track of edges.
+
+   Four rules make this the step most prone to silent bugs survivable (each is a validity-script
+   check — see the run that motivated them):
+   - **Use the inverse label, never the same label.** For an asymmetric relation, the other end
+     takes the *inverse* (`extends`→`extended-by`, `contextualizes`→`contextualized-by`,
+     `exemplifies`→`generalizes`). Writing `extended-by` at *both* ends — or `contextualizes` at
+     both ends — is the single most common sweep bug. Only `contradicts` and `parallels` are
+     symmetric (same label both ends, [links.md](links.md) §2).
+   - **Append the inverse only if it is not already present.** If the target already carries the
+     correct inverse as its own forward link, the edge is complete — do not add a duplicate.
+   - **One relationship per pair.** Each unordered pair of zettels carries at most one
+     relationship. If you find two different relations between the same pair, one is stale —
+     resolve to the single correct one.
+   - **A correction touches both ends.** If you change a link's relation (e.g. you wrote
+     `extended-by` but it should be `generalizes`), fix it at *both* notes and **delete the stale
+     line** — a left-over old label is exactly the dup-relation bug above.
+
+   After the sweep, validity rule 4 (every link present at both ends with the correct inverse, one
+   relationship per pair) holds. Watch the hierarchical pair: the inverse of `exemplifies` is
+   `generalizes`, not `exemplified-by` ([links.md](links.md) §2).
 5. **Bookkeeping.** Append any new aliases encountered to `concepts.md`; set the literature
    file's `status: distilled`; append an ingestion entry to the session log (documents, zettels
-   created with their `kind:`, search-before-create decisions, rejected candidates with
-   reasons, surprises, and — per step 1 — an explicit flag if the document produced only
-   distilled zettels); note emerging clusters in the brain.
+   created with their `kind:`, search-before-create decisions, rejected candidates with reasons,
+   surprises); note emerging clusters in the brain.
 
 ## 3. Search-before-create (Decision #10)
 

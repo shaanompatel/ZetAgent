@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.7)
+# Spec — Zettelkasten Knowledge Agent (v0.8)
 
 Operational specification: file formats, naming, procedures, disciplines. The design
 doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on *why*; this spec is
@@ -10,7 +10,7 @@ The spec is split into focused files (this is the index). Read in order on first
 |---|---|
 | [spec/layout.md](spec/layout.md) | Repository layout; the `type:` frontmatter discriminator; validity checklist |
 | [spec/zettels.md](spec/zettels.md) | **What a zettel is and what goes in one** — kinds, richness bar, self-containment, atomicity, immutability, format |
-| [spec/literature-notes.md](spec/literature-notes.md) | Faithful per-document notes; high-recall extraction; anchors and block IDs |
+| [spec/literature-notes.md](spec/literature-notes.md) | **Engaged reading notes** — faithful source notes + the reader's own marked thoughts (`> tag:` asides); coverage not transcription; anchors and block IDs |
 | [spec/links.md](spec/links.md) | Typed, **bidirectional**, justified links; relations and their inverses; quality bar |
 | [spec/concepts.md](spec/concepts.md) | The controlled concept vocabulary (`kasten/concepts.md`) and its hygiene |
 | [spec/reading.md](spec/reading.md) | **How a document is read** — navigation not scan; orient → metabolize-before-advance → recall sweep; large docs |
@@ -21,6 +21,21 @@ The spec is split into focused files (this is the index). Read in order on first
 
 ## Version history
 
+- **v0.8** (2026-06-18) — M2 spec revisions after the first full cold ingest (`docs/m2-stress/attention/`).
+  **Literature notes reframed as engaged reading** (Decision #14): no longer a faithful-only,
+  high-recall transcription but a reader's notes — *source notes* (faithful, anchored, the
+  provenance layer) plus marked *reader notes* (`> question:`/`> comment:`/`> prediction:`/
+  `> connection:` asides). Coverage over the whole document, but meaningful, not exhaustive
+  (literature-notes.md rewritten; design doc §5.1 and the CLAUDE.md invariant amended to match;
+  validity rule 6 split source/reader). **Zettels:** pass 2 may now re-enter the source, not only
+  read the lit notes (ingestion.md §1 invariant loosened, provenance preserved); **all hardcoded
+  zettel counts removed** — no "≥1 non-distilled per document" target, coverage check softened
+  from mandate to prompt (reverses the v0.4 forcing-function and v0.5/v0.6 coverage mandate);
+  zettels framed as capturing ideas *or questions* from the author *or* the reader's own critical
+  reading. **Bidirectional linking hardened** after the run produced 4 dup-relation + 6
+  inverse-mismatch bugs: explicit "inverse-not-same-label / only contradicts+parallels symmetric /
+  one-relationship-per-pair" rules and a worked both-ends example (links.md §2–3); sweep step
+  (ingestion.md §2 step 4) given four reconcile rules; validity rule 4 extended to one-per-pair.
 - **v0.7** (2026-06-16) — M2 step 1: the reading strategy promoted out of `ingestion.md §1` into
   its own file, [spec/reading.md](spec/reading.md), and made concrete. Reading is framed as
   **navigation, not a scan** — linear by default, with non-linear moves (reconcile back, verify

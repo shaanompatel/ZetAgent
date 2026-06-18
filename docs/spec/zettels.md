@@ -12,6 +12,14 @@ cheap to re-read; the kasten is a connection layer over them — design doc §6.
 of a zettel is not "is this true and from the source?" but **"is this a thought worth linking
 to?"**
 
+A zettel captures an interesting or important **idea or question** — whether it comes from the
+**author** or from your **own critical reading**. The distilled kind is usually the author's, but
+it must still carry a point worth thinking about, not merely any sentence the source happens to
+state. The richer kinds (synthesis, inference, reframing, connection, tension) are often *yours* —
+they come from harnessing curiosity and critical thinking on top of what you read. A genuine open
+question is legitimate zettel content too, stated as an atomic claim about what is unresolved
+(kind (f)).
+
 A zettel that merely compresses one sentence of the source into the agent's words is barely
 distinguishable from its literature note minus the citation. Those *distilled-claim* zettels
 are legitimate and necessary — they are the nodes the richer notes connect — but **a kasten
@@ -69,17 +77,25 @@ the literature notes, not the kasten.
 outright — `reframing`, `synthesis`, `inference`, `tension`, `connection` — are the kasten's
 highest-value output and should be actively hunted, not stumbled into. Start pass-2 harvesting by
 asking "what is the interesting/non-obvious claim here?" before walking the notes for distilled
-ones. An ingestion that produces only distilled zettels has almost certainly missed the
-synthesis the document actually enables (and must be flagged — [ingestion.md](ingestion.md) §2).
+ones. An ingestion that produces only distilled zettels usually means the synthesis the document
+enables went unfound — a prompt to look again, not a quota to fill.
 
-**But coverage of central machinery is not optional.** Prioritizing rich notes does *not* license
-skipping a source's core mechanisms. A reader of the kasten should still come away with a faithful
-picture of what the source is about; a central component with **zero** zettels is a coverage gap,
-not a tasteful omission. A distilled zettel for central-but-not-thrilling machinery is correct and
-expected — the relevance bar excuses skipping the *peripheral and the obvious*, never the
-*central*. (Concretely: the Transformer's decoder — causal masking, the train-time/inference-time
-asymmetry — is central machinery; a Transformer kasten that notes the encoder and skips the
-decoder has a hole.) Pass 2 includes an explicit coverage check ([ingestion.md](ingestion.md) §2).
+**No quota — let the material set the count.** There is no minimum or maximum number of zettels
+per document; the count follows the genuine insights, ideas, and questions the source raises (a
+rich document yields many, a thin one few — [ingestion.md](ingestion.md) §2). Do not manufacture
+zettels to a number, and do not cap them.
+
+**But don't overlook central machinery.** Prioritizing rich notes does *not* mean skipping a
+source's core mechanisms without a thought. A reader of the kasten should come away with a
+faithful picture of what the source is about, so if a central, load-bearing idea prompted no
+zettel, look again — did nothing about it seem worth saying? A distilled zettel for
+central-but-not-thrilling machinery is correct and expected. But this is a *prompt*, not a quota:
+if a central mechanism genuinely raises no point worth linking to, leaving it in the literature
+notes is fine. (Concretely: the Transformer's decoder — causal masking, the
+train-time/inference-time asymmetry — is central machinery worth a second look; the training
+recipe is operational detail that needn't become a zettel.) The relevance bar excuses skipping
+the *peripheral and the obvious*; central machinery just earns a deliberate glance, not an
+automatic node. See the coverage prompt in [ingestion.md](ingestion.md) §2.
 
 ## 3. Self-containment (non-negotiable)
 
@@ -148,7 +164,9 @@ but it must never be laundered as if the source said it.
   from what the agent concluded.
 - The `## Sources` of an inferential zettel cite the literature-note blocks the inference rests
   on, not a span that "says" the claim (there isn't one). This is honest provenance: *here is
-  the evidence; the conclusion is mine.*
+  the evidence; the conclusion is mine.* Often the inference already exists as a reader note (a
+  `> question:`/`> connection:`/`> agent inference:` aside) recorded during reading — the zettel
+  elevates it; cite that reader-note block alongside the source blocks it rests on.
 - This is the structural defense against the §6.3 worst case (impressive but subtly
   unreliable): a reader can always separate corpus-grounded claims from agent reasoning.
 

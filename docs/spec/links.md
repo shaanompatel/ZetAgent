@@ -68,6 +68,15 @@ hierarchical links is flat — a health signal (§5).
 There is still **no "related"/"see-also" relation**: vague topical kinship is the job of
 structure notes ([structure-notes.md](structure-notes.md)), not a link.
 
+**⚠ Inverse, not the same label (the #1 materialization bug).** An asymmetric relation takes its
+**inverse** at the other end — `extends`↔`extended-by`, `supports`↔`supported-by`,
+`qualifies`↔`qualified-by`, `contextualizes`↔`contextualized-by`, `exemplifies`↔`generalizes`,
+`prerequisite`↔`prerequisite-for`. Writing the **same** label at both ends (B says `extended-by [[A]]`
+*and* A says `extended-by [[B]]`; or both say `contextualizes`) is wrong — it asserts a relationship
+that cannot hold in one consistent direction. **Only `contradicts` and `parallels` are symmetric**
+(same label both ends). And each unordered pair carries **exactly one** relationship: if A and B
+end up joined by two different relations, one is stale and must go.
+
 ### Picking the right relation — worked distinctions
 
 - `extends` vs `qualifies`: does the new note *continue the same line* (extends) or *name a cost,
@@ -90,12 +99,31 @@ structure notes ([structure-notes.md](structure-notes.md)), not a link.
 When the agent decides note B links to note A:
 
 1. Write the forward link in B's `## Links`: `- <relation> [[A]] — <why, from B's side>.`
-2. Append the inverse link in A's `## Links`: `- <inverse> [[B]] — <why, from A's side>.`
+2. Materialize the inverse in A's `## Links`: `- <inverse> [[B]] — <why, from A's side>.`
+
+Worked example — an `inference` zettel that lifts a `distilled` one (the exact pair an agent got
+wrong in testing by reaching for `extended-by`):
+
+```markdown
+# in dot-product-similarity-is-a-fragile-compatibility-primitive.md  (the inference)
+- generalizes [[scaled-dot-product-attention-divides-by-sqrt-dk]] — the fragility claim organizes
+  the specific √d_k fix under a higher-level principle: the fix patches a structural limit.
+
+# in scaled-dot-product-attention-divides-by-sqrt-dk.md  (the distilled claim)
+- exemplifies [[dot-product-similarity-is-a-fragile-compatibility-primitive]] — the √d_k fix is a
+  concrete instance of that fragility; the variance argument shows the problem is real.
+```
+
+Note the inverse is `generalizes`↔`exemplifies`, **not** `extended-by` and **not** the same label
+twice.
 
 In batch ingestion this happens in the **bidirectionalization sweep** ([ingestion.md](ingestion.md)
-§2 step 4), after all the document's zettels exist. Both justifications are required and must each
-say something specific. Being forced to justify the link *from A's side too* is the honesty check —
-if you cannot write a true, specific reason a reader of A would want B, the link is not real.
+§2 step 4), after all the document's zettels exist; that step's four reconcile rules (inverse-not-
+same-label, skip-if-already-present, one-relationship-per-pair, corrections-touch-both-ends) are
+what keep the sweep from introducing duplicate or conflicting edges. Both justifications are
+required and must each say something specific. Being forced to justify the link *from A's side too*
+is the honesty check — if you cannot write a true, specific reason a reader of A would want B, the
+link is not real.
 
 Appending the inverse to A is permitted by the zettel immutability rule
 ([zettels.md](zettels.md) §8): the `## Links` section is append-only; A's claim is untouched.

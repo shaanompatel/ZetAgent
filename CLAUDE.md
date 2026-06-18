@@ -17,7 +17,7 @@ We are building a knowledge agent (as a Claude Code plugin) that constructs and 
 - **Markdown-only, file-based everything.** No external memory services, no vector DB as a source of truth. Embeddings, if ever needed, are a disposable index over files.
 - **Obsidian compatibility**: plain markdown, `[[wikilinks]]`, standard YAML frontmatter. The kasten must open cleanly as a vault.
 - **Typed, justified links**: every link carries a relation (`extends`, `contradicts`, `instance-of`, `parallels`, `prerequisite`) and a one-sentence prose justification. No bare links between zettels.
-- **Two-pass ingestion**: literature notes (faithful, source-anchored) before zettels (distilled, quote-free). Every zettel must trace to literature notes which trace to a document span.
+- **Two-pass ingestion**: literature notes — engaged reading: faithful source-anchored capture *plus* clearly-marked reader thoughts (comments, questions, predictions, connections) — before zettels (distilled, quote-free). Pass 2 works from the literature notes but may re-enter the source. Every zettel must still trace to a literature-note block which traces to a document span (provenance unchanged). (Decision #14.)
 - **Search-before-create**: before any new zettel or brain file, search existing ones and explicitly decide link / extend / merge vs. create.
 - **Zettels are atomic claims**, never topic summaries. If a note is turning into a wiki page, it's wrong.
 - **Structure notes (MOCs) are lazy**: created only when a cluster has been observed, never preemptively.
