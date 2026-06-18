@@ -36,6 +36,11 @@ The spec is split into focused files (this is the index). Read in order on first
   inverse-mismatch bugs: explicit "inverse-not-same-label / only contradicts+parallels symmetric /
   one-relationship-per-pair" rules and a worked both-ends example (links.md §2–3); sweep step
   (ingestion.md §2 step 4) given four reconcile rules; validity rule 4 extended to one-per-pair.
+  Validated by a fresh cold ingest (`docs/m2-stress/attention-v0.8/`): literature notes now
+  engaged (59 source + 23 reader notes), 12 zettels with 11 non-distilled, and the link graph
+  clean (0 integrity bugs, vs. 4+6 in the v0.7 run). Follow-up clarifications from that run:
+  reader-note blocks are citable in `## Sources`; "forward-going" links may carry an inverse
+  label at draft time; `open-question` added as a `kind:` value.
 - **v0.7** (2026-06-16) — M2 step 1: the reading strategy promoted out of `ingestion.md §1` into
   its own file, [spec/reading.md](spec/reading.md), and made concrete. Reading is framed as
   **navigation, not a scan** — linear by default, with non-linear moves (reconcile back, verify

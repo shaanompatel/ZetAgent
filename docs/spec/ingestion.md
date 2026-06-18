@@ -55,8 +55,11 @@ explore it*, and re-enter the source as needed to reread or clarify:
    paper?", not "how much space did the source give it?"
 2. **Draft the zettels.** For each surviving candidate, run search-before-create (§3); on
    link / extend / create, write the zettel ([zettels.md](zettels.md) §6) with `## Sources`
-   into its literature blocks and its **forward** links — the relationships *this* note
-   asserts. Forward links may target pre-existing zettels or others being created in the same
+   into its literature blocks and its **forward-going** links — the relationships *this* note
+   asserts. ("Forward-going" is about *who introduces the edge*, not the relation label: it is
+   fine to write what is technically an inverse label here when this note is the one asserting
+   the edge — the sweep's skip-if-already-present rule in step 4 keeps that from duplicating.)
+   Such links may target pre-existing zettels or others being created in the same
    batch; same-batch zettels are first-class targets (this is what makes search-before-create
    meaningful on the first document, when the kasten is otherwise empty). Order within the batch
    does not affect link *completeness* — the sweep in step 4 supplies the other end — so process

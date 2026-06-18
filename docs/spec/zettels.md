@@ -55,10 +55,13 @@ e. **Connection** — a claim whose *content* is a relationship between ideas (o
    node, not just an edge. *"State-space recall limits and attention's KV-cache growth are the
    same memory-capacity tradeoff seen twice."*
 
-f. **Tension / open question** — articulating an unresolved conflict between claims. *"Whether
-   distance-invariance or locality is the better default for sequence modeling is unsettled:
-   attention discards locality and re-injects position; convolution keeps it and pays in path
-   length."*
+f. **Tension / open question** — articulating an unresolved conflict between claims, or an
+   unanswered question the material raises. *"Whether distance-invariance or locality is the
+   better default for sequence modeling is unsettled: attention discards locality and re-injects
+   position; convolution keeps it and pays in path length."* Use `kind: tension` for a conflict
+   between claims and `kind: open-question` for an unresolved question (e.g. *"whether dot-product
+   is the right compatibility measure for attention is untested"*); they share this altitude and
+   both count as tension-present health signals (links.md §5).
 
 **The richness bar:** before writing a zettel, ask *what does this add beyond the literature
 note it came from?* If the honest answer is "nothing — it's the same sentence without the page
@@ -179,7 +182,7 @@ Filename = the claim, kebab-case (see §7). File:
 type: zettel
 concepts: [content-addressing, path-length]   # 2–5 canonical tags from concepts.md
 created: 2026-06-12
-kind: reframing                                # one of: distilled | synthesis | inference | reframing | connection | tension
+kind: reframing                                # one of: distilled | synthesis | inference | reframing | connection | tension | open-question
 ---
 
 # Content-addressing trades locality for distance-invariance
@@ -215,7 +218,9 @@ Rules:
   bidirectional, Decision #5R). Each line: `- <relation> [[target]] — <justification>.`
 - **`## Sources`** — ≥1 block-reference into literature notes. The provenance chain
   (zettel → literature block → document span). A zettel with an empty Sources section is
-  invalid. For inferential zettels, cite the evidence blocks (§5).
+  invalid. For inferential zettels, cite the evidence blocks the inference rests on (§5) —
+  these may include a *reader-note* block (the marked thought the zettel elevates), cited
+  alongside the source-note blocks that ground it.
 - **`concepts:`** — only canonical tags from `concepts.md`; a tag not in the vocabulary is invalid.
 
 ## 7. Naming convention (load-bearing for dedup)
