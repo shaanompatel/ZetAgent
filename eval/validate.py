@@ -5,6 +5,13 @@ Spec: docs/spec/validity-script.md. Standard library only.
 """
 from __future__ import annotations
 
+import re
+import sys
+import statistics
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+
 
 def parse_frontmatter(fm_text: str) -> dict:
     """Parse the YAML subset the spec uses: key: value, [a, b] lists, quotes."""
@@ -38,3 +45,155 @@ def split_frontmatter(text: str):
         # Opening --- found but no closing --- — return malformed sentinel
         return {'_malformed': True}, text, 1
     return {}, text, 1
+
+
+# ---------------------------------------------------------------- model
+
+@dataclass
+class LinkLine:
+    relation: str
+    target: str
+    justification: str
+    lineno: int
+
+
+@dataclass
+class SourceRef:
+    doc: str
+    block_id: str
+    lineno: int
+
+
+@dataclass
+class Zettel:
+    path: Path
+    slug: str
+    fm: dict
+    concepts: list
+    kinds: list
+    links: list
+    sources: list
+    blockquotes: list           # (lineno, text) of '> ...' lines in the body
+    has_sources_section: bool
+
+
+@dataclass
+class LitNote:
+    path: Path
+    slug: str
+    fm: dict
+    block_ids: set
+    lines: list                 # (lineno, raw) body lines, for rule 6
+
+
+@dataclass
+class StructureNote:
+    path: Path
+    slug: str
+    fm: dict
+    link_targets: list          # (target, lineno)
+
+
+@dataclass
+class Kasten:
+    run_dir: Path
+    zettels: dict
+    litnotes: dict
+    structures: dict
+    concepts: set
+    brain_core: Path = None
+
+
+# ---------------------------------------------------------------- regexes
+
+LINK_RE = re.compile(r'^-\s+([A-Za-z-]+)\s+\[\[([^\]]+?)\]\]\s*(?:[—–-]\s*(.*\S))?\s*$')
+WIKILINK_RE = re.compile(r'\[\[([^\]]+)\]\]')
+SRC_RE = re.compile(r'\[\[([^\]#]+)#\^([^\]]+)\]\]')
+BLOCKID_RE = re.compile(r'\^([A-Za-z0-9][A-Za-z0-9-]*)')
+
+
+def _as_list(val):
+    if val is None:
+        return []
+    return val if isinstance(val, list) else [val]
+
+
+def parse_zettel(path: Path) -> Zettel:
+    text = path.read_text()
+    fm, body, start = split_frontmatter(text)
+    links, sources, blockquotes = [], [], []
+    has_sources = False
+    section = None
+    for offset, line in enumerate(body.splitlines()):
+        lineno = start + offset
+        stripped = line.strip()
+        if stripped.startswith('## '):
+            heading = stripped[3:].strip().lower()
+            section = heading
+            if heading == 'sources':
+                has_sources = True
+            continue
+        if line.lstrip().startswith('>'):
+            blockquotes.append((lineno, line.strip()))
+        if section == 'links' and stripped.startswith('-'):
+            m = LINK_RE.match(stripped)
+            if m:
+                links.append(LinkLine(m.group(1), m.group(2).strip(),
+                                      (m.group(3) or '').strip(), lineno))
+            elif '[[' in stripped:
+                tm = WIKILINK_RE.search(stripped)
+                links.append(LinkLine('', tm.group(1).strip() if tm else '', '', lineno))
+        if section == 'sources':
+            for doc, bid in SRC_RE.findall(line):
+                sources.append(SourceRef(doc.strip(), bid.strip(), lineno))
+    return Zettel(path, path.stem, fm, _as_list(fm.get('concepts')),
+                  _as_list(fm.get('kind')), links, sources, blockquotes, has_sources)
+
+
+def parse_litnote(path: Path) -> LitNote:
+    text = path.read_text()
+    fm, body, start = split_frontmatter(text)
+    block_ids = set(BLOCKID_RE.findall(body))
+    lines = [(start + i, ln) for i, ln in enumerate(body.splitlines())]
+    return LitNote(path, path.stem, fm, block_ids, lines)
+
+
+def parse_structure(path: Path) -> StructureNote:
+    text = path.read_text()
+    fm, body, start = split_frontmatter(text)
+    targets = []
+    for offset, line in enumerate(body.splitlines()):
+        if line.strip().startswith('-'):
+            m = WIKILINK_RE.search(line)
+            if m:
+                targets.append((m.group(1).strip(), start + offset))
+    return StructureNote(path, path.stem, fm, targets)
+
+
+def parse_concepts(path: Path) -> set:
+    if not path.exists():
+        return set()
+    names = set()
+    for line in path.read_text().splitlines():
+        m = re.match(r'-\s+\*\*([^*]+)\*\*', line.strip())
+        if m:
+            names.add(m.group(1).strip())
+    return names
+
+
+def load_kasten(run_dir) -> Kasten:
+    run_dir = Path(run_dir)
+    kdir = run_dir / 'kasten'
+    zettels, litnotes, structures = {}, {}, {}
+    for p in sorted((kdir / 'zettels').glob('*.md')):
+        zettels[p.stem] = parse_zettel(p)
+    for p in sorted((kdir / 'literature').glob('*.md')):
+        litnotes[p.stem] = parse_litnote(p)
+    sdir = kdir / 'structure'
+    if sdir.exists():
+        for p in sorted(sdir.glob('*.md')):
+            structures[p.stem] = parse_structure(p)
+    concepts = parse_concepts(kdir / 'concepts.md')
+    brain_core = run_dir / 'brain' / 'core.md'
+    brain_core = brain_core if brain_core.exists() else None
+    return Kasten(run_dir, zettels, litnotes, structures, concepts, brain_core)

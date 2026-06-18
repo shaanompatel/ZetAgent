@@ -1,4 +1,5 @@
 import validate
+import helpers
 
 
 def test_parse_frontmatter_scalar_list_quoted():
@@ -27,3 +28,28 @@ def test_split_frontmatter_no_frontmatter():
     assert fm == {}
     assert body_start == 1
     assert body == '# Title\nbody\n'
+
+
+def test_load_kasten_parses_zettels_links_sources(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    k = validate.load_kasten(root)
+    assert set(k.zettels) == {
+        'attention-is-content-addressing',
+        'self-attention-connects-all-positions',
+    }
+    assert set(k.litnotes) == {'src'}
+    assert k.concepts == {'attention', 'path-length'}
+
+    a = k.zettels['attention-is-content-addressing']
+    assert a.concepts == ['attention']
+    assert a.kinds == ['reframing']
+    assert len(a.links) == 1
+    assert a.links[0].relation == 'generalizes'
+    assert a.links[0].target == 'self-attention-connects-all-positions'
+    assert a.links[0].justification != ''
+    assert a.has_sources_section is True
+    assert a.sources[0].doc == 'src'
+    assert a.sources[0].block_id == 'src-02'
+
+    lit = k.litnotes['src']
+    assert {'src-01', 'src-02', 'src-03'} <= lit.block_ids
