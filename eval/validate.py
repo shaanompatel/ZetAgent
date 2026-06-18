@@ -374,6 +374,9 @@ def check_structure(k: Kasten) -> list:
 
 
 BRAIN_CORE_CAP = 100
+EXTENDS_SHARE_MAX = 0.5     # links.md §5 monoculture alarm
+DISTILLED_SHARE_MAX = 0.6   # zettels.md shallow-kasten warning
+NEAR_DUP_SHARED_TAGS = 2    # concept-overlap dedup candidate threshold
 
 
 def check_brain(k: Kasten) -> list:
@@ -420,4 +423,115 @@ def check_integrity(k: Kasten) -> list:
                     'error', 'integrity',
                     f'dangling block-ref [[{src.doc}#^{src.block_id}]]',
                     f'{z.path.name}:{src.lineno}'))
+    return findings
+
+
+def link_density(k: Kasten) -> dict:
+    degrees = [len(z.links) for z in k.zettels.values()]
+    if not degrees:
+        return {'mean': 0.0, 'median': 0.0, 'min': 0, 'max': 0}
+    return {
+        'mean': round(statistics.mean(degrees), 2),
+        'median': statistics.median(degrees),
+        'min': min(degrees),
+        'max': max(degrees),
+    }
+
+
+def relation_counts(k: Kasten) -> Counter:
+    c = Counter()
+    for z in k.zettels.values():
+        for link in z.links:
+            if link.relation in RELATIONS:
+                c[link.relation] += 1
+    return c
+
+
+def check_health(k: Kasten) -> list:
+    findings = []
+    zettels = list(k.zettels.values())
+    total_z = len(zettels)
+
+    # sourceless zettels (former rule 1)
+    sourceless = [z.slug for z in zettels if not z.has_sources_section or not z.sources]
+    findings.append(Finding(
+        'flag', 'health:sourceless',
+        f'sourceless zettels: {len(sourceless)}'
+        + (f' ({", ".join(sourceless)})' if sourceless else '')))
+
+    # relation distribution + monoculture alarm
+    counts = relation_counts(k)
+    total_links = sum(counts.values())
+    dist = ', '.join(f'{r} {n}' for r, n in counts.most_common()) or 'none'
+    findings.append(Finding('flag', 'health:relations', f'relation distribution: {dist}'))
+    if total_links:
+        ext = counts['extends'] + counts['extended-by']
+        if ext / total_links > EXTENDS_SHARE_MAX:
+            findings.append(Finding(
+                'flag', 'health:monoculture',
+                f'extends share {ext}/{total_links} '
+                f'({ext / total_links:.0%}) exceeds {EXTENDS_SHARE_MAX:.0%}'))
+
+    # hierarchy present
+    hier = counts['exemplifies'] + counts['generalizes']
+    if hier == 0:
+        findings.append(Finding('flag', 'health:flat',
+                                'no exemplifies/generalizes links (flat kasten)'))
+
+    # tension present
+    tension_links = counts['qualifies'] + counts['qualified-by'] + counts['contradicts']
+    tension_kinds = sum(1 for z in zettels
+                        if z.kinds and z.kinds[0] in ('tension', 'open-question'))
+    if tension_links + tension_kinds == 0:
+        findings.append(Finding('flag', 'health:no-tension',
+                                'no qualifies/contradicts links or tension zettels'))
+
+    # parallels rate
+    if total_links:
+        findings.append(Finding(
+            'flag', 'health:parallels',
+            f'parallels rate: {counts["parallels"]}/{total_links} '
+            f'({counts["parallels"] / total_links:.0%})'))
+
+    # kind distribution + distilled-dominant
+    kind_counts = Counter(z.kinds[0] for z in zettels if z.kinds)
+    kdist = ', '.join(f'{kd} {n}' for kd, n in kind_counts.most_common()) or 'none'
+    findings.append(Finding('flag', 'health:kinds', f'kind distribution: {kdist}'))
+    if total_z and kind_counts['distilled'] / total_z > DISTILLED_SHARE_MAX:
+        findings.append(Finding(
+            'flag', 'health:shallow',
+            f'distilled share {kind_counts["distilled"]}/{total_z} '
+            f'({kind_counts["distilled"] / total_z:.0%}) — shallow-kasten warning'))
+
+    # concept-tag near-duplicate candidates
+    slugs = sorted(k.zettels)
+    for i in range(len(slugs)):
+        for j in range(i + 1, len(slugs)):
+            a, b = k.zettels[slugs[i]], k.zettels[slugs[j]]
+            shared = set(a.concepts) & set(b.concepts)
+            if len(shared) >= NEAR_DUP_SHARED_TAGS:
+                findings.append(Finding(
+                    'flag', 'health:near-duplicate',
+                    f'[[{a.slug}]] & [[{b.slug}]] share tags {sorted(shared)}'))
+
+    # link density
+    d = link_density(k)
+    findings.append(Finding(
+        'flag', 'health:link-density',
+        f'link density: mean {d["mean"]}, median {d["median"]}, '
+        f'min {d["min"]}, max {d["max"]}'))
+
+    # orphans
+    orphans = [z.slug for z in zettels if not z.links]
+    findings.append(Finding(
+        'flag', 'health:orphans',
+        f'orphans: {len(orphans)}' + (f' ({", ".join(orphans)})' if orphans else '')))
+
+    # counts
+    findings.append(Finding(
+        'flag', 'health:counts',
+        f'counts: {total_z} zettels, {len(k.litnotes)} literature notes, '
+        f'{len(k.structures)} structure notes, {total_links} links, '
+        f'{len(k.concepts)} concepts'))
+
     return findings

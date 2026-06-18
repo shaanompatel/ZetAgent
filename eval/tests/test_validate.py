@@ -288,3 +288,109 @@ def test_rule9_flags_oversized_brain_core(tmp_path):
     helpers.write_kasten(root, brain_core='\n'.join(f'line {i}' for i in range(101)))
     findings = validate.check_brain(validate.load_kasten(root))
     assert any(f.rule == 'rule9' for f in findings)
+
+
+def test_link_density_computes_mean_median(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    stats = validate.link_density(k)
+    # two zettels, one link line each
+    assert stats['mean'] == 1.0
+    assert stats['median'] == 1.0
+    assert stats['min'] == 1
+    assert stats['max'] == 1
+
+
+def test_relation_counts(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    counts = validate.relation_counts(k)
+    assert counts['generalizes'] == 1
+    assert counts['exemplifies'] == 1
+
+
+def test_health_reports_sourceless_zettel_as_flag(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    out = []
+    skip = False
+    for ln in helpers.ZET_A.splitlines():
+        if ln.strip() == '## Sources':
+            skip = True
+        if not skip:
+            out.append(ln)
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text('\n'.join(out) + '\n')
+    findings = validate.check_health(validate.load_kasten(root))
+    assert all(f.severity == 'flag' for f in findings)
+    assert any(f.rule == 'health:sourceless' and
+               'attention-is-content-addressing' in f.message for f in findings)
+
+
+def test_health_flags_monoculture(tmp_path):
+    root = tmp_path / 'mono'
+    # two pairs, all extends/extended-by -> 100% extends share
+    za = """---
+type: zettel
+concepts: [attention]
+created: 2026-06-18
+kind: distilled
+---
+
+# A claim
+
+Body text for claim a.
+
+## Links
+
+- extends [[b-claim]] — continues b along the same line.
+
+## Sources
+
+- [[src#^src-01]]
+"""
+    zb = """---
+type: zettel
+concepts: [attention]
+created: 2026-06-18
+kind: distilled
+---
+
+# B claim
+
+Body text for claim b.
+
+## Links
+
+- extended-by [[a-claim]] — a continues this.
+
+## Sources
+
+- [[src#^src-02]]
+"""
+    helpers.write_kasten(root, zettels=[('a-claim', za), ('b-claim', zb)],
+                         litnotes=[('src', helpers.LIT_SRC)], concepts=helpers.CONCEPTS)
+    findings = validate.check_health(validate.load_kasten(root))
+    assert any(f.rule == 'health:monoculture' for f in findings)
+
+
+def test_health_near_duplicate_candidates(tmp_path):
+    root = tmp_path / 'dup'
+    base = """---
+type: zettel
+concepts: [attention, path-length]
+created: 2026-06-18
+kind: distilled
+---
+
+# {title}
+
+{body}
+
+## Sources
+
+- [[src#^src-01]]
+"""
+    helpers.write_kasten(
+        root,
+        zettels=[('claim-one', base.format(title='Claim one', body='Body one.')),
+                 ('claim-two', base.format(title='Claim two', body='Body two.'))],
+        litnotes=[('src', helpers.LIT_SRC)], concepts=helpers.CONCEPTS)
+    findings = validate.check_health(validate.load_kasten(root))
+    assert any(f.rule == 'health:near-duplicate' for f in findings)
