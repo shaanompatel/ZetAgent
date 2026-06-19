@@ -1,5 +1,9 @@
+import pathlib
+
 import validate
 import helpers
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
 
 
 def test_parse_frontmatter_scalar_list_quoted():
@@ -421,4 +425,22 @@ def test_format_report_groups_sections(tmp_path):
     assert '=== Validity ===' in report
     assert '=== Graph integrity ===' in report
     assert '=== Health signals ===' in report
+    assert 'SUMMARY' in report
+
+
+def test_integration_prev08_run_surfaces_rule4_bugs():
+    run_dir = REPO / 'docs' / 'm2-stress' / 'attention'
+    k = validate.load_kasten(run_dir)
+    findings = validate.run(k)
+    rule4 = [f for f in findings if f.rule == 'rule4']
+    # the pre-v0.8 fixture is known to carry dup-relation + inverse-mismatch bugs
+    assert rule4, 'expected rule4 violations in the known-buggy pre-v0.8 run'
+    assert validate.exit_code(findings) == 1
+
+
+def test_integration_v08_run_parses_and_reports():
+    run_dir = REPO / 'docs' / 'm2-stress' / 'attention-v0.8'
+    k = validate.load_kasten(run_dir)
+    findings = validate.run(k)               # must not raise
+    report = validate.format_report(findings)
     assert 'SUMMARY' in report
