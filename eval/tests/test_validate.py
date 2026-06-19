@@ -394,3 +394,31 @@ kind: distilled
         litnotes=[('src', helpers.LIT_SRC)], concepts=helpers.CONCEPTS)
     findings = validate.check_health(validate.load_kasten(root))
     assert any(f.rule == 'health:near-duplicate' for f in findings)
+
+
+def test_run_valid_kasten_has_no_errors(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    findings = validate.run(k)
+    assert [f for f in findings if f.severity == 'error'] == []
+    assert validate.exit_code(findings) == 0
+
+
+def test_run_collects_errors_from_multiple_rules(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = helpers.ZET_A.replace('concepts: [attention]', 'concepts: [nope]')
+    bad = bad.replace('[[self-attention-connects-all-positions]]', '[[ghost]]')
+    (root / 'kasten' / 'zettels' / 'attention-is-content-addressing.md').write_text(bad)
+    findings = validate.run(validate.load_kasten(root))
+    rules = {f.rule for f in findings if f.severity == 'error'}
+    assert 'rule2' in rules
+    assert 'integrity' in rules
+    assert validate.exit_code(findings) == 1
+
+
+def test_format_report_groups_sections(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    report = validate.format_report(validate.run(k))
+    assert '=== Validity ===' in report
+    assert '=== Graph integrity ===' in report
+    assert '=== Health signals ===' in report
+    assert 'SUMMARY' in report

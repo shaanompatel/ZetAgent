@@ -535,3 +535,73 @@ def check_health(k: Kasten) -> list:
         f'{len(k.concepts)} concepts'))
 
     return findings
+
+
+# ---------------------------------------------------------------- aggregation
+
+VALIDITY_RULES = ['rule2', 'rule3', 'rule4', 'rule5', 'rule6', 'rule7', 'rule9']
+
+
+def run(k: Kasten) -> list:
+    findings = []
+    findings += check_concepts(k)
+    findings += check_link_lines(k)
+    findings += check_bidirectional(k)
+    findings += check_integrity(k)
+    findings += check_quotes(k)
+    findings += check_litnotes(k)
+    findings += check_structure(k)
+    findings += check_brain(k)
+    findings += check_health(k)
+    return findings
+
+
+def exit_code(findings: list) -> int:
+    return 1 if any(f.severity == 'error' for f in findings) else 0
+
+
+def format_report(findings: list) -> str:
+    errors = [f for f in findings if f.severity == 'error']
+    flags = [f for f in findings if f.severity == 'flag']
+    lines = []
+
+    def emit(title, rules):
+        lines.append(f'=== {title} ===')
+        section_errs = [f for f in errors if f.rule in rules]
+        if not section_errs:
+            lines.append('[OK] no violations')
+        else:
+            for f in section_errs:
+                loc = f' ({f.location})' if f.location else ''
+                lines.append(f'[FAIL] {f.rule}: {f.message}{loc}')
+
+    emit('Validity', set(VALIDITY_RULES))
+    emit('Graph integrity', {'integrity'})
+
+    lines.append('=== Health signals ===')
+    for f in flags:
+        lines.append(f'[flag] {f.message}')
+    lines.append('(self-containment and brain world-claim purity are inspection-only — Decision #12)')
+
+    n_err = len(errors)
+    verdict = 'FAIL' if n_err else 'PASS'
+    rules_hit = len({f.rule for f in errors})
+    lines.append('')
+    lines.append(f'SUMMARY: {n_err} violations across {rules_hit} rule(s) → '
+                 f'{verdict} (exit {exit_code(findings)})')
+    return '\n'.join(lines)
+
+
+def main(argv=None) -> int:
+    argv = argv if argv is not None else sys.argv[1:]
+    if len(argv) != 1:
+        print('usage: python3 eval/validate.py <run-dir>', file=sys.stderr)
+        return 2
+    k = load_kasten(argv[0])
+    findings = run(k)
+    print(format_report(findings))
+    return exit_code(findings)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
