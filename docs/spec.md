@@ -32,9 +32,9 @@ The spec is split into focused files (this is the index). Read in order on first
   longer a mid-paragraph parenthetical that gets missed. (3) `links.md §3`: added a *second* worked
   example for the `exemplifies`/`generalizes` pair in the **abstract→concrete** (sweep) direction —
   the one that misfires as `exemplified-by` — to complement the existing concrete→abstract example.
-  Deferred (need a user decision, not applied): `zettels.md §2` relevance-bar borderline guidance
-  for ML papers; `concepts.md` admission-bar carve-out for a paper's own defining vocabulary
-  (ROADMAP candidate-v0.9 items #4–5).
+  Considered and **declined** (user, 2026-06-18 — current wording judged sufficient, no edit):
+  `zettels.md §2` relevance-bar borderline guidance for ML papers; `concepts.md` admission-bar
+  carve-out for a paper's own defining vocabulary (ROADMAP candidate-v0.9 items #4–5).
 - **v0.8** (2026-06-18) — M2 spec revisions after the first full cold ingest (`docs/m2-stress/attention/`).
   **Literature notes reframed as engaged reading** (Decision #14): no longer a faithful-only,
   high-recall transcription but a reader's notes — *source notes* (faithful, anchored, the
