@@ -80,7 +80,17 @@ taxonomy; the point is that the aside is visibly *yours*, not the document's.
   block-refs *resolve*; whether the span actually supports the note is verified by inspection —
   Decision #12.) One anchor may serve several notes when a dense span supports multiple ideas.
   **Reader notes** carry an anchor only when a specific span prompted them; a prediction or a
-  cross-document connection often has no single supporting span, and that is correct.
+  cross-document connection often has no single supporting span, and that is correct. The test
+  is *aboutness, not proximity*: anchor when the thought is **about** one identifiable span — it
+  questions, qualifies, or reacts to that particular claim and would lose its meaning detached
+  from it. Omit the anchor when a span merely *triggered* a thought that then ranges beyond it
+  (a generalization, a cross-paper connection, a prediction about later sections). *Borderline
+  example:* reading "LTI parameters are constant across time," a `> question:` asking *"does this
+  specific constancy claim hold under the discretization in eq. 4?"* is about that span → anchor
+  it; a `> connection:` noting *"this whole time-invariance framing parallels how CNNs share
+  kernels across position"* was triggered there but is a claim about two architectures → no
+  anchor. When genuinely unsure, prefer anchoring (the block ID is mandatory either way; a
+  too-eager anchor is a smaller fault than a lost provenance trail).
 - **Block IDs:** `^<docabbrev>-<seq>` (e.g. `^aiayn-07`), on **both** kinds of note, stable
   forever — zettels link to them (a zettel may cite a reader-note block when it elevates an
   inference recorded during reading). Assigned in **creation order**: a note added in a later

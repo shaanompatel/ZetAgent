@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.8)
+# Spec — Zettelkasten Knowledge Agent (v0.9)
 
 Operational specification: file formats, naming, procedures, disciplines. The design
 doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on *why*; this spec is
@@ -21,6 +21,20 @@ The spec is split into focused files (this is the index). Read in order on first
 
 ## Version history
 
+- **v0.9** (2026-06-18) — Three clarity fixes from the Mamba cold-ingest run
+  (`docs/m2-stress/mamba/`), all wording-only (the run passed validity with 0 graph bugs; these
+  pre-empt judgment calls the agent flagged). (1) `literature-notes.md §3`: reader-note anchoring
+  given an *aboutness-not-proximity* test plus a borderline worked example (anchor when the thought
+  is *about* one span; omit when a span merely triggered a thought that ranges beyond it; when
+  unsure, prefer anchoring). (2) `ingestion.md §2 step 2`: the "forward-going" definition hoisted to
+  the front of the step and stated plainly — an edge *this* note introduces, label following the
+  relationship not the drafting direction, inverse labels at draft time are fine — so it is no
+  longer a mid-paragraph parenthetical that gets missed. (3) `links.md §3`: added a *second* worked
+  example for the `exemplifies`/`generalizes` pair in the **abstract→concrete** (sweep) direction —
+  the one that misfires as `exemplified-by` — to complement the existing concrete→abstract example.
+  Deferred (need a user decision, not applied): `zettels.md §2` relevance-bar borderline guidance
+  for ML papers; `concepts.md` admission-bar carve-out for a paper's own defining vocabulary
+  (ROADMAP candidate-v0.9 items #4–5).
 - **v0.8** (2026-06-18) — M2 spec revisions after the first full cold ingest (`docs/m2-stress/attention/`).
   **Literature notes reframed as engaged reading** (Decision #14): no longer a faithful-only,
   high-recall transcription but a reader's notes — *source notes* (faithful, anchored, the

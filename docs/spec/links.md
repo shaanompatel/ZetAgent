@@ -117,6 +117,26 @@ wrong in testing by reaching for `extended-by`):
 Note the inverse is `generalizes`↔`exemplifies`, **not** `extended-by` and **not** the same label
 twice.
 
+Worked example — the **mirror direction** (abstract → concrete), the one the sweep gets wrong most:
+you drafted the *instance* note first with `exemplifies [[the-abstraction]]`, and now the sweep
+visits the abstract note to materialize the inverse. The inverse is `generalizes` — the word that
+does **not** look like an inverse, which is exactly why the instinct to coin `exemplified-by` fires
+here:
+
+```markdown
+# in selectivity-makes-larger-state-dimension-useful.md  (the concrete instance, drafted first)
+- exemplifies [[sequence-modeling-is-context-compression-under-a-capacity-constraint]] — usable
+  state capacity is one concrete case of the compression bound the general claim names.
+
+# in sequence-modeling-is-context-compression-under-a-capacity-constraint.md  (the abstraction)
+- generalizes [[selectivity-makes-larger-state-dimension-useful]] — the compression bound is the
+  higher-level principle that the state-dimension result instantiates.
+```
+
+At the abstract note write `generalizes`, **never** `exemplified-by` (which does not exist) and
+**never** `exemplifies` again (the same-label bug). Whenever the edge you are completing is the
+hierarchical pair, stop and recall: one end says `exemplifies`, the other says `generalizes`.
+
 In batch ingestion this happens in the **bidirectionalization sweep** ([ingestion.md](ingestion.md)
 §2 step 4), after all the document's zettels exist; that step's four reconcile rules (inverse-not-
 same-label, skip-if-already-present, one-relationship-per-pair, corrections-touch-both-ends) are

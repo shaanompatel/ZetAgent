@@ -56,9 +56,13 @@ explore it*, and re-enter the source as needed to reread or clarify:
 2. **Draft the zettels.** For each surviving candidate, run search-before-create (§3); on
    link / extend / create, write the zettel ([zettels.md](zettels.md) §6) with `## Sources`
    into its literature blocks and its **forward-going** links — the relationships *this* note
-   asserts. ("Forward-going" is about *who introduces the edge*, not the relation label: it is
-   fine to write what is technically an inverse label here when this note is the one asserting
-   the edge — the sweep's skip-if-already-present rule in step 4 keeps that from duplicating.)
+   asserts. **"Forward-going" means an edge *this* note introduces, regardless of which relation
+   label that edge carries** — the label follows the relationship, not the drafting direction, so
+   it is fine and often correct to write what is technically an *inverse* label here (a note you
+   are drafting can be `supported-by` or `qualified-by` an existing note when this note is the one
+   asserting the edge). Do **not** force every forward link into a canonical-direction label; pick
+   the label that is true, even if it is the inverse. (The sweep's skip-if-already-present rule in
+   step 4 keeps an inverse-labelled forward link from duplicating.)
    Such links may target pre-existing zettels or others being created in the same
    batch; same-batch zettels are first-class targets (this is what makes search-before-create
    meaningful on the first document, when the kasten is otherwise empty). Order within the batch
