@@ -28,14 +28,17 @@ sanctioned editor of the curated map. This is a deliberate decoupling:
 
 ## When gardening creates one
 
-When a **deterministic kasten-graph signal** shows a persistent cluster: roughly **≥5 zettels**
-that are link-dense among themselves and/or share concept tags, and that have **persisted across
-more than the single ingestion that created them**. This signal is computed by the validity
-script / gardening over the kasten graph (it is the structural successor to the `≥2 shared tags`
-near-duplicate signal — see [gardening.md](gardening.md)), not asserted by an agent's recollection.
+When the kasten graph shows a **coherent hub topic worth navigating** — a body of claims
+(roughly **~5+**, enough that a navigation note earns its place) that share concept tags and/or sit
+in the neighborhood of a high-degree hub zettel. **Link density is corroborating evidence, not a
+requirement** — a structure note is precisely where co-membership *without* pairwise links is
+gathered, so a genuine topical grouping qualifies even when its members are sparsely linked. See
+[gardening.md](gardening.md) §5 for how candidates are surfaced (by the validity/health script) and
+judged (by gardening) — not asserted from an agent's recollection.
 
-A structure note that cannot cite the **recomputable graph signal** that justified it should not
-exist.
+**A single rich document may warrant a hub on its own** — what is barred is an *ingesting* agent
+minting one in the moment, not single-document origin. A structure note that cannot cite the
+**recomputable graph signal** that justified it should not exist.
 
 ## Ingestion's only role: append-only candidate proposals (not links)
 
@@ -67,7 +70,7 @@ Only gardening, on promotion, converts a candidate into a real `- [[member]] —
 ```markdown
 ---
 type: structure
-prompted-by: "gardening 2026-06-20: 6 zettels, link-dense (mean intra-cluster degree 3.2), shared concepts {recurrence, attention}; persisted across 3 ingestions"
+prompted-by: "gardening 2026-06-20: hub topic — 6 zettels sharing {recurrence, attention}, several interlinking around a high-degree hub zettel"
 created: 2026-06-20
 ---
 

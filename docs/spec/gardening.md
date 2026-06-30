@@ -28,9 +28,8 @@ Gardening never replaces the validator; it consumes its output.
 
 Default trigger: **every ~10 ingested documents** since the last garden (matching the
 consolidation cadence), **or ~50 new zettels, whichever comes first**; plus **on demand** at any
-time. The threshold is a tunable knob — refine it from M4 stress results (debt accumulating between
-gardens argues for more frequent; thrash/no-op gardens argue for less). On the current 5-doc /
-37-zettel Phase-A kasten, the first garden is run **on demand**.
+time. The threshold is a tunable knob (debt accumulating between gardens argues for more frequent;
+thrash/no-op gardens argue for less).
 
 ## 3. Diff-driven scoping
 
@@ -62,54 +61,78 @@ read a clean graph).
    retire over-broad tags** (a tag on most of the kasten — e.g. `sequence-modeling` at 24/37);
    merge synonyms (re-tag); flag drifted definitions. **Run the backfill sweep** on every
    vocabulary change so it reaches retroactively across existing zettels (grep aliases, re-tag).
-6. **Structure notes** (Decision #17, §5–6 below). Detect persistent clusters from the kasten
-   graph; create/curate the MOCs; drain each MOC's `## Candidates` section under the dilution
-   guard.
+6. **Structure notes** (Decision #17, §5–6 below). Identify hub topics from the kasten graph (§5);
+   create/curate the MOCs; drain each MOC's `## Candidates` section under the dilution guard.
 7. **Orphan audit.** Zettels with no links in either direction → find homes or flag.
-8. **Commit.** `garden: <summary>` + tag `garden-<n>` ([versioning.md](versioning.md)). The commit
-   message is the gardening record; the diff is the detail.
+8. **Re-validate, then commit.** Gardening edits (merges, re-tags, new links/MOCs) can themselves
+   introduce errors, so **run the validator again** ([validity-script.md](validity-script.md)) and
+   make it pass before committing — the garden commit is validator-gated exactly like an ingest
+   commit. Then commit: `garden: <summary>` + tag `garden-<n>` ([versioning.md](versioning.md)).
+   The commit message is the gardening record; the diff is the detail.
 
-## 5. Cluster-detection signal (deterministic; for structure notes and dedup)
+## 5. Identifying structure-note (hub) candidates
 
-The **structural successor to the `≥2 shared concept tags` near-duplicate signal** (M3 finding B4),
-computed by the validity/health script over the link graph — replacing a noisy tag-overlap count
-(261 pairs at 37 zettels) with structural locality.
+A structure note covers a **hub topic** — a body of claims a reader would want to navigate
+together. It is the home of **topical co-membership**, explicitly *including* claims that share a
+topic but carry no honest pairwise link ([structure-notes.md](structure-notes.md)). So detection
+**cannot require dense interlinking** — that would exclude exactly the un-linked co-members a
+structure note exists to gather. Link structure is **corroborating evidence, not a gate.**
 
-A **candidate cluster** is a set of zettels that is:
-- **≥5 zettels**, and
-- **link-dense among themselves** — each member links to **≥2 other members** within the set
-  (a connected, internally-linked subgraph, not just a shared tag), and
-- **persistent** — not composed entirely of zettels from the current garden's delta (the cluster
-  existed before this pass; this preserves the laziness rule — no minting from a single ingest).
+The validity/health script *surfaces* candidate hub topics; gardening *judges* whether each is a
+coherent topic worth a navigation note. Converging signals (none individually required):
 
-A practical v1 derivation (inspectable, no clustering library): for each concept tag (and frequent
-tag-pair), gather its zettels; within that set count intra-set links; emit the set as a candidate
-when it meets the ≥5 / each-links-to-≥2 / persistent test. The exact density threshold is a tunable
-knob from M4 runs. The same signal feeds dedup (§4): two zettels that are structurally adjacent
-*and* tag-overlapping are far stronger duplicate candidates than tag-overlap alone.
+- **Shared concept tags** — the primary topical grouping. A concept, or concept combination,
+  carried by a substantial set of zettels (roughly ~5+, enough that navigation adds value) is a
+  candidate hub topic.
+- **A high-degree hub zettel** — an abstraction zettel many others link to; its neighborhood is a
+  natural structure-note seed (M3 found hub zettels are the retrieval substrate).
+- **Link structure, as corroboration** — interlinking among the group strengthens the case and
+  helps *split an over-broad tag* (e.g. a tag carried by most of the kasten) into the coherent
+  sub-topics its interlinked sub-neighborhoods reveal. Sparse linking does **not** disqualify a
+  genuine topical grouping.
 
-Gardening reviews each candidate cluster → create or extend a structure note, or ignore it.
+Gardening then decides: is this a coherent topic worth a note — not an over-broad catch-all, not a
+too-small pair? **A single rich document can produce a hub-worthy topic on its own**; there is no
+requirement that members span multiple ingests. The laziness rule is satisfied by *gardening*
+(not the ingesting agent) making the call from the graph after the fact — never preemptively, and
+never from an ingest's in-the-moment view. The **dilution guard** ([structure-notes.md](structure-notes.md))
+still applies: a member must genuinely belong to the topic, not be pulled in by a metaphorical
+resemblance.
+
+This grouping also informs **dedup** (§4): zettels that share concepts *and* sit structurally
+adjacent are stronger near-duplicate candidates than tag-overlap alone — replacing the noisy raw
+`≥2 shared concept tags` near-duplicate count (M3 finding B4, 261 pairs at 37 zettels) with a
+locality-aware signal.
 
 ## 6. Structure-note maintenance
 
 Per [structure-notes.md](structure-notes.md):
-- **Create** a MOC for a qualifying cluster, `prompted-by:` citing the recomputable graph signal
-  (counts, density, shared concepts, persistence) — never a brain observation.
+- **Create** a MOC for a qualifying hub topic, `prompted-by:` citing the recomputable graph signal
+  (shared concepts, member count, and the link structure that corroborates the grouping) — never a
+  brain observation.
+- **Determine membership by the gardener's own investigation — not just the candidate queue.** The
+  primary source of members is gardening *reading the graph itself*: the hub topic's concept
+  grouping and the hub zettel's neighborhood (§5). The gardener adds members it finds this way that
+  no ingest ever flagged. The ingestion `## Candidates` queue is a **supplementary convenience, not
+  the driver** of what a structure note contains.
 - **Drain `## Candidates (unreviewed)`.** Ingestion appends non-wikilink proposals there (§
   structure-notes.md). For each: **promote** to a curated `- [[member]] — <role>` line under the
-  **dilution guard** (a true cluster member, not a metaphorical/thematic stretch — the run's
-  `latentmoe`/`mtp` over-attraction), or **remove** it. No candidate survives a garden undrained.
+  **dilution guard** (a true topic member, not a metaphorical/thematic stretch — the
+  `latentmoe`/`mtp` over-attraction failure), or **remove** it. No candidate survives a garden
+  undrained.
 - **Re-check** existing curated members still belong (prune stretch members); refresh `prompted-by:`
-  if the cluster moved.
+  if the topic moved.
 
-Gardening is the *only* writer of curated MOC content.
+Gardening is the *only* writer of curated MOC content, and authors it from the graph — the
+candidate queue only feeds it suggestions.
 
 ## 7. What gardening must not do
 
 - **Touch the brain** (Decision #18) — brain upkeep is the consolidation pass's.
 - **Ingest** new documents, or rewrite a literature note's source content.
-- **Mint a structure note from a single ingest's in-the-moment view** — clusters must be
-  graph-derived and persistent.
+- **Mint a structure note from an ingesting agent's in-the-moment view** — hub topics are
+  identified by *gardening* from the graph after the fact (a single rich document may still warrant
+  one; what is barred is the ingesting agent asserting it, not single-document origin).
 
 Note: there is no contradiction-backlink materialization duty — `contradicts` is an ordinary
 symmetric bidirectional link, materialized at both ends when created (Decision #5R).

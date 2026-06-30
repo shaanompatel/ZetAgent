@@ -1,7 +1,7 @@
 # Spec — Validity / health script
 
-The deterministic checker run after every test ingest (ROADMAP M2; Decision #12: **no
-LLM-as-judge**). It answers two questions mechanically — *is this kasten valid against the spec?*
+The deterministic checker run as the pre-commit gate after **every ingest and every gardening
+pass** ([versioning.md](versioning.md); ROADMAP M2; Decision #12: **no LLM-as-judge**). It answers two questions mechanically — *is this kasten valid against the spec?*
 and *what do its health signals say?* — and leaves everything subjective (self-containment, link
 faithfulness, world-claim purity) to inspection.
 
@@ -189,11 +189,13 @@ with M4. They keep the *judgment* in gardening but give it reliable structural s
   justification elsewhere** in the kasten — the residue of a botched bidirectionalization sweep
   (M3 finding B2). The duplicate-clause signal is what makes this detectable despite legitimate
   mid-justification em-dashes.
-- **Structural cluster signal (replaces the `≥2 shared tags` near-duplicate signal — B4).** Emit
-  **candidate clusters** per [gardening.md](gardening.md) §5: connected sets of ≥5 zettels, each
-  linking to ≥2 others in the set, sharing concept tags, that pre-date the current delta. This
-  doubles as the **dedup** signal (structural adjacency + tag overlap ≫ tag overlap alone) and the
-  **structure-note** trigger. The noisy raw `≥2 shared tags` pair count is dropped.
+- **Hub-topic candidate signal (replaces the `≥2 shared tags` near-duplicate signal — B4).**
+  *Surface* candidate hub topics per [gardening.md](gardening.md) §5 for gardening to judge:
+  concept-tag groupings of ~5+ zettels, the high-degree hub zettels and their neighborhoods, and
+  the interlinking *within* a grouping as corroboration (link structure is reported, **not** a
+  filter — sparse groupings are still surfaced). This also feeds **dedup** (shared concepts +
+  structural adjacency ≫ tag overlap alone). The noisy raw `≥2 shared tags` pair count is dropped.
 - **`prompted-by:` still holds (health flag).** For each structure note, recompute its cited
-  cluster signal; flag a MOC whose claimed cluster no longer coheres (members no longer link-dense)
-  so gardening can refresh or retire it. (Rule 7 keeps the *presence* hard-check.)
+  grouping signal; flag a MOC whose cited topic has dispersed (its concept grouping no longer holds)
+  so gardening can refresh or retire it — *without* treating sparse interlinking as failure. (Rule 7
+  keeps the *presence* hard-check.)

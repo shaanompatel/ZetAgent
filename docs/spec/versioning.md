@@ -29,8 +29,10 @@ commit; the history must read as a clean sequence of stages.
   An ingest that does not pass the validator is **not** committed — it is repaired first, so every
   committed state is a valid one.
 
-- **Garden commit.** After a gardening pass, commit. Message names the maintenance done, and the
-  commit is **tagged** so the next garden can find it:
+- **Garden commit.** After a gardening pass, **run the validator and make it pass** (gardening's
+  own edits — merges, re-tags, new links/MOCs — can introduce errors, so the garden commit is
+  validator-gated exactly like an ingest commit), then commit. The message names the maintenance
+  done, and the commit is **tagged** so the next garden can find it:
 
   ```
   garden: <n merges, p concept prunes, s structure notes; …>     [tag: garden-<n>]
@@ -49,13 +51,5 @@ git diff garden-<last>..HEAD        # everything ingested since the last garden
 
 That delta — the new/changed zettels, links, and concept tags — is gardening's primary work
 surface, which keeps the pass sublinear in kasten size (the O(n) concern, M3 finding B3). Genuinely
-global checks (orphans, relation distribution, cluster detection) still run over the whole graph,
+global checks (orphans, relation distribution, hub-topic detection) still run over the whole graph,
 but cheaply, off the validator's health signals rather than a fresh full read.
-
-## Testing note (current spec-stress layout)
-
-In stress tests the kasten lives inside a run directory in this project repo (e.g.
-`docs/m3-stress/`), so we do **not** nest a second `.git`. The discipline is approximated with
-ordinary project commits scoped to the run dir — one per ingest, one per garden, tagged the same
-way — which is enough to exercise diff-driven gardening and stage-by-stage review. The deployed
-system (and the M7 plugin) uses a dedicated git repo rooted at the vault.

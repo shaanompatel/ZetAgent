@@ -30,9 +30,12 @@ The spec is split into focused files (this is the index). Read in order on first
   `gardening.md` rewritten as the **M4 upkeep pass**: validator-as-backbone (continuous, per-ingest)
   vs gardening-as-judgment (periodic + on-demand; default ~every 10 docs / 50 new zettels);
   diff-driven scoping; ordered duties (validity → linking → dedup/merge → concept hygiene with the
-  backfill sweep → structure notes → orphans → commit); a concrete **deterministic cluster-detection
-  signal** (≥5 zettels, each linking ≥2 others in the set, persistent) that replaces the noisy
-  `≥2-shared-tags` near-dup signal (B4) and doubles as the dedup signal. Kasten-only (Decision #18).
+  backfill sweep → structure notes → orphans → commit); and a **hub-topic candidate signal** —
+  gardening *surfaces* structure-note candidates from concept-tag groupings (~5+ zettels) and
+  high-degree hub zettels, with link structure as **corroboration not a gate** (a structure note is
+  where un-linked co-membership is gathered) and *no* multi-ingest persistence requirement (a single
+  rich document may warrant a hub) — then judges coherence. Replaces the noisy `≥2-shared-tags`
+  near-dup signal (B4) and doubles as the dedup signal. Kasten-only (Decision #18).
   (3) `structure-notes.md`: `## Candidates` proposals are **deliberately not `[[wikilinks]]`** —
   `- candidate: <slug> — …` plain bullets, so a proposal never renders as a graph edge or counts as
   a link; only gardening converts a candidate to a curated member. (4) `validity-script.md §10`: the
