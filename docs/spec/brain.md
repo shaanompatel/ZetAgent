@@ -5,7 +5,9 @@ user observations, construction insights, cross-domain hunches, reasoning exhaus
 the sole home of world-knowledge. **Strict promotion rule:** any brain item that is really a
 claim about the world is promoted into a zettel; the brain keeps at most a pointer.
 
-Built in M4; formats fixed here so earlier milestones log correctly.
+Built in M5; formats fixed here so earlier milestones log correctly. The **consolidation pass
+(below) owns all brain upkeep** — tier-1 cap enforcement, tier-2 merge, the promotion sweep;
+gardening ([gardening.md](gardening.md)) is kasten-only and never touches the brain (Decision #18).
 
 ## Tiers
 

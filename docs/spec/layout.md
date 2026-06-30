@@ -44,7 +44,7 @@ A kasten state is valid iff:
 7. Every structure note cites a `prompted-by:` observation.
 8. Every zettel is self-contained (understandable without reading source or linked notes — see
    [zettels.md](zettels.md) §self-containment). *Judged by inspection, not mechanically checkable.*
-9. `brain/core.md` ≤ 100 lines; no world-claims in any brain file (post-M4).
+9. `brain/core.md` ≤ 100 lines; no world-claims in any brain file (post-M5).
 
 Rules 1–7 and 9 are mechanically checkable and form the basis of the **validity / health script**
 (ROADMAP M2). Rule 8 is judged by inspection (no automated scoring — Decision #12).

@@ -16,7 +16,7 @@ python3 eval/validate.py <run-dir>
 
 `<run-dir>` is a directory containing `kasten/` and optionally `brain/` (e.g.
 `docs/m2-stress/attention-v0.8`, or the top-level repo once a real `kasten/` exists). Brain
-checks run only when `brain/` is present (forward-compat for M4).
+checks run only when `brain/` is present (forward-compat for M5).
 
 **Exit code is a gate:** non-zero if any *validity* or *graph-integrity* violation is found; zero
 otherwise. Health signals never affect the exit code.

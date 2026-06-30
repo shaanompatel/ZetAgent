@@ -10,9 +10,9 @@
 
 ## Status
 
-**Current milestone:** 3 — Multi-document ingestion (shared growing kasten) — **in progress (stress-gauge run + spec hardening)**
+**Current milestone:** **M3 split around an inserted M4 Gardening** (Decision #18). M3-Phase-A (initial scaling exploration — the 5-doc gauge) ✅ done and specced; **next up is M4 — Gardening** (pulled up from old M6; **kasten-only, no brain**), then M3-Phase-B resumes. Forward order: M3-A ✅ → **M4 Gardening** → M3-B → M5 Brain → M6 Usage → M7 Plugin. (Old numbering: brain was M4, usage M5, gardening M6 — historical entries keep it.)
 
-**Last session (2026-06-30):** Concept-vocabulary & tagging evaluation of the M3 5-doc stress gauge (`docs/m3-stress/`). Found all three vocabulary failure modes at once: an over-broad non-discriminating tag (`sequence-modeling` 24/37 — also the hidden driver of the B4 near-dup noise), one-use rot (`encoder-decoder`), and a scattered latent cluster with no handle (4 hybrid-architecture zettels). Root cause = the v0.9 lazy "resolve toward not admitting" bias trading a *detectable* over-creation risk for an *undetectable* under-coverage risk. **Spec → v0.10:** `concepts.md` admission bar reframed — judgment-about-a-reusable-kind not a ≥2 forecast; ≥2 recast as the retrospective prune net; **backfill sweep** on mint (grep aliases, retag prior matches) so late mints capture the past and no future-use prediction is needed; explicit bias-to-mint when balanced; new over-broad-tag gardening flag. Evidence + reasoning in `docs/m3-stress/findings.md §E`. **Data not yet repaired** (spec-only change): retire/restrict `sequence-modeling`, prune `encoder-decoder`, mint+backfill `hybrid-architecture` in the m3-stress kasten — optional, separate from the amendment.
+**Last session (2026-06-30):** Two M3-gauge findings reviewed and turned into spec hardening. **(1) Concept vocabulary & tagging** → **spec v0.10** (Decision #16): admission bar reframed to judgment-not-forecast + backfill-sweep + bias-to-mint + over-broad-tag flag. Evidence in `docs/m3-stress/findings.md §E`. **(2) Structure notes** (B6) → **spec v0.11** (Decision #17): the one MOC produced had faked/self-prompted/back-filled brain-log provenance; structure notes are now a **gardening artifact driven by a kasten-graph cluster signal, fully decoupled from the brain**, with ingestion limited to append-only candidate proposals and a gardening dilution guard. The gardening **structure-note duty is moved up to M3** (runnable now / on demand); brain hygiene stays M4+. Evidence in `docs/m3-stress/findings.md §F`. **Data not yet repaired** (both changes are spec-only): retire/restrict `sequence-modeling`, prune `encoder-decoder`, mint+backfill `hybrid-architecture`, and regenerate the one MOC's provenance honestly via a structure-note garden pass over the m3-stress kasten — all optional, separate from the amendments.
 **M2:** ✅ complete (user sign-off 2026-06-18 — "this amount of testing should suffice"). Reading strategy concretized (v0.7), validity/health script built and run on every test ingest, single-doc stress test held across diverse documents (attention ×2 + Mamba), all clean. **Spec → v0.9**: clarity fixes #1–3 from the Mamba run applied (reader-note anchoring test + example; "forward-going" definition hoisted in ingestion.md §2.2; second `exemplifies/generalizes` worked example). Fixes #4–5 **closed as won't-change** (user, 2026-06-18): relevance-bar ML-borderline guidance and the concepts admission-bar carve-out stay as the current spec wording — the existing guidance is judged sufficient; no edit.
 **Last session:** 2026-06-18 — **Second new-document cold ingest: the Mamba paper** (`corpus/mambda.pdf` → `docs/m2-stress/mamba/`), a fresh Sonnet subagent against v0.8 spec. Output: 1 literature note (72 source + ~16 reader notes), 14 zettels (4 distilled, 10 non-distilled — 3 reframing, 2 synthesis, 2 inference, 1 connection, 1 tension, 1 open-question), 9 concepts, 19 link pairs (38 lines), 0 structure notes. **`eval/validate.py` PASS — 0 validity violations, 0 graph-integrity bugs** (the v0.8 hardened bidirectionalization sweep held clean on a second, very different document — no dup-relation/inverse-mismatch bugs). Health signals healthy: no `extends` monoculture (extends 1/19 pairs), diverse kinds, 0 orphans, 0 sourceless. Near-dup "shared-tags" flags are abundant but expected for a single tightly-cohesive technical paper. Subagent surfaced minor spec-clarity feedback (see session log) — candidate v0.9 tweaks, not yet applied. **Next:** user call on whether M2 is satisfied (attention ×2 + mamba ingested cleanly) or run the remaining unused docs (gdn, nemotron, mamba-study) before exit; consider the proposed spec-clarity fixes.
 
@@ -47,29 +47,73 @@ The ingestion *procedure* was proven on one document (the attention paper) at M1
 - ✅ **Single-document stress test across the corpus.** Observed **both behavior and output**. Runs: attention paper (v0.7 run `docs/m2-stress/attention/` exposed the link-graph bugs; v0.8 run `docs/m2-stress/attention-v0.8/` after the linking hardening) + Mamba paper (`docs/m2-stress/mamba/`, first non-attention doc, validity PASS / 0 graph bugs). The v0.8 linking hardening held clean across two distinct documents — the central robustness question. User judged this sufficient (2026-06-18); did not run the remaining unused docs (gdn, nemotron, mamba-study). Spec-clarity feedback from the Mamba run logged as candidate v0.9 (see session log) — not yet applied.
 - **Exit criteria:** ✅ a concrete, robust ingestion spec — especially the reading strategy — that holds up across several independent single-document ingests of diverse corpus documents; validity script working and run on each; user satisfied with **both** the subagents' reading behavior and their output.
 
-### M3 — Multi-document ingestion ⬜ (hardest; the bulk of the testing budget)
-Begins once M2's ingestion spec is concrete and the single-doc stress tests satisfy. The shared, **growing** kasten is a different class of problem and introduces its own issues to spec and stress-test:
-- ⬜ Search-before-create under a **growing** kasten (never exercised in M1/M2 — every run there started from an empty kasten)
-- ⬜ Dedup strategy (Decision #10) stress-tested against the hard case: semantically-same / lexically-different claims across documents
-- ⬜ Cross-document linking quality, assessed **by inspection** (no baseline/compounding-curve comparison — Decision #12). Optional no-code check if ever wanted: hand-answer a few synthesis questions from the kasten vs. raw docs.
-- ⬜ Embedding-index trigger watch (Decision #7/#10): if the validity script's near-duplicate candidates show grep-based dedup is missing semantic duplicates, revisit the deferred embedding index
-- **Exit criteria:** 10+ documents ingested into one shared kasten; validity script clean; dup rate (script candidates + spot human review) and cross-doc link quality judged acceptable by user on inspection
+> **Sequencing note (2026-06-30, Decision #18).** M3 is **split** around an inserted gardening
+> milestone. M3-Phase-A (an initial scaling *exploration* — 5-doc gauge) is done; we then build
+> **M4 Gardening** (pulled up from the old M6, kasten-only) to fix what the exploration surfaced;
+> then **resume M3-Phase-B** (continued multi-doc evaluation) with the gardener in hand. So the
+> forward order is **M3-A ✅ → M4 Gardening → M3-B → M5 Brain → M6 Usage → M7 Plugin**. Milestone
+> numbers were shifted accordingly (old M4 brain → **M5**, old M5 usage → **M6**, old M6 gardening
+> → **M4**). **Historical log/decision entries below keep their original numbering** — read them
+> against this map.
 
-### M4 — Primary brain + consolidation ⬜ (upkeep; spec + stress-test; Option A — strict, see design doc §4.2)
+### M3 — Multi-document ingestion (hardest; the bulk of the testing budget) — **split around M4**
+The shared, **growing** kasten is a different class of problem from the single-doc M1/M2 case. Run
+as two phases with the gardening milestone (M4) between them.
+
+**Phase A — initial scaling exploration ✅ (2026-06-22 run, reviewed/specced 2026-06-30)**
+A 5-doc cold-ingest gauge (`docs/m3-stress/`) to see how the kasten behaves as it scales — the
+first exercise of search-before-create and cross-doc linking against a non-empty kasten. Findings
+in `docs/m3-stress/findings.md` (A–F). Key outcomes: compounding showed up (new-zettel curve
+12→9→7→5→4, sublinear concept growth); dedup held (0 silent dups); cross-doc link quality high
+(~42/48). Surfaced the problems Phase B + gardening must address: validator blind spot (B2), O(n)
+no-index retrieval (B3), unscalable near-dup signal (B4), hub over-attraction (B5), and the
+structure-note + concept-vocabulary issues now fixed in spec (v0.10 §E, v0.11 §F). **Exit (met):**
+exploration run complete, validator run between each ingest, findings + spec hardening produced.
+
+**Phase B — continued multi-doc evaluation ⬜ (after M4)**
+Resume ingestion into the shared kasten *with the gardener available*, to test the scaled
+behaviors properly:
+- ⬜ Search-before-create under a **growing** kasten at larger scale (does the M4 hub/structure-note
+  retrieval index fix the B3 recall ceiling?)
+- ⬜ Dedup against the hard case: semantically-same / lexically-different claims across documents
+- ⬜ Cross-document linking quality, assessed **by inspection** (Decision #12)
+- ⬜ Embedding-index trigger watch (Decision #7/#10): if grep-based dedup is shown to miss semantic
+  duplicates, revisit the deferred embedding index
+- ⬜ Re-check the Phase-A spec fixes hold cold (concept admission v0.10, structure-note discipline v0.11)
+- **Exit criteria:** 10+ documents in one shared kasten; validator clean; dup rate (script + spot
+  review) and cross-doc link quality judged acceptable by user on inspection; gardened structure
+  notes present with recomputable provenance
+
+### M4 — Gardening ⬜ (upkeep; spec + stress-test) — **pulled up (was M6); kasten-only, no brain**
+The kasten is now multi-document and needs an upkeep pass. **Scope is the zettelkasten only —
+gardening never touches the brain** (Decision #18); brain upkeep is the consolidation pass's job
+(M5). Build the procedure and run it on the Phase-A kasten (5 docs / 37 zettels already need it),
+then keep it available through M3-Phase-B.
+- ⬜ **Structure notes** (Decision #17): kasten-graph cluster-detection signal (successor to the
+  `≥2 shared tags` near-dup signal) + the pass that creates/curates MOCs from it — candidate drain,
+  dilution guard, `prompted-by:` = recomputable signal. Runnable on demand. Validator check: a
+  MOC's cluster signal still holds; flag undrained `## Candidates`.
+- ⬜ Orphan detection; near-duplicate **merge** (the one sanctioned note-deletion path); link audit
+  (justification quality + bidirectional integrity)
+- ⬜ Vocabulary hygiene (concepts.md): prune one-use/over-broad concepts, merge synonyms, run the
+  backfill sweep on any vocab change (Decision #16)
+- ⬜ Validator support for the new structural signals (B2 misplaced-justification check; replace the
+  `≥2 shared tags` near-dup signal with a structural-locality one — B4)
+- **Exit criteria:** a gardening pass measurably improves the integrity script's health signals
+  (orphan rate, relation diversity, near-duplicate count) on the aged Phase-A kasten; structure
+  notes created/maintained with recomputable provenance and no brain dependency
+
+### M5 — Primary brain + consolidation ⬜ (upkeep; spec + stress-test; Option A — strict, see design doc §4.2) — *was M4*
 - ⬜ Tier structure (core/topics/log) + size caps
-- ⬜ Consolidation pass with explicit merge/supersede/delete and promotion rule
+- ⬜ Consolidation pass with explicit merge/supersede/delete and promotion rule (this pass owns
+  **all brain upkeep** — tier-1 cap by demotion, tier-2 merge, promotion sweep; gardening does not)
 - ⬜ Test: run consolidation every ~10 documents; inspect that the brain got better, not just bigger
 - **Exit criteria:** brain stays within caps over a 20-document run; no world-claims accumulating in brain
 
-### M5 — Task-time usage ⬜ (usage; spec + stress-test)
+### M6 — Task-time usage ⬜ (usage; spec + stress-test) — *was M5*
 - ⬜ Traversal strategies for answering queries from the kasten
 - ⬜ Mid-task kasten updates (new zettels from eureka moments during work)
 - **Exit criteria:** synthesis questions answered via traversal with citations to zettels→literature→source spans
-
-### M6 — Gardening ⬜ (upkeep; spec + stress-test)
-- ⬜ Orphan detection, near-duplicate merge, link audit (kasten)
-- ⬜ Tier-2 brain file merge/hygiene
-- **Exit criteria:** gardening pass measurably improves the integrity script's health signals (orphan rate, relation diversity, near-duplicate candidate count) on an aged kasten
 
 ### M7 — Distill into the plugin ⬜ (only after the full spec is stable)
 With ingestion → upkeep → usage all specified and stress-tested, package the method as a Claude Code plugin. The heavy logic stays in the spec; the plugin components point at it.
@@ -103,6 +147,9 @@ With ingestion → upkeep → usage all specified and stress-tested, package the
 | 13 | **Spec-first, plugin-at-the-end + validate-by-subagent-role-play.** Develop and stress-test the full spec (ingestion → upkeep → usage) as inspectable markdown; distill into a Claude Code plugin only at the end (M7). Each milestone refines a spec slice and tests it by handing it cold to fresh Sonnet subagents, observing **both behavior and output**, and revising. Resolves the earlier open question of where plugin-conversion lives. Per user direction. | ROADMAP Approach, §M2, §M7 | 2026-06-16 |
 | 12 | **Drop the evaluation harness entirely** — no compounding curve, no long-context/RAG/agentic-RAG baselines, no cost-per-query, no pre-registered synthesis-question scoring, and **no LLM-as-judge** (faithfulness / link-precision / self-containment scoring). Replace with a single **deterministic integrity/health script** (built in M2) run after test runs. **Trade-off accepted:** the project's central hypothesis (does the kasten beat RAG/long-context on synthesis?) will not be rigorously tested; note/link quality is judged by user inspection instead. Supersedes #4 and #8. **Conflicts with source docs that still carry the old plan and need amending if we want them consistent:** CLAUDE.md non-negotiable invariant ("eval harness built at M2"), design doc §6.1/§7, spec/layout.md (`eval/` description). Per user direction. | ROADMAP §M2; flagged: CLAUDE.md, design doc §6–7, spec/layout.md | 2026-06-15 |
 | 15 | **Rule 1 (provenance) relaxed from a hard gate to a health signal.** Sourceless zettels are reported by `eval/validate.py` but never cause exit 1. Rationale: task-time and eureka zettels (design doc §5.4) legitimately carry no source span; treating their absence as a validity failure would misclassify correct output. A *present* Sources block that contains broken block-refs remains a graph-integrity hard error. Per user direction during M2 validity script build. | `eval/validate.py`, `docs/spec/validity-script.md`, ROADMAP | 2026-06-18 |
+| 16 | **Concept admission bar reframed** (from the M3 tag eval): admission is judgment about whether a concept names a *reusable kind*, not a forecast of a ≥2 count. The ≥2 test becomes the *retrospective* over-creation prune net; minting carries a **backfill sweep** (grep aliases, retag prior matches) so a late mint captures the past and no future-use prediction is needed; explicit **bias to mint** when judgment is balanced (under-coverage is the costlier, undetectable error); new **over-broad-tag** gardening flag. Good judgment stays central — the nets make errors cheap, not eager minting licensed. Per user direction. | spec v0.10; spec/concepts.md; `docs/m3-stress/findings.md §E` | 2026-06-30 |
+| 17 | **Structure notes decoupled from the brain and made a gardening artifact** (from the M3 run, finding B6/§F — the only MOC produced had faked, self-prompted, back-filled brain-log provenance). Creation/curation is owned by **gardening**, triggered by a **deterministic kasten-graph cluster signal** (successor to the `≥2 shared tags` near-dup signal); `prompted-by:` cites that *recomputable* signal, not a brain log. **Not the brain** (cluster signal lives in the kasten graph; gardening supplies the laziness the brain stood in for — so structure notes survive the brain never being built) and **not an ingesting agent** (ingestion may only append to a quarantined `## Candidates (unreviewed)` section; gardening promotes under a **dilution guard** or drops). Structure notes become a **gardening** duty (now the M4 milestone — see #18), kasten-only. Per user direction. | spec v0.11; spec/structure-notes.md, spec/gardening.md; `docs/m3-stress/findings.md §F` | 2026-06-30 |
+| 18 | **M3 split around an inserted M4 Gardening; gardener is zettelkasten-only.** M3 runs as Phase-A (initial scaling *exploration* — the 5-doc gauge, done) → **M4 Gardening** (pulled up from old M6) → Phase-B (continued multi-doc evaluation, with the gardener available). Rationale: the growing kasten needs upkeep machinery before the bulk-ingestion push, and the 5-doc Phase-A kasten already needs gardening. **Gardening's scope is the kasten only — it never touches the brain;** all brain upkeep (tier cap, tier-2 merge, promotion sweep) belongs to the **consolidation** pass in the brain milestone. Milestone numbers shifted: old M4 brain → **M5**, old M5 usage → **M6**, old M6 gardening → **M4** (M7 plugin unchanged); historical entries keep original numbers. Per user direction. | ROADMAP §Milestones (sequencing note), §M3/§M4/§M5; spec/gardening.md, spec/brain.md | 2026-06-30 |
 
 ## Open question raised this session (needs user awareness, not necessarily a decision)
 
@@ -121,6 +168,8 @@ With ingestion → upkeep → usage all specified and stress-tested, package the
 ## Session log
 
 (append entries here: date, what was done, what changed, next step)
+
+- **2026-06-30 (M3-Phase-A review → spec hardening + roadmap restructure)** — Reviewed the M3 5-doc scaling-exploration gauge (`docs/m3-stress/`, run 2026-06-22) on two axes the user flagged. **(1) Concept vocabulary & tagging (§E):** healthy size/sublinear growth, but found all three failure modes at once — over-broad non-discriminating `sequence-modeling` (24/37, also the hidden driver of the B4 near-dup noise), one-use rot `encoder-decoder`, and a scattered latent cluster with no handle (4 hybrid-architecture zettels). Root cause: v0.9's lazy "resolve toward not admitting" bias trades a *detectable* over-creation risk for an *undetectable* under-coverage one. → **spec v0.10** (Decision #16): admission = judgment-about-a-reusable-kind not a ≥2 forecast; ≥2 recast as the retrospective prune net; **backfill sweep** on mint; bias-to-mint when balanced; over-broad-tag gardening flag. **(2) Structure notes (§F / B6):** the one MOC produced is a good artifact from a fake process — `prompted-by:` cited brain-log "observations" the same ingesting agent back-filled (brain trigger unbuilt), self-prompted, then mutated unreviewed by a later ingest. → **spec v0.11** (Decision #17): structure notes are a **gardening artifact driven by a deterministic kasten-graph cluster signal, fully decoupled from the brain**; ingestion limited to append-only `## Candidates` proposals; gardening promotes under a dilution guard. **(3) Roadmap restructure (Decision #18):** per user, **split M3** around an inserted **M4 Gardening** (pulled up from old M6, **kasten-only — brain upkeep stays in the M5 consolidation pass**); renumbered brain→M5, usage→M6. Built the full gardening milestone scope (structure notes + orphan/near-dup/link/vocab + validator support for B2/B4). **Files:** spec.md (v0.9→v0.11), spec/concepts.md, spec/structure-notes.md, spec/gardening.md, spec/brain.md + minor forward-ref fixes; ROADMAP (milestones, decisions #16–18, status); findings.md §E/§F. **Next:** build the M4 gardening procedure and run it on the Phase-A kasten; optionally first apply the Phase-A data repairs (retire/restrict `sequence-modeling`, prune `encoder-decoder`, mint+backfill `hybrid-architecture`, regenerate the MOC provenance) as the gardener's first worked example.
 
 - **2026-06-18 (M2 step 3/4 — second new-doc cold ingest: Mamba)** — Ran a fresh Sonnet subagent cold-ingest of the original Mamba paper (`corpus/mambda.pdf`, Gu & Dao) against the v0.8 spec, into its own run dir `docs/m2-stress/mamba/`. This is the first *not-attention* document through the pipeline — a deliberate contrast (SSMs vs attention) to test whether the spec generalizes off the paper it was tuned on. **Output:** lit note with 72 source + ~16 reader notes (engaged-reading format held — reader `> question:/comment:/connection:` asides seeded 7 of the 10 non-distilled zettels); 14 zettels (4 distilled, 10 non-distilled across reframing/synthesis/inference/connection/tension/open-question); 9 concepts (admission bar applied); 19 unique link pairs materialized at both ends. **Validity:** `eval/validate.py docs/m2-stress/mamba` → PASS, **0 violations, 0 graph-integrity bugs** — the v0.8 linking hardening (one-relation-per-pair, inverse-not-same-label) held clean on a second document, including the `exemplifies/generalizes` trap (subagent caught one `exemplified-by` slip in its own sweep). Health: relation diversity good (no `extends` monoculture), 0 orphans, 0 sourceless; near-dup shared-tag flags numerous but expected (one cohesive technical paper). Strongest zettel: `sequence-modeling-is-context-compression-under-a-capacity-constraint` (reframing, became a 4-link hub). **Spec-clarity feedback from the run (candidate v0.9, NOT yet applied — needs user call):** (1) `literature-notes.md §3` reader-note anchor optionality underspecified (when is a prompting span "specific enough"?); (2) `ingestion.md §2 step 2` forward-going-link clarification is buried mid-paragraph and was nearly missed; (3) `links.md §2` `exemplifies/generalizes` warning would benefit from a second worked example showing the abstract→concrete direction; (4) `zettels.md §2` relevance/central-machinery line is fuzzy on ML-paper borderline cases (e.g. discretization formula); (5) `concepts.md` admission bar awkward when a self-contained paper introduces its own vocabulary as fundamental. **Next:** user decides whether attention ×2 + mamba satisfies M2 exit or to run the remaining unused corpus docs (gdn, nemotron — large, mamba-study); then optionally fold the clarity fixes into a spec v0.9.
 

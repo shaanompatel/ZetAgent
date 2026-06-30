@@ -1,7 +1,7 @@
 # Spec — Structure notes (MOCs)
 
 Structure notes are the navigation layer (Maps of Content). They are **lazy**: created only
-when the primary brain has observed a cluster forming, never preemptively. Preemptive hubs are
+after a cluster has demonstrably formed in the kasten, never preemptively. Preemptive hubs are
 the road back to wiki-land (design doc §5.3).
 
 They are also where **topical co-membership lives** — the relationship the link vocabulary
@@ -9,18 +9,51 @@ deliberately omits (no "related"/"see-also" relation, [links.md](links.md) §1).
 belong together but have no honest typed link between them are gathered here, not wired
 pairwise.
 
-## When to create one
+## Ownership: structure notes are a gardening artifact (not brain-, not ingestion-driven)
 
-Only when the brain's observations record a cluster: e.g. ≥5 zettels repeatedly co-traversed,
-or sharing dense links / concept tags, noticed over more than the single ingestion that created
-them. A structure note that cannot cite the observation that prompted it should not exist.
+Creation and curation of structure notes belong to **[gardening](gardening.md)**, the one
+sanctioned editor of the curated map. This is a deliberate decoupling:
+
+- **Not the brain.** An earlier draft triggered MOCs off "the primary brain has observed a
+  cluster." The brain is agent-centric meta-knowledge (design doc §4.2); a structure note is a
+  map over the *kasten's own* link/concept topology — the cluster signal lives entirely in the
+  kasten graph and is computable without the brain. The brain was only ever a vehicle for the
+  *laziness* property ("observed across more than one ingestion"), and gardening supplies that
+  property natively: it runs periodically, by definition after many ingestions, with no
+  in-the-moment ingestion pressure. So structure notes do **not** depend on the brain and survive
+  the brain never being built.
+- **Not an ingesting agent's in-the-moment judgment.** A single ingest seeing its own document
+  is exactly the preemptive-hub and hub-dilution risk (the run's `latentmoe`/`mtp`
+  over-attraction). Ingestion may *propose* (see below); it may not author or curate.
+
+## When gardening creates one
+
+When a **deterministic kasten-graph signal** shows a persistent cluster: roughly **≥5 zettels**
+that are link-dense among themselves and/or share concept tags, and that have **persisted across
+more than the single ingestion that created them**. This signal is computed by the validity
+script / gardening over the kasten graph (it is the structural successor to the `≥2 shared tags`
+near-duplicate signal — see [gardening.md](gardening.md)), not asserted by an agent's recollection.
+
+A structure note that cannot cite the **recomputable graph signal** that justified it should not
+exist.
+
+## Ingestion's only role: append-only candidate proposals
+
+An ingesting agent that produces a zettel which plausibly extends an **existing** structure
+note's cluster may **append a wikilink under that note's `## Candidates (unreviewed)` section** —
+and nothing else. It must not touch the curated member list, the prose, the ordering, or
+`prompted-by:`; it must not create a new structure note. This is the `brain/inbox.md` pattern
+applied to MOCs: cheap capture under ingestion pressure, disciplined promotion in gardening.
+(Even with no candidate flagged, a genuinely-belonging zettel will share the cluster's
+links/concepts and be caught by the graph signal at the next garden — the candidates section is a
+convenience, not the load-bearing path.)
 
 ## Format
 
 ```markdown
 ---
 type: structure
-prompted-by: "brain/log/2026-06-20-1.md — cluster observation: recurrence-vs-attention tradeoffs"
+prompted-by: "gardening 2026-06-20: 6 zettels, link-dense (mean intra-cluster degree 3.2), shared concepts {recurrence, attention}; persisted across 3 ingestions"
 created: 2026-06-20
 ---
 
@@ -31,9 +64,26 @@ One paragraph: what this cluster is and why it coheres.
 - [[attention-removes-the-sequential-bottleneck-of-recurrence]] — the parallelism axis: entry point.
 - [[self-attention-connects-all-positions-in-constant-hops]] — the path-length axis.
 - [[attention-cost-scales-quadratically-with-sequence-length]] — the cost the trade pays.
+
+## Candidates (unreviewed)
+- [[some-new-zettel-an-ingest-thinks-belongs]]
 ```
 
-- Each listed link carries a one-line **role description** — what part of the cluster this
+- Each **curated** link carries a one-line **role description** — what part of the cluster this
   zettel plays — not a typed relation. Structure notes are navigation, not claims, so the
   typed-link vocabulary does not apply to them.
-- `prompted-by:` must cite the brain observation that justified creation.
+- `prompted-by:` cites the **recomputable graph signal** (counts, density, shared concepts,
+  persistence), not a brain log — so it is auditable and the validator can flag a note whose
+  cluster no longer holds.
+- The `## Candidates (unreviewed)` section is append-only by ingestion and **emptied by
+  gardening** (each candidate promoted to a curated member with a role line, or dropped).
+
+## Dilution guard (gardening)
+
+A curated member must be a **true member of the cluster's theme**, not a metaphorical or
+thematic resemblance to it. A loose analogy dressed as membership is the hub-junk-drawer failure
+mode (the run's `latentmoe`/`mtp` pulled into a *context*-compression cluster by a metaphorical
+sense of "compression"). When promoting a candidate, gardening applies the same precision bar the
+hierarchical link axis uses ([links.md](links.md)): genuine instance-of, not "shares a theme."
+Theme-kinship that is real but loose belongs in the prose, or as a separate cluster, not as a
+curated member.

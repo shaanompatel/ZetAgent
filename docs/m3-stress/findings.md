@@ -183,6 +183,9 @@ and validator-checked like zettel links. Decide in the M3 design.
 8. **[check]** Audit whether search-before-create is over-merging (C1).
 9. **[spec]** ✅ `concepts.md` admission bar reframed (judgment-not-forecast + backfill sweep +
    bias-to-mint + over-broad flag) — spec **v0.10**, applied 2026-06-30. See section E.
+10. **[spec]** ✅ B6 resolved — structure notes decoupled from the brain, moved to gardening
+    (kasten-graph-driven, append-only candidate proposals from ingestion, dilution guard) — spec
+    **v0.11**, applied 2026-06-30. See section F.
 
 ---
 
@@ -229,3 +232,42 @@ nets make errors cheap, they don't license eager minting.
 **Not yet applied to this kasten's data** (spec-only change so far): retiring/restricting
 `sequence-modeling`, pruning `encoder-decoder`, minting+backfilling `hybrid-architecture`. Optional M3
 data-repair, separate from the spec amendment.
+
+---
+
+## F. Structure-note creation/maintenance redesign (2026-06-22 obs → 2026-06-30 fix)
+
+Resolves **B6**. The single MOC produced (`structure/context-compression-and-memory-management-in-sequence-models.md`)
+is a **good artifact, made by a fake process**: the cross-architecture content is genuinely strong
+(14 well-chosen members, real role lines, spans all 5 papers), but its `prompted-by:` cites
+`brain/log/...` "cluster observations" the **same ingesting agent back-filled** that session (the
+brain trigger was unbuilt — brain is now M5), it was **self-prompted** in-the-moment, and **doc 5 mutated it
+unreviewed** (the B1 corruption class). C3 applies: it looked fine only because the agent was fresh
+and careful on a small kasten.
+
+**Root cause.** The spec triggered MOCs off "the *brain* has observed a cluster." But a structure
+note maps the **kasten's own** graph — the cluster signal lives in links/concepts, computable
+without the brain. The brain was only standing in for the *laziness* property ("observed across >1
+ingestion"); **gardening supplies that natively** (runs after many ingestions, no in-the-moment
+pressure).
+
+**Decision (user, 2026-06-30): kasten-graph-driven, owned by gardening, no brain.** Plus (Decision
+#18): pull the **whole gardener up to become the next milestone (M4)**, scoped to the kasten only
+(brain upkeep stays in the M5 consolidation pass), splitting M3 around it.
+
+**Design (spec v0.11):**
+- **Gardening owns** MOC creation + curation, from a **deterministic kasten-graph cluster signal**
+  (the structural successor to the `≥2 shared tags` near-dup signal of B4 — same machinery, now put
+  to work). `prompted-by:` cites that *recomputable* signal, so the validator can flag a MOC whose
+  cluster no longer holds.
+- **Ingestion may only append** a wikilink to a quarantined `## Candidates (unreviewed)` section —
+  never the curated list/prose/order, never create. (The `inbox.md` pattern for MOCs; answers "can
+  ingestion add to hubs?" — yes, into a holding pen only.) A genuinely-belonging zettel is caught by
+  the graph signal anyway via its links/tags.
+- **Dilution guard** at promotion: a curated member must be a true cluster member, not a metaphorical
+  stretch (the `latentmoe`/`mtp`-into-*context*-compression failure, B5). Same precision bar as the
+  hierarchical link axis.
+
+**Open / deferred:** detection threshold + exact density metric (left to the gardening procedure
+build); whether to also run a structure-note garden pass over *this* m3-stress kasten to regenerate
+the one MOC's provenance honestly (optional data-repair, like the §E concept fixes).

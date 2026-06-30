@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.10)
+# Spec — Zettelkasten Knowledge Agent (v0.11)
 
 Operational specification: file formats, naming, procedures, disciplines. The design
 doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on *why*; this spec is
@@ -21,6 +21,23 @@ The spec is split into focused files (this is the index). Read in order on first
 
 ## Version history
 
+- **v0.11** (2026-06-30) — **Structure-note creation/maintenance decoupled from the brain and moved
+  to gardening**, after the M3 5-doc gauge (`docs/m3-stress/`, finding B6/§F) showed the only MOC
+  produced had **faked provenance** — `prompted-by:` cited brain-log "cluster observations" the same
+  ingesting agent had back-filled (the brain trigger is M5/unbuilt), and a later ingest mutated the
+  note unreviewed. Reframe (no schema change): (1) `structure-notes.md` — MOCs are a **gardening
+  artifact**, created only from a **deterministic kasten-graph cluster signal** (the structural
+  successor to the `≥2 shared tags` near-dup signal), `prompted-by:` now cites that *recomputable*
+  signal not a brain log; ownership is **not the brain** (cluster signal lives in the kasten graph;
+  gardening supplies the laziness the brain was standing in for) and **not an ingesting agent's
+  in-the-moment judgment**. (2) Ingestion's only MOC touch is **append-only proposals to a
+  quarantined `## Candidates (unreviewed)` section** (the `inbox.md` pattern); gardening drains it,
+  promoting with a role line under a **dilution guard** (true cluster member, not a metaphorical
+  stretch — the run's `latentmoe`/`mtp` over-attraction) or dropping. (3) `gardening.md` — adds the
+  structure-note duty and scopes gardening to the **kasten only (no brain)**; brain upkeep stays in
+  the consolidation pass. Paired with the roadmap restructure (ROADMAP Decision #18): gardening is
+  **pulled up to become the next milestone, M4** (old M6), splitting M3 around it; brain → M5,
+  usage → M6. Evidence in `docs/m3-stress/findings.md §F`.
 - **v0.10** (2026-06-30) — `concepts.md` admission bar reframed after the M3 5-doc growing-kasten
   gauge (`docs/m3-stress/`) surfaced both failure modes at once: a one-use rot concept
   (`encoder-decoder`), an over-broad non-discriminating tag (`sequence-modeling`, 24/37), and a
