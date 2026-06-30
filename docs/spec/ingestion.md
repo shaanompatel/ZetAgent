@@ -69,8 +69,10 @@ explore it*, and re-enter the source as needed to reread or clarify:
    does not affect link *completeness* — the sweep in step 4 supplies the other end — so process
    candidates in whatever order reads naturally (roughly general-before-specific is easiest).
 3. **Link pass (the emphasis).** With drafts in hand, search each zettel for link targets
-   beyond the obvious: tag-overlap grep, title grep, the brain's cluster observations (budget
-   ~10 candidate reads per zettel; on a small early batch the whole pool is fair game). Add any
+   beyond the obvious: tag-overlap grep, title grep, and the neighborhoods of existing
+   **structure notes / hub zettels** — the kasten's own navigation layer is the cluster substrate
+   (not the brain; the brain does not track clusters). Budget ~10 candidate reads per zettel; on a
+   small early batch the whole pool is fair game. Add any
    further forward links. For each link, pick the relation on **both axes** (anchoring +
    logical relation, [links.md](links.md) §1) — do not default to `extends`; if most links are
    coming out `extends`, you are under-discriminating (a `qualifies`, `supports`, `generalizes`,
@@ -108,7 +110,10 @@ explore it*, and re-enter the source as needed to reread or clarify:
 5. **Bookkeeping.** Append any new aliases encountered to `concepts.md`; set the literature
    file's `status: distilled`; append an ingestion entry to the session log (documents, zettels
    created with their `kind:`, search-before-create decisions, rejected candidates with reasons,
-   surprises); note emerging clusters in the brain.
+   surprises). **Do not record cluster observations in the brain** — clustering is a deterministic
+   kasten-graph concern owned by gardening ([gardening.md](gardening.md)). The only structure-note
+   touch ingestion may make is appending a new zettel to an existing MOC's `## Candidates
+   (unreviewed)` section ([structure-notes.md](structure-notes.md)); it never creates or curates one.
 
 ## 3. Search-before-create (Decision #10)
 

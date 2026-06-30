@@ -159,7 +159,9 @@ Every link (each end) must survive:
    usually right (`qualifies` over `extends`; `generalizes` over `extends`).
 
 **No link beats a forced link.** When no relation honestly fits but two claims feel connected,
-make no link and note the cluster for a possible future structure note.
+make no link. Their co-membership is a job for a **structure note**, which gardening creates from
+the kasten graph ([structure-notes.md](structure-notes.md)) — not a reason to force a typed link,
+and not something to record in the brain.
 
 ## 5. Health signals (reported by the validity / health script; acted on by gardening)
 

@@ -15,10 +15,12 @@ gardening ([gardening.md](gardening.md)) is kasten-only and never touches the br
   Sections: `## Current focus`, `## User`, `## Active threads`, `## Pointers` (into tier-2
   files and kasten structure notes). Eviction: during consolidation, oldest-untouched entries
   are demoted to tier-2 files (never silently deleted) until the cap holds.
-- **`brain/topics/<slug>.md`** (tier 2) — agent-centric observations on one area: cluster
-  formation, construction insights, cross-domain hunches. **No world-claims** — if an entry
+- **`brain/topics/<slug>.md`** (tier 2) — agent-centric observations on one area: construction
+  insights, cross-domain hunches, user-interest signals. **No world-claims** — if an entry
   asserts something about the world rather than about the kasten/user/work, consolidation
-  promotes it to a zettel and leaves a pointer.
+  promotes it to a zettel and leaves a pointer. **Not cluster detection** — topical clusters and
+  structure notes are a deterministic kasten-graph concern owned by gardening
+  ([gardening.md](gardening.md)); the brain neither finds clusters nor triggers MOCs.
 - **`brain/log/<YYYY-MM-DD>-<n>.md`** (tier 3) — append-only per-session log; never edited after
   the session. Minimal format (consistency matters once sessions are automated):
 
@@ -40,7 +42,7 @@ gardening ([gardening.md](gardening.md)) is kasten-only and never touches the br
   - <candidate> — <why not a zettel>
 
   ## Observations / surprises
-  - <agent-centric notes: emerging clusters, coverage gaps left, distilled-only flag, etc.>
+  - <agent-centric notes: coverage gaps left, distilled-only flag, construction surprises, cross-domain hunches, etc. — not cluster detection (that is gardening's, from the kasten graph)>
   ```
 - **`brain/inbox.md`** — task-time eureka capture ([ingestion.md](ingestion.md) §4).
 

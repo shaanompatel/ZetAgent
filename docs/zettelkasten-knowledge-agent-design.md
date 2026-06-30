@@ -49,13 +49,13 @@ Core requirements:
 
 Research into concept mapping (Nesbit & Adesope, 2006, a meta-analysis of learning with concept and knowledge maps) found that people who both built *and* used their knowledge maps outperformed those merely handed one — the generation effect. This motivated framing zettelkasten construction as an **exercise** whose byproducts are valuable, and adding a **primary brain** memory layer alongside the kasten.
 
-**Important caveat:** the generation effect is a finding about *human* learners and does not transfer to LLMs as evidence — the agent has no weights updated by the "exercise." The two-layer design survives on purely mechanical grounds instead: writing zettels forces compression, elaboration, and explicit connection-finding, and the *reasoning exhaust* of that process (observations, candidate links considered and rejected, emerging cluster awareness) is genuinely valuable context that would otherwise be discarded after each ingestion. The honest framing of the primary brain: **capture the reasoning exhaust of kasten construction and task work.**
+**Important caveat:** the generation effect is a finding about *human* learners and does not transfer to LLMs as evidence — the agent has no weights updated by the "exercise." The two-layer design survives on purely mechanical grounds instead: writing zettels forces compression, elaboration, and explicit connection-finding, and the *reasoning exhaust* of that process (observations, candidate links considered and rejected, scoping decisions, cross-domain hunches) is genuinely valuable context that would otherwise be discarded after each ingestion. The honest framing of the primary brain: **capture the reasoning exhaust of kasten construction and task work.**
 
 ### 4.2 Division of Labor
 
 The two layers must not be redundant. The dividing rule for the initial build (**Option A** — strict separation; see §8 for the planned evolution):
 
-- **Primary brain = agent-centric.** Observations about focus and the user ("the user is especially interested in X"), construction insights ("a cluster is forming around Y"), higher-level cross-domain hunches ("language and protein design have parallels").
+- **Primary brain = agent-centric.** Observations about focus and the user ("the user is especially interested in X"), construction insights ("the linking sweep keeps confusing `exemplifies`/`generalizes`"; "this paper's term X collides with our concept Y"), higher-level cross-domain hunches ("language and protein design have parallels"). (Topical cluster detection is *not* a brain duty — it is a deterministic kasten-graph concern owned by gardening; see §5.3.)
 - **Zettelkasten = idea-centric.** Atomic claims about the world ("attention replaced recurrence because Z"). The kasten is the sole home of world-knowledge.
 - **Promotion rule (strict).** If a primary-brain item is really a claim about the world, it gets promoted into a zettel; the brain keeps only a pointer.
 
@@ -111,7 +111,9 @@ Three refinements (from external review):
 
 ### 5.3 Structure Notes (MOCs)
 
-Structure notes serve as the navigation layer — but they are **lazy**: created only when the primary brain has observed a cluster forming, never preemptively. Preemptive hubs are the road back to wiki-land.
+Structure notes serve as the navigation layer — but they are **lazy**: created only after a cluster has demonstrably formed in the kasten, never preemptively. Preemptive hubs are the road back to wiki-land.
+
+> **Amended 2026-06-30 (ROADMAP Decision #17).** Cluster detection and structure-note creation are a **deterministic kasten-graph concern owned by gardening**, *not* the brain. The original wording ("created only when the primary brain has observed a cluster forming") coupled the kasten's navigation layer to agent-centric meta-knowledge; in practice that trigger had no machinery and produced a structure note with faked, self-cited provenance (M3 finding B6). The brain neither finds clusters nor triggers MOCs. The "lazy / non-preemptive" property is preserved by gardening (which runs after many ingestions), and `prompted-by:` now cites a recomputable graph signal. See spec `structure-notes.md` / `gardening.md`.
 
 ### 5.4 Agent Disciplines
 
