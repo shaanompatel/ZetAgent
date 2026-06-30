@@ -112,8 +112,13 @@ explore it*, and re-enter the source as needed to reread or clarify:
    created with their `kind:`, search-before-create decisions, rejected candidates with reasons,
    surprises). **Do not record cluster observations in the brain** — clustering is a deterministic
    kasten-graph concern owned by gardening ([gardening.md](gardening.md)). The only structure-note
-   touch ingestion may make is appending a new zettel to an existing MOC's `## Candidates
-   (unreviewed)` section ([structure-notes.md](structure-notes.md)); it never creates or curates one.
+   touch ingestion may make is appending a **candidate line** (a plain `- candidate: <slug> — …`
+   bullet, **never a `[[wikilink]]`**) to an existing MOC's `## Candidates (unreviewed)` section
+   ([structure-notes.md](structure-notes.md)); it never creates or curates one.
+6. **Commit.** Run the validator ([validity-script.md](validity-script.md)); it must pass. Then
+   **commit the kasten** as a single `ingest: <doc-slug> (+…)` commit
+   ([versioning.md](versioning.md)). An ingest that fails the validator is repaired before commit,
+   so every committed state is valid.
 
 ## 3. Search-before-create (Decision #10)
 

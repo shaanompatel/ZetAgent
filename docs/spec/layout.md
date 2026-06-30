@@ -18,6 +18,12 @@ src/                        plugin implementation (built at the end — see ROAD
 eval/                       the validity / health script and its outputs
 ```
 
+## Versioning
+
+The kasten is a **git repository**, committed once per ingest and once per gardening pass — the
+history is its audit trail and the substrate diff-driven gardening reads. See
+[versioning.md](versioning.md). (`corpus/` stays gitignored.)
+
 ## The `type:` discriminator
 
 Every kasten and brain markdown file carries a `type:` frontmatter field so any class of

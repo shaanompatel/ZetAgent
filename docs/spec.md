@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.11)
+# Spec — Zettelkasten Knowledge Agent (v0.12)
 
 Operational specification: file formats, naming, procedures, disciplines. The design
 doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on *why*; this spec is
@@ -9,18 +9,37 @@ The spec is split into focused files (this is the index). Read in order on first
 | File | Covers |
 |---|---|
 | [spec/layout.md](spec/layout.md) | Repository layout; the `type:` frontmatter discriminator; validity checklist |
+| [spec/versioning.md](spec/versioning.md) | **The kasten is a git repo** — commit per ingest + per garden; diff-driven gardening |
 | [spec/zettels.md](spec/zettels.md) | **What a zettel is and what goes in one** — kinds, richness bar, self-containment, atomicity, immutability, format |
 | [spec/literature-notes.md](spec/literature-notes.md) | **Engaged reading notes** — faithful source notes + the reader's own marked thoughts (`> tag:` asides); coverage not transcription; anchors and block IDs |
 | [spec/links.md](spec/links.md) | Typed, **bidirectional**, justified links; relations and their inverses; quality bar |
 | [spec/concepts.md](spec/concepts.md) | The controlled concept vocabulary (`kasten/concepts.md`) and its hygiene |
 | [spec/reading.md](spec/reading.md) | **How a document is read** — navigation not scan; orient → metabolize-before-advance → recall sweep; large docs |
 | [spec/ingestion.md](spec/ingestion.md) | Two-pass ingestion; search-before-create; task-time capture (reading lives in reading.md) |
-| [spec/structure-notes.md](spec/structure-notes.md) | Lazy MOCs |
+| [spec/structure-notes.md](spec/structure-notes.md) | Lazy MOCs; gardening-owned; non-wikilink candidate proposals |
 | [spec/brain.md](spec/brain.md) | Primary-brain tiers, consolidation, inbox |
-| [spec/gardening.md](spec/gardening.md) | Scheduled maintenance duties |
+| [spec/gardening.md](spec/gardening.md) | **The M4 upkeep pass** — validity/linking/concepts/structure-notes; diff-driven; kasten-only |
 
 ## Version history
 
+- **v0.12** (2026-06-30) — **The M4 gardening spec proper** + the git-versioning substrate it rests
+  on. (1) New `versioning.md`: the **kasten is a git repository**, committed once per ingest (after
+  the validator passes — every committed state is valid) and once per gardening pass (tagged
+  `garden-<n>`); the git history is the audit trail and the substrate for **diff-driven gardening**
+  (read the diff since the last garden to scope the pass sublinearly — M3 finding B3). (2)
+  `gardening.md` rewritten as the **M4 upkeep pass**: validator-as-backbone (continuous, per-ingest)
+  vs gardening-as-judgment (periodic + on-demand; default ~every 10 docs / 50 new zettels);
+  diff-driven scoping; ordered duties (validity → linking → dedup/merge → concept hygiene with the
+  backfill sweep → structure notes → orphans → commit); a concrete **deterministic cluster-detection
+  signal** (≥5 zettels, each linking ≥2 others in the set, persistent) that replaces the noisy
+  `≥2-shared-tags` near-dup signal (B4) and doubles as the dedup signal. Kasten-only (Decision #18).
+  (3) `structure-notes.md`: `## Candidates` proposals are **deliberately not `[[wikilinks]]`** —
+  `- candidate: <slug> — …` plain bullets, so a proposal never renders as a graph edge or counts as
+  a link; only gardening converts a candidate to a curated member. (4) `validity-script.md §10`: the
+  M4 checks to build (candidate-section link-free hard rule; candidate-slug + count health; B2
+  misplaced-justification; structural cluster signal; `prompted-by:` still-holds). (5) `ingestion.md`
+  gains a **commit step** and the non-wikilink candidate wording; `layout.md`/index updated. Per user
+  direction.
 - **v0.11** (2026-06-30) — **Structure-note creation/maintenance decoupled from the brain and moved
   to gardening**, after the M3 5-doc gauge (`docs/m3-stress/`, finding B6/§F) showed the only MOC
   produced had **faked provenance** — `prompted-by:` cited brain-log "cluster observations" the same

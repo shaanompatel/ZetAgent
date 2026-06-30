@@ -169,3 +169,31 @@ These edits ship in the same change-set as the script.
 - **Integration smoke tests:** run against `docs/m2-stress/attention/` (must surface the known
   dup-relation + inverse-mismatch bug classes) and `docs/m2-stress/attention-v0.8/` (records its
   real state).
+
+## 10. M4 additions (gardening support) — to build
+
+The gardener ([gardening.md](gardening.md)) leans on the deterministic script. These checks ship
+with M4. They keep the *judgment* in gardening but give it reliable structural signals.
+
+- **Candidate-section is link-free (hard error).** A `## Candidates (unreviewed)` section in a
+  structure note must contain **no `[[wikilink]]`** — candidates are proposals, not edges
+  ([structure-notes.md](structure-notes.md)). Correspondingly, §4's "every structure-note list
+  entry resolves" applies **only to curated members** (lines above the Candidates heading), not to
+  candidate lines.
+- **Candidate slug resolves (health flag).** Each `- candidate: <slug> — …` first token should
+  name an existing zettel file; flag those that don't (a typo or a since-renamed zettel). Not a
+  hard error — candidates are transient. Also report **candidate count per MOC** so an undrained
+  backlog is visible.
+- **Misplaced/duplicated justification (B2) (hard error).** A link line whose justification
+  contains a clause that is **verbatim or near-verbatim identical to a *different* link's
+  justification elsewhere** in the kasten — the residue of a botched bidirectionalization sweep
+  (M3 finding B2). The duplicate-clause signal is what makes this detectable despite legitimate
+  mid-justification em-dashes.
+- **Structural cluster signal (replaces the `≥2 shared tags` near-duplicate signal — B4).** Emit
+  **candidate clusters** per [gardening.md](gardening.md) §5: connected sets of ≥5 zettels, each
+  linking to ≥2 others in the set, sharing concept tags, that pre-date the current delta. This
+  doubles as the **dedup** signal (structural adjacency + tag overlap ≫ tag overlap alone) and the
+  **structure-note** trigger. The noisy raw `≥2 shared tags` pair count is dropped.
+- **`prompted-by:` still holds (health flag).** For each structure note, recompute its cited
+  cluster signal; flag a MOC whose claimed cluster no longer coheres (members no longer link-dense)
+  so gardening can refresh or retire it. (Rule 7 keeps the *presence* hard-check.)

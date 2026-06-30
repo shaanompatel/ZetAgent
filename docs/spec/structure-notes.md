@@ -37,16 +37,30 @@ near-duplicate signal — see [gardening.md](gardening.md)), not asserted by an 
 A structure note that cannot cite the **recomputable graph signal** that justified it should not
 exist.
 
-## Ingestion's only role: append-only candidate proposals
+## Ingestion's only role: append-only candidate proposals (not links)
 
-An ingesting agent that produces a zettel which plausibly extends an **existing** structure
-note's cluster may **append a wikilink under that note's `## Candidates (unreviewed)` section** —
+An ingesting agent that produces a zettel which plausibly extends an **existing** structure note's
+cluster may **append a candidate line under that note's `## Candidates (unreviewed)` section** —
 and nothing else. It must not touch the curated member list, the prose, the ordering, or
 `prompted-by:`; it must not create a new structure note. This is the `brain/inbox.md` pattern
 applied to MOCs: cheap capture under ingestion pressure, disciplined promotion in gardening.
 (Even with no candidate flagged, a genuinely-belonging zettel will share the cluster's
 links/concepts and be caught by the graph signal at the next garden — the candidates section is a
 convenience, not the load-bearing path.)
+
+**Candidates are deliberately *not* `[[wikilinks]]`.** A proposal is not a curated edge: it must
+not render as a graph link in Obsidian, must not be counted as a link by the validator, and must
+be unmistakably distinct from a vetted member so an unreviewed guess never masquerades as one. So
+the whole `## Candidates` section carries **no `[[ ]]`**; a candidate is a plain bullet whose first
+token is the proposed zettel's slug:
+
+```
+- candidate: <zettel-slug> — <proposing-doc> ingest: <one line on why it may belong>
+```
+
+Only gardening, on promotion, converts a candidate into a real `- [[member]] — <role>` member
+(or removes it). The validator enforces the no-wikilink rule on this section (see
+[validity-script.md](validity-script.md)).
 
 ## Format
 
@@ -66,7 +80,7 @@ One paragraph: what this cluster is and why it coheres.
 - [[attention-cost-scales-quadratically-with-sequence-length]] — the cost the trade pays.
 
 ## Candidates (unreviewed)
-- [[some-new-zettel-an-ingest-thinks-belongs]]
+- candidate: some-new-zettel-an-ingest-thinks-belongs — mamba-study ingest: shares {recurrence, selectivity} with this cluster and links to two members
 ```
 
 - Each **curated** link carries a one-line **role description** — what part of the cluster this
@@ -75,8 +89,9 @@ One paragraph: what this cluster is and why it coheres.
 - `prompted-by:` cites the **recomputable graph signal** (counts, density, shared concepts,
   persistence), not a brain log — so it is auditable and the validator can flag a note whose
   cluster no longer holds.
-- The `## Candidates (unreviewed)` section is append-only by ingestion and **emptied by
-  gardening** (each candidate promoted to a curated member with a role line, or dropped).
+- The `## Candidates (unreviewed)` section is append-only by ingestion, **carries no `[[ ]]`**
+  (validator-enforced), and is **emptied by gardening** (each candidate promoted to a curated
+  member with a role line, or removed).
 
 ## Dilution guard (gardening)
 
