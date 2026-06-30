@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.9)
+# Spec — Zettelkasten Knowledge Agent (v0.10)
 
 Operational specification: file formats, naming, procedures, disciplines. The design
 doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on *why*; this spec is
@@ -21,6 +21,21 @@ The spec is split into focused files (this is the index). Read in order on first
 
 ## Version history
 
+- **v0.10** (2026-06-30) — `concepts.md` admission bar reframed after the M3 5-doc growing-kasten
+  gauge (`docs/m3-stress/`) surfaced both failure modes at once: a one-use rot concept
+  (`encoder-decoder`), an over-broad non-discriminating tag (`sequence-modeling`, 24/37), and a
+  scattered latent cluster with no handle (4 hybrid-architecture zettels). Root cause: the v0.9
+  "resolve uncertainty toward *not* admitting" lazy bias traded a *detectable* over-creation risk
+  for an *undetectable* under-coverage risk — and the "tag with the nearest broader concept"
+  fallback is what inflated the broad tags into noise. Fix (wording + discipline, no schema change):
+  (1) admission bar is now **judgment about whether the concept names a reusable kind**, not a
+  forecast of a ≥2 count; (2) the ≥2 test is recast as the *retrospective* over-creation net
+  (gardening prune), paired with a new **backfill sweep** — minting greps aliases across the
+  existing kasten and retags prior matches, so a late mint captures the past and no future-use
+  prediction is needed; (3) explicit **bias toward minting the distinction** when judgment is
+  balanced (under-coverage is the costlier, harder-to-detect error); (4) new **over-broad-tag**
+  gardening flag (a tag on most of the kasten is split or retired). Good judgment stays central —
+  the nets make errors cheap, they do not license eager minting.
 - **v0.9** (2026-06-18) — Three clarity fixes from the Mamba cold-ingest run
   (`docs/m2-stress/mamba/`), all wording-only (the run passed validity with 0 graph bugs; these
   pre-empt judgment calls the agent flagged). (1) `literature-notes.md §3`: reader-note anchoring
