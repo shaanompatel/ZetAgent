@@ -91,7 +91,9 @@ class StructureNote:
     path: Path
     slug: str
     fm: dict
-    link_targets: list          # (target, lineno)
+    link_targets: list          # curated members (target, lineno) — above ## Candidates
+    candidates: list            # (slug, lineno) — below the ## Candidates heading
+    candidate_wikilinks: list   # linenos of [[ ]] found inside ## Candidates (hard error)
 
 
 @dataclass
@@ -120,6 +122,7 @@ LINK_RE = re.compile(r'^-\s+([A-Za-z][A-Za-z-]*)\s+\[\[([^\]]+?)\]\]\s*(?:[—�
 WIKILINK_RE = re.compile(r'\[\[([^\]]+)\]\]')
 SRC_RE = re.compile(r'\[\[([^\]#]+)#\^([^\]]+)\]\]')
 BLOCKID_RE = re.compile(r'\^([A-Za-z0-9][A-Za-z0-9-]*)')
+CANDIDATE_RE = re.compile(r'^-\s*candidate:\s*([A-Za-z0-9][A-Za-z0-9-]*)\b')
 # A reader/agent aside: '> <tag>: ...' where <tag> is lowercase words.
 ASIDE_RE = re.compile(r'^>\s*[a-z][a-z ]*:')
 ANCHOR_RE = re.compile(r'\(p\.\s*\d')
@@ -174,13 +177,27 @@ def parse_litnote(path: Path) -> LitNote:
 def parse_structure(path: Path) -> StructureNote:
     text = path.read_text()
     fm, body, start = split_frontmatter(text)
-    targets = []
+    members, candidates, cand_wikilinks = [], [], []
+    in_candidates = False
     for offset, line in enumerate(body.splitlines()):
-        if line.strip().startswith('-'):
+        lineno = start + offset
+        stripped = line.strip()
+        if stripped.startswith('## '):
+            in_candidates = stripped[3:].strip().lower().startswith('candidates')
+            continue
+        if not stripped.startswith('-'):
+            continue
+        if in_candidates:
+            if WIKILINK_RE.search(line):
+                cand_wikilinks.append(lineno)
+            m = CANDIDATE_RE.match(stripped)
+            if m:
+                candidates.append((m.group(1).strip(), lineno))
+        else:
             m = WIKILINK_RE.search(line)
             if m:
-                targets.append((m.group(1).strip(), start + offset))
-    return StructureNote(path, path.stem, fm, targets)
+                members.append((m.group(1).strip(), lineno))
+    return StructureNote(path, path.stem, fm, members, candidates, cand_wikilinks)
 
 
 def parse_concepts(path: Path) -> set:
@@ -373,10 +390,60 @@ def check_structure(k: Kasten) -> list:
     return findings
 
 
+# ---------------------------------------------------------------- §10 M4 checks
+
+def check_candidates_linkfree(k: Kasten) -> list:
+    """§10: a ## Candidates section must carry no [[wikilinks]] (hard error)."""
+    findings = []
+    for s in k.structures.values():
+        for lineno in s.candidate_wikilinks:
+            findings.append(Finding(
+                'error', 'rule10-cand',
+                'wikilink inside ## Candidates section — candidates are plain '
+                '"- candidate: <slug> — …" proposals, never [[links]]',
+                f'{s.path.name}:{lineno}'))
+    return findings
+
+
+def _normalize_just(j: str) -> str:
+    return re.sub(r'\s+', ' ', j.lower()).strip(' .;,—–-')
+
+
+B2_MIN_LEN = 20             # ignore trivially short justifications
+
+
+def check_b2_justifications(k: Kasten) -> list:
+    """§10/B2: the same justification text on links belonging to *different*
+    unordered pairs is the residue of a botched bidirectionalization sweep
+    (a justification copied to a link it does not describe). Hard error."""
+    findings = []
+    by_norm = {}
+    for z in k.zettels.values():
+        for link in z.links:
+            if not link.justification:
+                continue
+            norm = _normalize_just(link.justification)
+            if len(norm) < B2_MIN_LEN:
+                continue
+            pair = frozenset((z.slug, link.target))
+            by_norm.setdefault(norm, []).append((link.lineno, pair, z.path.name))
+    for norm, occ in by_norm.items():
+        if len({pair for _, pair, _ in occ}) > 1:
+            for lineno, _, fname in occ:
+                findings.append(Finding(
+                    'error', 'rule10-b2',
+                    'justification duplicated verbatim on a link belonging to a '
+                    f'different pair (B2 sweep residue): "{norm[:70]}…"',
+                    f'{fname}:{lineno}'))
+    return findings
+
+
 BRAIN_CORE_CAP = 100
 EXTENDS_SHARE_MAX = 0.5     # links.md §5 monoculture alarm
 DISTILLED_SHARE_MAX = 0.6   # zettels.md shallow-kasten warning
-NEAR_DUP_SHARED_TAGS = 2    # concept-overlap dedup candidate threshold
+HUB_TOPIC_MIN = 5           # §10 hub-topic candidate: concept-tag grouping size
+HUB_DEGREE_MIN = 6          # §10 high-degree hub zettel threshold
+DEDUP_SHARED_TAGS = 2       # locality-aware dedup candidate: shared-tag floor
 
 
 def check_brain(k: Kasten) -> list:
@@ -503,16 +570,71 @@ def check_health(k: Kasten) -> list:
             f'distilled share {kind_counts["distilled"]}/{total_z} '
             f'({kind_counts["distilled"] / total_z:.0%}) — shallow-kasten warning'))
 
-    # concept-tag near-duplicate candidates
+    # §10 hub-topic candidate signal + locality-aware dedup (replaces the noisy
+    # raw "≥2 shared tags" pairwise near-duplicate count — M3 finding B4).
+    neighbors = {z.slug: set() for z in zettels}
+    for z in zettels:
+        for link in z.links:
+            if link.target in k.zettels:
+                neighbors[z.slug].add(link.target)
+                neighbors[link.target].add(z.slug)
+
+    # concept-tag groupings of ~5+ zettels — candidate hub topics for gardening
+    concept_members = {}
+    for z in zettels:
+        for c in z.concepts:
+            concept_members.setdefault(c, []).append(z.slug)
+    for c, members in sorted(concept_members.items()):
+        if len(members) >= HUB_TOPIC_MIN:
+            mset = set(members)
+            internal = sum(len(neighbors[m] & mset) for m in members) // 2
+            findings.append(Finding(
+                'flag', 'health:hub-topic',
+                f'hub-topic candidate: concept "{c}" — {len(members)} zettels, '
+                f'{internal} internal link-pair(s)'))
+
+    # high-degree hub zettels (retrieval seeds; §10 / M3 B-finding)
+    for s in sorted(zettels, key=lambda z: len(neighbors[z.slug]), reverse=True):
+        deg = len(neighbors[s.slug])
+        if deg >= HUB_DEGREE_MIN:
+            findings.append(Finding(
+                'flag', 'health:hub-zettel',
+                f'high-degree hub zettel: [[{s.slug}]] — degree {deg}'))
+
+    # locality-aware dedup candidates: shared concepts AND structural adjacency
     slugs = sorted(k.zettels)
     for i in range(len(slugs)):
         for j in range(i + 1, len(slugs)):
             a, b = k.zettels[slugs[i]], k.zettels[slugs[j]]
             shared = set(a.concepts) & set(b.concepts)
-            if len(shared) >= NEAR_DUP_SHARED_TAGS:
+            if len(shared) < DEDUP_SHARED_TAGS:
+                continue
+            adjacent = (b.slug in neighbors[a.slug]
+                        or bool(neighbors[a.slug] & neighbors[b.slug]))
+            if adjacent:
                 findings.append(Finding(
-                    'flag', 'health:near-duplicate',
-                    f'[[{a.slug}]] & [[{b.slug}]] share tags {sorted(shared)}'))
+                    'flag', 'health:dedup-candidate',
+                    f'[[{a.slug}]] & [[{b.slug}]] share {sorted(shared)} '
+                    'and are structurally adjacent'))
+
+    # structure-note candidate health (count + unresolved slugs) and
+    # prompted-by-still-holds (do curated members still share a concept?)
+    for s in k.structures.values():
+        if s.candidates:
+            unresolved = [slug for slug, _ in s.candidates if slug not in k.zettels]
+            findings.append(Finding(
+                'flag', 'health:candidates',
+                f'{s.slug}: {len(s.candidates)} unreviewed candidate(s)'
+                + (f', {len(unresolved)} unresolved: {unresolved}' if unresolved else '')))
+        mem_slugs = [t for t, _ in s.link_targets if t in k.zettels]
+        if len(mem_slugs) >= 2:
+            cc = Counter(c for ms in mem_slugs for c in k.zettels[ms].concepts)
+            top = cc.most_common(1)[0][1] if cc else 0
+            if top < (len(mem_slugs) + 1) // 2:
+                findings.append(Finding(
+                    'flag', 'health:prompted-by',
+                    f'{s.slug}: curated members no longer share a common concept '
+                    '(prompted-by grouping may have dispersed)'))
 
     # link density
     d = link_density(k)
@@ -539,7 +661,8 @@ def check_health(k: Kasten) -> list:
 
 # ---------------------------------------------------------------- aggregation
 
-VALIDITY_RULES = ['rule2', 'rule3', 'rule4', 'rule5', 'rule6', 'rule7', 'rule9']
+VALIDITY_RULES = ['rule2', 'rule3', 'rule4', 'rule5', 'rule6', 'rule7', 'rule9',
+                  'rule10-cand', 'rule10-b2']
 
 
 def run(k: Kasten) -> list:
@@ -551,6 +674,8 @@ def run(k: Kasten) -> list:
     findings += check_quotes(k)
     findings += check_litnotes(k)
     findings += check_structure(k)
+    findings += check_candidates_linkfree(k)
+    findings += check_b2_justifications(k)
     findings += check_brain(k)
     findings += check_health(k)
     return findings

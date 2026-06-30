@@ -275,6 +275,125 @@ def test_rule7_flags_missing_prompted_by(tmp_path):
     assert any(f.rule == 'rule7' for f in findings)
 
 
+# ---------------------------------------------------------------- §10 M4 checks
+
+STRUCT_WITH_CANDIDATES = """---
+type: structure
+prompted-by: "gardening 2026-06-30: hub topic — 2 zettels sharing {attention}"
+created: 2026-06-30
+---
+
+# Attention cluster
+
+A cluster about attention.
+
+- [[attention-is-content-addressing]] — entry point.
+- [[self-attention-connects-all-positions]] — the connectivity axis.
+
+## Candidates (unreviewed)
+- candidate: attention-is-content-addressing — attention ingest: shares the cluster's concept
+"""
+
+
+def test_parse_structure_separates_members_from_candidates(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    helpers.write_kasten(root, structures=[('attention-cluster', STRUCT_WITH_CANDIDATES)])
+    s = validate.load_kasten(root).structures['attention-cluster']
+    assert {t for t, _ in s.link_targets} == {
+        'attention-is-content-addressing', 'self-attention-connects-all-positions'}
+    assert [slug for slug, _ in s.candidates] == ['attention-is-content-addressing']
+    assert s.candidate_wikilinks == []
+
+
+def test_rule10_candidate_section_must_be_link_free(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    bad = STRUCT_WITH_CANDIDATES.replace(
+        '- candidate: attention-is-content-addressing — attention ingest: shares the cluster\'s concept',
+        '- candidate: [[attention-is-content-addressing]] — attention ingest: shares the concept')
+    helpers.write_kasten(root, structures=[('attention-cluster', bad)])
+    findings = validate.check_candidates_linkfree(validate.load_kasten(root))
+    assert any(f.rule == 'rule10-cand' for f in findings)
+
+
+def test_rule10_clean_candidate_section_passes_and_does_not_break_integrity(tmp_path):
+    root = helpers.valid_kasten(tmp_path)
+    # candidate naming a non-existent slug must NOT raise an integrity error
+    cand = STRUCT_WITH_CANDIDATES.replace(
+        '- candidate: attention-is-content-addressing — attention ingest: shares the cluster\'s concept',
+        '- candidate: not-a-real-zettel — attention ingest: a transient proposal')
+    helpers.write_kasten(root, structures=[('attention-cluster', cand)])
+    k = validate.load_kasten(root)
+    assert validate.check_candidates_linkfree(k) == []
+    assert validate.check_integrity(k) == []   # candidates are not resolved
+
+
+def test_rule10_b2_flags_justification_duplicated_across_pairs(tmp_path):
+    # same justification text on links from two different pairs == sweep residue
+    dup = 'this builds directly on the cited mechanism in a specific way.'
+    zet = """---
+type: zettel
+concepts: [attention]
+created: 2026-06-30
+kind: distilled
+---
+
+# {title}
+
+{body}
+
+## Links
+
+{links}
+
+## Sources
+
+- [[src#^src-01]]
+"""
+    za = zet.format(title='Za', body='hub.',
+                    links='- extended-by [[a]] — a builds on this its own way.\n'
+                          '- extended-by [[c]] — c builds on this its own way.')
+    root = tmp_path / 'b2'
+    helpers.write_kasten(
+        root,
+        zettels=[('a', zet.format(title='A', body='Body a.',
+                                  links=f'- extends [[za]] — {dup}')),
+                 ('c', zet.format(title='C', body='Body c.',
+                                  links=f'- extends [[za]] — {dup}')),
+                 ('za', za)],
+        litnotes=[('src', helpers.LIT_SRC)], concepts=helpers.CONCEPTS)
+    findings = validate.check_b2_justifications(validate.load_kasten(root))
+    assert any(f.rule == 'rule10-b2' for f in findings)
+
+
+def test_rule10_b2_allows_distinct_justifications(tmp_path):
+    k = validate.load_kasten(helpers.valid_kasten(tmp_path))
+    assert validate.check_b2_justifications(k) == []
+
+
+def test_health_hub_topic_surfaces_large_concept_grouping(tmp_path):
+    zet = """---
+type: zettel
+concepts: [attention]
+created: 2026-06-30
+kind: distilled
+---
+
+# {title}
+
+{body}
+
+## Sources
+
+- [[src#^src-01]]
+"""
+    zettels = [(f'z{i}', zet.format(title=f'Z{i}', body=f'Body {i}.')) for i in range(5)]
+    root = tmp_path / 'hub'
+    helpers.write_kasten(root, zettels=zettels,
+                         litnotes=[('src', helpers.LIT_SRC)], concepts=helpers.CONCEPTS)
+    findings = validate.check_health(validate.load_kasten(root))
+    assert any(f.rule == 'health:hub-topic' and 'attention' in f.message for f in findings)
+
+
 def test_rule9_no_brain_is_fine(tmp_path):
     k = validate.load_kasten(helpers.valid_kasten(tmp_path))
     assert k.brain_core is None
@@ -374,9 +493,11 @@ Body text for claim b.
     assert any(f.rule == 'health:monoculture' for f in findings)
 
 
-def test_health_near_duplicate_candidates(tmp_path):
-    root = tmp_path / 'dup'
-    base = """---
+def test_health_dedup_candidate_requires_shared_tags_and_adjacency(tmp_path):
+    # §10: the raw "≥2 shared tags" pair count is replaced by a locality-aware
+    # signal — shared tags AND structural adjacency. Sharing tags alone is not
+    # enough; an honest typed link between them makes them a dedup candidate.
+    zet = """---
 type: zettel
 concepts: [attention, path-length]
 created: 2026-06-18
@@ -387,17 +508,34 @@ kind: distilled
 
 {body}
 
+## Links
+
+{links}
+
 ## Sources
 
 - [[src#^src-01]]
 """
+    a = zet.format(title='Claim one', body='Body one.',
+                   links='- extends [[claim-two]] — one builds on the other.')
+    b = zet.format(title='Claim two', body='Body two.',
+                   links='- extended-by [[claim-one]] — the other builds on this.')
+    root = tmp_path / 'adj'
     helpers.write_kasten(
-        root,
-        zettels=[('claim-one', base.format(title='Claim one', body='Body one.')),
-                 ('claim-two', base.format(title='Claim two', body='Body two.'))],
+        root, zettels=[('claim-one', a), ('claim-two', b)],
         litnotes=[('src', helpers.LIT_SRC)], concepts=helpers.CONCEPTS)
     findings = validate.check_health(validate.load_kasten(root))
-    assert any(f.rule == 'health:near-duplicate' for f in findings)
+    assert any(f.rule == 'health:dedup-candidate' for f in findings)
+
+    # share tags but NO link / common neighbor → not surfaced
+    a0 = zet.format(title='Claim one', body='Body one.', links='')
+    b0 = zet.format(title='Claim two', body='Body two.', links='')
+    root2 = tmp_path / 'noadj'
+    helpers.write_kasten(
+        root2, zettels=[('claim-one', a0), ('claim-two', b0)],
+        litnotes=[('src', helpers.LIT_SRC)], concepts=helpers.CONCEPTS)
+    findings2 = validate.check_health(validate.load_kasten(root2))
+    assert not any(f.rule == 'health:dedup-candidate' for f in findings2)
 
 
 def test_run_valid_kasten_has_no_errors(tmp_path):
