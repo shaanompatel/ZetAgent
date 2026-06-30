@@ -27,6 +27,7 @@ sub-quadratic cost) is flagged as future work rather than dismissed as unnecessa
 - supported-by [[recurrence-makes-sequence-order-an-architectural-given]] — the order-injection framing explains structurally why removing recurrence (and accepting this cost) was attractive.
 - supported-by [[transformer-trains-with-far-fewer-flops-than-prior-state-of-the-art]] — the measured training-cost win is independent empirical evidence that the constant-path-length side of this tradeoff pays off in practice for the sequence lengths actually used.
 - supported-by [[transformer-block-cost-matches-separable-convolution-with-better-path-length]] — shows the constant-path-length side is not merely "expensive but worth it" but actually matches a reasonable convolutional alternative on cost while beating it on path length.
+- parallels [[fixed-size-state-vs-full-context-storage-is-the-attention-recurrence-efficiency-axis]] — that note describes the same quadratic-cost-for-effectiveness tradeoff from a different causal account (uncompressed context storage rather than all-pairs connection), a compatible structural reading of the same fact.
 
 ## Sources
 

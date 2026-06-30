@@ -20,6 +20,7 @@ time.
 ## Links
 
 - contextualized-by [[transformer-parallelism-applies-to-training-not-autoregressive-inference]] — this mechanism is what gives the decoder train-time parallelism while still committing it to sequential generation at inference.
+- parallels [[learned-gating-and-explicit-masking-both-prevent-illegitimate-cross-position-flow]] — both notes describe a mechanism solving the same illegitimate-information-flow problem; the other note names the structurally different (learned-gate vs. explicit-mask) way a different architecture family solves it.
 
 ## Sources
 

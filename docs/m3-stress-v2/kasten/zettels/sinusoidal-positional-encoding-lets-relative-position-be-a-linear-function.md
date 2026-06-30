@@ -21,6 +21,7 @@ longer than those seen in training — a claimed benefit the paper does not repo
 ## Links
 
 - exemplifies [[recurrence-makes-sequence-order-an-architectural-given]] — this is the concrete positional-encoding scheme the Transformer uses to inject the order information recurrence used to provide for free.
+- qualified-by [[selective-ssms-extrapolate-far-beyond-training-length-where-attention-fails]] — a later empirical test on a comparable task finds attention-based relative-position schemes, including extrapolation-targeted variants, fail well short of the large extrapolation factors selective state space models achieve, directly testing the benefit this note flags as untested.
 
 ## Sources
 

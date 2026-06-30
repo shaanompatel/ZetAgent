@@ -23,6 +23,7 @@ that blocks within-example parallelism.
 
 - supports [[self-attention-trades-quadratic-cost-for-constant-path-length]] — this framing of recurrence-vs-order is the structural reason removing recurrence is attractive enough to be worth that cost trade in the first place.
 - generalizes [[sinusoidal-positional-encoding-lets-relative-position-be-a-linear-function]] — the sinusoidal scheme is the concrete instance of the explicit-injection requirement this note names.
+- qualified-by [[fixed-size-state-vs-full-context-storage-is-the-attention-recurrence-efficiency-axis]] — adds that recurrence's fixed-size state is also why its long-range effectiveness is capped, a cost beyond the sequential-order/parallelism tradeoff this note frames.
 
 ## Sources
 

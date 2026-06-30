@@ -24,6 +24,7 @@ that making generation "less sequential" is a future research goal.
 ## Links
 
 - contextualizes [[masked-self-attention-preserves-decoders-autoregressive-property]] — names the broader training/inference asymmetry that the masking mechanism sits inside.
+- qualified-by [[no-cache-constant-state-inference-is-the-structural-negation-of-the-kv-cache]] — names a different architecture's mechanism that removes the specific growing-cache bottleneck this note identifies as the remaining cost, complicating (without overturning, since the claim is Transformer-specific) the implication that inference-time sequentiality is an unavoidable cost of sequence modeling generally.
 
 ## Sources
 
