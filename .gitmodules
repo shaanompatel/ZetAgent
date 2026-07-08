@@ -1,0 +1,3 @@
+[submodule "docs/ingest-check-v0.15/kasten"]
+	path = docs/ingest-check-v0.15/kasten
+	url = /home/shaan/knowledgeagent/kasten-ingest-check-v0.15
