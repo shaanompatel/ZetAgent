@@ -83,7 +83,7 @@ class LitNote:
     slug: str
     fm: dict
     block_ids: set
-    lines: list                 # (lineno, raw) body lines, for rule 6
+    lines: list                 # (lineno, raw) body lines, for rule 5
 
 
 @dataclass
@@ -103,7 +103,6 @@ class Kasten:
     litnotes: dict
     structures: dict
     concepts: set
-    brain_core: Path = None
 
 
 # ---------------------------------------------------------------- findings
@@ -224,9 +223,7 @@ def load_kasten(run_dir) -> Kasten:
         for p in sorted(sdir.glob('*.md')):
             structures[p.stem] = parse_structure(p)
     concepts = parse_concepts(kdir / 'concepts.md')
-    brain_core = run_dir / 'brain' / 'core.md'
-    brain_core = brain_core if brain_core.exists() else None
-    return Kasten(run_dir, zettels, litnotes, structures, concepts, brain_core)
+    return Kasten(run_dir, zettels, litnotes, structures, concepts)
 
 
 # ---------------------------------------------------------------- checks
@@ -251,7 +248,7 @@ def check_concepts(k: Kasten) -> list:
         for tag in z.concepts:
             if tag not in k.concepts:
                 findings.append(Finding(
-                    'error', 'rule2',
+                    'error', 'rule1',
                     f'concept tag "{tag}" not in concepts.md',
                     f'{z.path.name}'))
     return findings
@@ -263,13 +260,13 @@ def check_link_lines(k: Kasten) -> list:
         for link in z.links:
             if link.relation not in RELATIONS:
                 findings.append(Finding(
-                    'error', 'rule3',
+                    'error', 'rule2',
                     f'invalid or missing relation "{link.relation}" on link to '
                     f'[[{link.target}]]',
                     f'{z.path.name}:{link.lineno}'))
             if not link.justification:
                 findings.append(Finding(
-                    'error', 'rule3',
+                    'error', 'rule2',
                     f'empty justification on link to [[{link.target}]]',
                     f'{z.path.name}:{link.lineno}'))
     return findings
@@ -286,13 +283,13 @@ def check_bidirectional(k: Kasten) -> list:
     for (src, dst), lines in edges.items():
         if src == dst:
             findings.append(Finding(
-                'error', 'rule4', f'self-link [[{dst}]]',
+                'error', 'rule3', f'self-link [[{dst}]]',
                 f'{src}.md:{lines[0].lineno}'))
             continue
         if len(lines) > 1:
             rels = ' + '.join(l.relation for l in lines)
             findings.append(Finding(
-                'error', 'rule4',
+                'error', 'rule3',
                 f'two link lines to [[{dst}]] ({rels}); one relationship per pair',
                 f'{src}.md:{lines[0].lineno}'))
 
@@ -309,17 +306,17 @@ def check_bidirectional(k: Kasten) -> list:
         rev = edges.get((dst, src), [])
         if not rev:
             findings.append(Finding(
-                'error', 'rule4',
+                'error', 'rule3',
                 f'link [[{src}]] -> [[{dst}]] not materialized at [[{dst}]]',
                 f'{src}.md:{fwd[0].lineno}'))
             continue
         r_fwd = fwd[0].relation
         r_rev = rev[0].relation
         if r_fwd not in RELATIONS or r_rev not in RELATIONS:
-            continue  # rule 3 already reports invalid relations
+            continue  # rule 2 already reports invalid relations
         if INVERSE[r_fwd] != r_rev:
             findings.append(Finding(
-                'error', 'rule4',
+                'error', 'rule3',
                 f'inverse mismatch: [[{src}]] "{r_fwd}" but [[{dst}]] says '
                 f'"{r_rev}" (expected "{INVERSE[r_fwd]}")',
                 f'{src}.md:{fwd[0].lineno}'))
@@ -332,7 +329,7 @@ def check_quotes(k: Kasten) -> list:
         for lineno, text in z.blockquotes:
             if not ASIDE_RE.match(text):
                 findings.append(Finding(
-                    'error', 'rule5',
+                    'error', 'rule4',
                     'blockquote in zettel is not a "> <tag>:" aside '
                     '(possible quote — quotes belong only in literature notes)',
                     f'{z.path.name}:{lineno}'))
@@ -355,50 +352,39 @@ def check_litnotes(k: Kasten) -> list:
                 if ASIDE_RE.match(remainder):          # reader note
                     if not has_id:
                         findings.append(Finding(
-                            'error', 'rule6',
+                            'error', 'rule5',
                             'reader note missing block ID',
                             f'{lit.path.name}:{lineno}'))
                 else:                                  # quote == source note
                     if not has_anchor:
                         findings.append(Finding(
-                            'error', 'rule6', 'quote missing page anchor',
+                            'error', 'rule5', 'quote missing page anchor',
                             f'{lit.path.name}:{lineno}'))
                     if not has_id:
                         findings.append(Finding(
-                            'error', 'rule6', 'quote missing block ID',
+                            'error', 'rule5', 'quote missing block ID',
                             f'{lit.path.name}:{lineno}'))
             elif is_bullet:                            # source note
                 if not has_anchor:
                     findings.append(Finding(
-                        'error', 'rule6', 'source note missing page anchor',
+                        'error', 'rule5', 'source note missing page anchor',
                         f'{lit.path.name}:{lineno}'))
                 if not has_id:
                     findings.append(Finding(
-                        'error', 'rule6', 'source note missing block ID',
+                        'error', 'rule5', 'source note missing block ID',
                         f'{lit.path.name}:{lineno}'))
     return findings
 
 
-def check_structure(k: Kasten) -> list:
-    findings = []
-    for s in k.structures.values():
-        if not s.fm.get('prompted-by', '').strip():
-            findings.append(Finding(
-                'error', 'rule7',
-                'structure note missing prompted-by:',
-                f'{s.path.name}'))
-    return findings
-
-
-# ---------------------------------------------------------------- §10 M4 checks
+# ------------------------------------------------ structure & sweep checks
 
 def check_candidates_linkfree(k: Kasten) -> list:
-    """§10: a ## Candidates section must carry no [[wikilinks]] (hard error)."""
+    """Rule 6: a ## Candidates section must carry no [[wikilinks]] (hard error)."""
     findings = []
     for s in k.structures.values():
         for lineno in s.candidate_wikilinks:
             findings.append(Finding(
-                'error', 'rule10-cand',
+                'error', 'rule6',
                 'wikilink inside ## Candidates section — candidates are plain '
                 '"- candidate: <slug> — …" proposals, never [[links]]',
                 f'{s.path.name}:{lineno}'))
@@ -413,7 +399,7 @@ B2_MIN_LEN = 20             # ignore trivially short justifications
 
 
 def check_b2_justifications(k: Kasten) -> list:
-    """§10/B2: the same justification text on links belonging to *different*
+    """B2 (graph integrity): the same justification text on links belonging to *different*
     unordered pairs is the residue of a botched bidirectionalization sweep
     (a justification copied to a link it does not describe). Hard error."""
     findings = []
@@ -431,31 +417,18 @@ def check_b2_justifications(k: Kasten) -> list:
         if len({pair for _, pair, _ in occ}) > 1:
             for lineno, _, fname in occ:
                 findings.append(Finding(
-                    'error', 'rule10-b2',
+                    'error', 'b2-dup-justification',
                     'justification duplicated verbatim on a link belonging to a '
                     f'different pair (B2 sweep residue): "{norm[:70]}…"',
                     f'{fname}:{lineno}'))
     return findings
 
 
-BRAIN_CORE_CAP = 100
 EXTENDS_SHARE_MAX = 0.5     # links.md §5 monoculture alarm
 DISTILLED_SHARE_MAX = 0.6   # zettels.md shallow-kasten warning
-HUB_TOPIC_MIN = 5           # §10 hub-topic candidate: concept-tag grouping size
-HUB_DEGREE_MIN = 6          # §10 high-degree hub zettel threshold
+HUB_TOPIC_MIN = 5           # hub-topic candidate: concept-tag grouping size (gardening.md §5)
+HUB_DEGREE_MIN = 6          # high-degree hub zettel threshold
 DEDUP_SHARED_TAGS = 2       # locality-aware dedup candidate: shared-tag floor
-
-
-def check_brain(k: Kasten) -> list:
-    findings = []
-    if k.brain_core is not None:
-        n = len(k.brain_core.read_text().splitlines())
-        if n > BRAIN_CORE_CAP:
-            findings.append(Finding(
-                'error', 'rule9',
-                f'brain/core.md is {n} lines (cap {BRAIN_CORE_CAP})',
-                'brain/core.md'))
-    return findings
 
 
 def check_integrity(k: Kasten) -> list:
@@ -519,7 +492,7 @@ def check_health(k: Kasten) -> list:
     zettels = list(k.zettels.values())
     total_z = len(zettels)
 
-    # sourceless zettels (former rule 1)
+    # sourceless zettels (health signal — sourceless is valid; layout.md)
     sourceless = [z.slug for z in zettels if not z.has_sources_section or not z.sources]
     findings.append(Finding(
         'flag', 'health:sourceless',
@@ -618,7 +591,7 @@ def check_health(k: Kasten) -> list:
                     'and are structurally adjacent'))
 
     # structure-note candidate health (count + unresolved slugs) and
-    # prompted-by-still-holds (do curated members still share a concept?)
+    # member coherence (do curated members still share a concept?)
     for s in k.structures.values():
         if s.candidates:
             unresolved = [slug for slug, _ in s.candidates if slug not in k.zettels]
@@ -632,9 +605,9 @@ def check_health(k: Kasten) -> list:
             top = cc.most_common(1)[0][1] if cc else 0
             if top < (len(mem_slugs) + 1) // 2:
                 findings.append(Finding(
-                    'flag', 'health:prompted-by',
+                    'flag', 'health:structure-coherence',
                     f'{s.slug}: curated members no longer share a common concept '
-                    '(prompted-by grouping may have dispersed)'))
+                    '(the cluster may have dispersed)'))
 
     # link density
     d = link_density(k)
@@ -661,8 +634,7 @@ def check_health(k: Kasten) -> list:
 
 # ---------------------------------------------------------------- aggregation
 
-VALIDITY_RULES = ['rule2', 'rule3', 'rule4', 'rule5', 'rule6', 'rule7', 'rule9',
-                  'rule10-cand', 'rule10-b2']
+VALIDITY_RULES = ['rule1', 'rule2', 'rule3', 'rule4', 'rule5', 'rule6']
 
 
 def run(k: Kasten) -> list:
@@ -673,10 +645,8 @@ def run(k: Kasten) -> list:
     findings += check_integrity(k)
     findings += check_quotes(k)
     findings += check_litnotes(k)
-    findings += check_structure(k)
     findings += check_candidates_linkfree(k)
     findings += check_b2_justifications(k)
-    findings += check_brain(k)
     findings += check_health(k)
     return findings
 
@@ -701,12 +671,12 @@ def format_report(findings: list) -> str:
                 lines.append(f'[FAIL] {f.rule}: {f.message}{loc}')
 
     emit('Validity', set(VALIDITY_RULES))
-    emit('Graph integrity', {'integrity'})
+    emit('Graph integrity', {'integrity', 'b2-dup-justification'})
 
     lines.append('=== Health signals ===')
     for f in flags:
         lines.append(f'[flag] {f.message}')
-    lines.append('(self-containment and brain world-claim purity are inspection-only — Decision #12)')
+    lines.append('(self-containment is inspection-only)')
 
     n_err = len(errors)
     verdict = 'FAIL' if n_err else 'PASS'

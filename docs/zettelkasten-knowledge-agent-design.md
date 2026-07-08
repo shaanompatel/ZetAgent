@@ -25,9 +25,9 @@ Properties that make it a better fit than a wiki:
 
 - **The unit is a claim, not a topic.** Claims have natural boundaries; topics don't. This dissolves the merge/split/redundancy pathology of wikis at the structural level.
 - **Designed for growth.** The system is explicitly built to become *more* powerful as more material is ingested — insight emerges from the accumulating link structure.
-- **Populated during work, not just ingestion.** Luhmann added zettels while writing, when a thought or eureka struck. At some point, the agent should be able to do the same: the kasten grows during task execution, not only during reading (our intial focus is on reading, though)
+- **Populated during work, not just ingestion.** Luhmann added zettels while writing, when a thought or eureka struck. At some point, the agent should be able to do the same: the kasten grows during task execution, not only during reading (our initial focus is on reading, though)
 
-Many variants exist (Luhmann's original, Ahrens' popularization, others). The system specified here deliberately pulls from multiple variants and adapts them for an LLM agent rather than adopting any single one wholesale (see §5).
+Many variants exist (Luhmann's original, Ahrens' popularization, others). The system specified here deliberately pulls from multiple variants and adapts them for an LLM agent rather than adopting any single one wholesale (see §4).
 
 ## 3. Project Vision
 
@@ -51,7 +51,7 @@ Core requirements:
 
 Overall approach: **Ahrens' note taxonomy + Luhmann's linking discipline, minus Folgezettel numbering**, plus agent-specific disciplines.
 
-### 5.1 Note Types (Ahrens, mapped to the architecture)
+### 4.1 Note Types (Ahrens, mapped to the architecture)
 
 | Note type | Role in this system |
 |---|---|
@@ -63,7 +63,7 @@ The literature-note layer is retained as a distinct intermediate for two agent-s
 - **Provenance.** Every zettel traces to literature notes, which trace to a document span — the structural defense against hallucinated content.
 - **Two-pass ingestion.** Read and capture (pass 1), then distill and synthesize (pass 2), instead of asking the model to do both simultaneously.
 
-### 5.2 Linking: Typed and Justified
+### 4.2 Linking: Typed and Justified
 
 Folgezettel (Luhmann's 21/3a7 branching IDs) was a workaround for paper's lack of hyperlinks — ceremony in Obsidian. But it encoded something real ("this thought continues/branches from that one"), so it is preserved as **typed links**:
 
@@ -72,19 +72,19 @@ Folgezettel (Luhmann's 21/3a7 branching IDs) was a workaround for paper's lack o
 
 This is the direct countermeasure to the link-quality problem: bare wikilinks are cheap for an LLM to hallucinate; links that must articulate *why* are self-auditing. The justification text also pays for itself again at traversal time.
 
-### 5.3 Structure Notes (MOCs) and Concept Tags
+### 4.3 Structure Notes (MOCs) and Concept Tags
 
-Zettelkastens are routinely scaled to thousands or even tens-of-thousdands of zettels. At scale, it is important the zettelkasten remains navigable and organized,
-both to faciliate future updates to the system and for downstream usage in knowledge work. Two major artifacts that make this possible are **structure notes** and **concept tags**
+Zettelkastens are routinely scaled to thousands or even tens-of-thousands of zettels. At scale, it is important the zettelkasten remains navigable and organized,
+both to facilitate future updates to the system and for downstream usage in knowledge work. Two major artifacts that make this possible are **structure notes** and **concept tags**.
 
-- Structure notes are like "meta-notes" whose only purpose is to link to a bunch of other zettels over some shared topic. It now becomes possibly to pontially see a list of all zettels (across many source) related to some higher-level disucssion. 
-- Concept tags are words/phrases added to the frontmatter of zettels to refect what the content is about. Concept tags are drawn from and written to a centralized
+- Structure notes are like "meta-notes" whose only purpose is to link to a bunch of other zettels over some shared topic. It now becomes possible to see a list of all zettels (across many sources) related to some higher-level discussion. 
+- Concept tags are words/phrases added to the frontmatter of zettels to reflect what the content is about. Concept tags are drawn from and written to a centralized
 concept list. Now, we can see all zettels relating to any topic in the concept list.
 
-### 5.4 Keeping Things Clean
+### 4.4 Keeping Things Clean
 
 As the number of notes scales into the thousands or tens of thousands, it is easy for things to get messy. It is therefore necessary to adopt strict
 practices and housekeeping routines. 
 
-1. **Search-before-create.** Before writing any new zettel: query existing zettels
-2. **Scheduled gardening.** Periodic maintenance pass: orphan detection, near-duplicate merge, link audit, `concepts.md` vocabulary hygiene, contradiction-backlink materialization (§5.2).
+1. **Search-before-create.** Before writing a new zettel, check the existing zettels — the point is simply to avoid redundancy and duplication as the kasten scales.
+2. **Scheduled gardening.** Periodic maintenance pass: orphan detection, near-duplicate merge, link audit, `concepts.md` vocabulary hygiene, structure-note upkeep.

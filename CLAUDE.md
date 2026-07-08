@@ -4,6 +4,10 @@
 
 We are building a knowledge agent (as a Claude Code plugin) that constructs and maintains its own zettelkasten while ingesting documents and doing knowledge work. The design overview — rationale, architecture, spec, risks — lives in `docs/zettelkasten-knowledge-agent-design.md`. **That document is authoritative.** Read it before doing anything substantive. The more detailed design lives in docs/spec.md and the docs/spec directory. That is also our main working surface where were are writing a specification for the note taking system/process. It should read like a wiki/tutorial for a person/agent trying to execute this note taking style. 
 
+Minor note: ROADMAP.md was a progress-tracking file that was used earlier on in development,
+but we have since migrated away from that. Any references to brain are also talking about a 
+deprecated feature. 
+
 
 ## Things to always keep in mind
 
@@ -29,7 +33,7 @@ eval/        eval script
 
 ## Git checkpointing
 
-This project spans many stateless sessions, so commits are the durable record of progress alongside ROADMAP.md.
+This project spans many stateless sessions, so commits are the durable record of progress.
 
 - **Commit at meaningful checkpoints**: after each completed task or sub-step (not just at milestone boundaries) — a working ingestion step, a spec section, a passing test, a harness component. Small, logical commits over large batched ones.
 - **Commit messages**: short imperative summary line (e.g., `Add typed-link validation to ingestion pass`)

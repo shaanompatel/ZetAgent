@@ -7,8 +7,7 @@ thoughts — and good, engaged reading requires more than one look. This file sp
 document is read*; literature-notes.md owns the resulting artifact, and ingestion.md owns the
 two-pass flow that reading feeds.
 
-This is a spec for the *approach*, not a rigid mechanical workflow. It describes what good reading is;
-
+This is a spec for the *approach*, not a rigid mechanical workflow. It describes what good reading is.
 
 ## 1. Reading is navigation, not a scan
 
@@ -40,7 +39,7 @@ a skeleton; the goal is orientation.
 Orientation is what *makes* the non-linear moves of §1 possible. You cannot jump back to reconcile
 against a claim you haven't located, or jump forward to where a question resolves, unless you
 already know the document has such a region. The map is the navigation surface for everything that
-follows. And with the high level understanding already caputured in the skim, the subsequent reading 
+follows. And with the high level understanding already captured in the skim, the subsequent reading 
 pass can focus on deeper understanding. 
 
 ## 3. Metabolize before advancing
@@ -84,5 +83,5 @@ creation order; never renumber ([literature-notes.md](literature-notes.md)).
 
 Reading's own bar is understanding and meaningful coverage, not page-count completeness or
 transcription. Whether a *load-bearing* region was worth a durable claim is considered downstream,
-at zettel time (the coverage prompt in [ingestion.md](ingestion.md) §2) — reading does not also
+at zettel time (the coverage prompt in [ingestion.md](ingestion.md) §1 step 1) — reading does not also
 carry a separate coverage ledger.

@@ -11,7 +11,7 @@ zettel must exist in this file. The vocabulary serves two purposes:
   otherwise never grep together.
 
 Concepts are the **cheap** co-membership layer: automatic, flat, unexplained. Curated
-co-membership with stated roles lives in [structure notes](structure-notes-spec.md). The two
+co-membership with stated roles lives in [structure notes](structure-notes.md). The two
 interact — tag co-occurrence is a primary discovery signal for new structure notes — but they are
 different tools and neither substitutes for the other.
 
@@ -163,7 +163,7 @@ Per gardening run, over the vocabulary:
 
 1. **Usage census.** Count zettels per concept (deterministic grep). This single table drives
    most of the following checks.
-2. **Prune** concepts still tagging zero or one zettel after a many ingests (the over-creation
+2. **Prune** concepts still tagging zero or one zettel after many ingests (the over-creation
    net); retag the orphan under the nearest surviving concept if any fits.
 3. **Merge** synonymous entries — signals: definitions that read the same, piles that
    substantially overlap, or two concepts that co-occur on nearly every zettel that carries

@@ -4,7 +4,7 @@ One file per ingested document: `kasten/literature/<doc-slug>.md`, where `<doc-s
 the corpus filename minus extension. Literature notes are the agent's **engaged reading** of the
 document — a mix of faithful, source-anchored capture and the reader's own marked thinking. The
 faithful captures are the first link of the provenance chain; the zettel creation pass later
-uses the literature notes as resource for creating zettels (zettel creation may still also
+uses the literature notes as a resource for creating zettels (zettel creation may still also
 re-enter the source) - see [ingestion.md](ingestion.md) for more details on the full 
 reading-to-zettels workflow. 
 
@@ -37,8 +37,8 @@ Two kinds of line, always visibly distinct:
 *whole* document, not just the opening pages or the exciting parts. But coverage means *not
 missing what matters*, not *transcribing everything*: skip the obvious and the incidental,
 capture what an engaged reader would actually note and react to. Because the zettel creation phase 
-may re-enter the source ([ingestion.md](ingestion.md)), a missed idea is recoverable — so notes do 
-**not** have to be exhaustive to protect downstream work; it has to be *thoughtful*. (Selection of what
+may re-enter the source ([ingestion.md](ingestion.md)), a missed idea is recoverable — so the notes do 
+**not** have to be exhaustive to protect downstream work; they have to be *thoughtful*. (Selection of what
 becomes a *zettel* is a later task — but this pass is already a reading mind at work, not a
 scanner.)
 
@@ -79,8 +79,8 @@ taxonomy; the point is that the aside is visibly *yours*, not the document's.
 - **Anchor format:** `(p.<page>, §<section>)` — page mandatory on **source notes**, section when
   available. The anchor must point at a span that genuinely supports the note — an authoring
   discipline. (The validity script checks the anchor and block ID are *present* and that
-  block-refs *resolve*; whether the span actually supports the note is verified by inspection —
-  Decision #12.) One anchor may serve several notes when a dense span supports multiple ideas.
+  block-refs *resolve*; whether the span actually supports the note is verified by inspection.)
+  One anchor may serve several notes when a dense span supports multiple ideas.
   **Reader notes** carry an anchor only when a specific span prompted them; a prediction or a
   cross-document connection often has no single supporting span, and that is correct. The test
   is *aboutness, not proximity*: anchor when the thought is **about** one identifiable span — it

@@ -1,4 +1,4 @@
-# Spec — Ingestion, reading, search-before-create, task-time capture
+# Spec — Ingestion
 
 Ingestion refers to the full process of reading, interpreting, zettel-izing, and linking.
 Ingestion is the main driving force behind growing and enriching the kasten.  
@@ -50,8 +50,8 @@ some existing zettels in the zettelkasten, as they could serve as a jumping-off-
    redundant with existing notes - throw out any such candidates. Next, elaborate from a rough, short idea 
    to a full zettel body. This is where you enrich the idea and also the final point at which you can
    dispose of the candidate before it becomes a permanent, uneditable note. In addition to filling the body,
-   you can also fill the frontmatter and the `## Sources` section with the the responsible literature blocks. 
-   The frontmatter includes zettel tags, which follow the covention outlined in [concepts.md](concepts.md) and
+   you can also fill the frontmatter and the `## Sources` section with the responsible literature blocks. 
+   The frontmatter includes zettel tags, which follow the convention outlined in [concepts.md](concepts.md) and
    requires the maintenance of concepts.md. After this point, the new zettel markdowns 
    (with descriptive filenames) should exist, with only the links section still being unpopulated. 
 
@@ -60,13 +60,13 @@ some existing zettels in the zettelkasten, as they could serve as a jumping-off-
    the links between each new zettel and the existing zettels (as well as the other new zettels in the batch). 
    See [links.md](links.md) for comprehensive linking conventions and quality standards. Quality 
    standards are very important, and you should prioritize no link over a low-quality link every time. 
-   Some links may be obvious (for example, if the new zettel was inspired by an exising zettel to begin with),
+   Some links may be obvious (for example, if the new zettel was inspired by an existing zettel to begin with),
    but others will require more extensive search and reasoning. To make this process efficient, it can be useful 
-   to use the many avaliable query/navigation tools: zettel content grep, descriptive filenames, tags, and 
-   structure notes. These techniques are espeically important for larger zettelkastens.
+   to use the many available query/navigation tools: zettel content grep, descriptive filenames, tags, and 
+   structure notes. These techniques are especially important for larger zettelkastens.
 
    Links in the zettelkasten are bidirectional. So, for every outgoing link you make, immediately 
-   materialize the inverse link in the target zettel. This includes adding justifcation. It is 
+   materialize the inverse link in the target zettel. This includes adding justification. It is 
    important that all new zettels exist (from step 2) before performing this linking pass so that
    you don't run into this issue: when you draft zettel B you usually cannot yet append to a target A 
    that is also being created this batch. Some other tips:
@@ -84,19 +84,19 @@ some existing zettels in the zettelkasten, as they could serve as a jumping-off-
      `extended-by` but it should be `generalizes`), fix it at *both* notes and **delete the stale
      line** — a left-over old label is exactly the dup-relation bug above.
 
-5. **Bookkeeping.** The main edits are done. The ingestion process does not handle maintenance of
+4. **Bookkeeping.** The main edits are done. The ingestion process does not handle maintenance of
    structure notes (that responsibility belongs to the gardening process), but you can still provide
    suggestions if you feel a new zettel belongs to an existing structure note. This power is not
-   to be overused, but you can simply append a a **candidate line** (a plain `- candidate: <slug> — …`
+   to be overused, but you can simply append a **candidate line** (a plain `- candidate: <slug> — …`
    bullet, **never a `[[wikilink]]`**) to an existing MOC's `## Candidates (unreviewed)` section
    ([structure-notes.md](structure-notes.md)); it never creates or curates one. The gardening phase
    will then review these and potentially factor them into the decisions made. 
 
-   The other part of bookeeping is to ensure that the zettelkasten still meets spec after all the
+   The other part of bookkeeping is to ensure that the zettelkasten still meets spec after all the
    additions. Run the validity script, which does a comprehensive check of adherence to many
    rules/conventions. The script will give feedback if there are any critical issues, and you must then
-   fix address those issues as per the spec. The validator must pass before moving on to the last step.
+   address those issues as per the spec. The validator must pass before moving on to the last step.
   
-6. **Commit.** Commit the updated kasten as a single `ingest: <doc-slug> (+…)` commit
+5. **Commit.** Commit the updated kasten as a single `ingest: <doc-slug> (+…)` commit
    ([versioning.md](versioning.md)). It is critical that every kasten committed has
    passed the validity script. 

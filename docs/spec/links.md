@@ -7,7 +7,7 @@ Linking is not as simple as just "these two notes share something in common."
 Links instead belong to a taxonomy of types, where the type depends on the 
 nature of the relationship. As an example, `extends` means: "continues along the same line." 
 Real knowledge also *supports*, *contradicts*, *qualifies*, *exemplifies*, *generalizes*, 
-and *contextualizes*. Analyzing along and using these types is important to
+and *contextualizes*. Thinking in and using these types is important to
 prevent collapse into one meaningless link type.
 
 ## 1. Two axes
@@ -127,8 +127,8 @@ visits the abstract note to materialize the inverse. The inverse is `generalizes
   higher-level principle that the state-dimension result instantiates.
 ```
 
-In batch ingestion this happens in the **bidirectionalization sweep** ([ingestion.md](ingestion.md)
-§2 step 4), after all the document's zettels exist; that step's four reconcile rules (inverse-not-
+In batch ingestion this happens in the **link pass** ([ingestion.md](ingestion.md)
+§1 step 3), after all the document's zettels exist; that step's four reconcile rules (inverse-not-
 same-label, skip-if-already-present, one-relationship-per-pair, corrections-touch-both-ends) are
 what keep the sweep from introducing duplicate or conflicting edges. Both justifications are
 required and must each say something specific. Being forced to justify the link *from A's side too*
@@ -154,7 +154,7 @@ the kasten graph ([structure-notes.md](structure-notes.md)) — not a reason to 
 
 ## 5. Health signals (reported by the validity / health script; acted on by gardening)
 
-- **Relation diversity.** If one lin type is more than ~half of all links, the kasten
+- **Relation diversity.** If one link type is more than ~half of all links, the kasten
   is probably under-discriminating — re-audit (this is the monoculture alarm).
 - **Hierarchy present.** Near-zero `exemplifies`/`generalizes` means a flat kasten with no
   organizing concepts.

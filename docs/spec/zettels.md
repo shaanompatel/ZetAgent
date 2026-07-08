@@ -85,7 +85,7 @@ enables went unfound — a prompt to look again, not a quota to fill.
 
 **No quota — let the material set the count.** There is no minimum or maximum number of zettels
 per document; the count follows the genuine insights, ideas, and questions the source raises (a
-rich document yields many, a thin one few — [ingestion.md](ingestion.md) §2). Do not manufacture
+rich document yields many, a thin one few — [ingestion.md](ingestion.md) §1). Do not manufacture
 zettels to a number, and do not cap them.
 
 **But don't overlook central machinery.** Prioritizing rich notes does *not* mean skipping a
@@ -98,7 +98,7 @@ notes is fine. (Concretely: the Transformer's decoder — causal masking, the
 train-time/inference-time asymmetry — is central machinery worth a second look; the training
 recipe is operational detail that needn't become a zettel.) The relevance bar excuses skipping
 the *peripheral and the obvious*; central machinery just earns a deliberate glance, not an
-automatic node. See the coverage prompt in [ingestion.md](ingestion.md) §2.
+automatic node. See the coverage prompt in [ingestion.md](ingestion.md) §1 step 1.
 
 ## 3. Self-containment (non-negotiable)
 
@@ -170,7 +170,7 @@ but it must never be laundered as if the source said it.
   the evidence; the conclusion is mine.* Often the inference already exists as a reader note (a
   `> question:`/`> connection:`/`> agent inference:` aside) recorded during reading — the zettel
   elevates it; cite that reader-note block alongside the source blocks it rests on.
-- This is the structural defense against the §6.3 worst case (impressive but subtly
+- This is the structural defense against the worst-case kasten (impressive but subtly
   unreliable): a reader can always separate corpus-grounded claims from agent reasoning.
 
 ## 6. File format
@@ -215,10 +215,13 @@ Rules:
   first entry.
 - **`## Links`** — see [links.md](links.md). Holds both outbound links (written here at
   creation) and inbound/inverse links (appended here when a later note links to this one —
-  bidirectional, Decision #5R). Each line: `- <relation> [[target]] — <justification>.`
-- **`## Sources`** — ≥1 block-reference into literature notes. The provenance chain
-  (zettel → literature block → document span). A zettel with an empty Sources section is
-  invalid. For inferential zettels, cite the evidence blocks the inference rests on (§5) —
+  bidirectional). Each line: `- <relation> [[target]] — <justification>.`
+- **`## Sources`** — block-references into literature notes. The provenance chain
+  (zettel → literature block → document span). Every corpus-derived zettel cites ≥1 literature
+  block; a sourceless zettel is not *invalid* (a task-time/eureka zettel may have no corpus
+  span), but the validator surfaces it as a health flag, because during an ingestion run a
+  corpus-derived zettel with no source is almost certainly a mistake. For inferential zettels,
+  cite the evidence blocks the inference rests on (§5) —
   these may include a *reader-note* block (the marked thought the zettel elevates), cited
   alongside the source-note blocks that ground it.
 - **`concepts:`** — only canonical tags from `concepts.md`; a tag not in the vocabulary is invalid.

@@ -1,4 +1,4 @@
-# Spec — Zettelkasten Knowledge Agent (v0.12)
+# Spec — Zettelkasten Knowledge Agent (v0.15)
 
 Operational specification: file formats, naming, procedures, disciplines. The design
 doc (`zettelkasten-knowledge-agent-design.md`) is authoritative on *why*; this spec is
@@ -15,12 +15,22 @@ The spec is split into focused files (this is the index). Read in order on first
 | [spec/links.md](spec/links.md) | Typed, **bidirectional**, justified links; relations and their inverses; quality bar |
 | [spec/concepts.md](spec/concepts.md) | The controlled concept vocabulary (`kasten/concepts.md`) and its hygiene |
 | [spec/reading.md](spec/reading.md) | **How a document is read** — navigation not scan; orient → metabolize-before-advance → recall sweep; large docs |
-| [spec/ingestion.md](spec/ingestion.md) | Two-pass ingestion; search-before-create; task-time capture (reading lives in reading.md) |
+| [spec/ingestion.md](spec/ingestion.md) | Two-pass ingestion: harvest → draft → link → bookkeeping → commit (reading lives in reading.md) |
 | [spec/structure-notes.md](spec/structure-notes.md) | Lazy MOCs; gardening-owned; non-wikilink candidate proposals |
-| [spec/gardening.md](spec/gardening.md) | **The upkeep pass** — validity/linking/concepts/structure-notes; diff-driven;|
+| [spec/gardening.md](spec/gardening.md) | **The upkeep pass** — validity/linking/concepts/structure-notes; diff-driven |
 
 ## Version history
-- **v0.14** (2026-07-08) — Major manual cleanup of spec, CLAUDE.md and ROADMAP.md
+- **v0.15** (2026-07-08) — Consistency pass after the v0.14 cleanup. Two rule changes:
+  structure notes **no longer require `prompted-by:`**, and **sourceless zettels are valid**
+  (surfaced as a health signal, not a validity gate — a task-time/eureka zettel legitimately has
+  no corpus span). The `layout.md` validity checklist renumbered accordingly (1–6 mechanical +
+  self-containment by inspection) and gains the candidates-link-free rule the validator already
+  enforced; `validity-script.md` re-aligned with it and now documents the duplicated-justification
+  (B2) graph-integrity check. `validate.py` brought up to date: prompted-by and brain checks
+  removed, rule codes renumbered to match. Search-before-create reframed in the design doc as a
+  redundancy/dedup discipline, not a headline mechanism. Plus many dangling-reference and
+  typo fixes across the spec from the same pass.
+- **v0.14** (2026-07-08) — Major manual cleanup of the spec and CLAUDE.md; ROADMAP.md removed entirely.
 - **v0.13** (2026-07-02) — Removed all mentions of the agent brain.
 - **v0.12** (2026-06-30) — **The M4 gardening spec proper** + the git-versioning substrate it rests
   on. (1) New `versioning.md`: the **kasten is a git repository**, committed once per ingest (after
@@ -35,7 +45,7 @@ The spec is split into focused files (this is the index). Read in order on first
   high-degree hub zettels, with link structure as **corroboration not a gate** (a structure note is
   where un-linked co-membership is gathered) and *no* multi-ingest persistence requirement (a single
   rich document may warrant a hub) — then judges coherence. Replaces the noisy `≥2-shared-tags`
-  near-dup signal (B4) and doubles as the dedup signal. Kasten-only (Decision #18).
+  near-dup signal (B4) and doubles as the dedup signal. Kasten-only.
   (3) `structure-notes.md`: `## Candidates` proposals are **deliberately not `[[wikilinks]]`** —
   `- candidate: <slug> — …` plain bullets, so a proposal never renders as a graph edge or counts as
   a link; only gardening converts a candidate to a curated member. (4) `validity-script.md §10`: the
@@ -57,7 +67,7 @@ The spec is split into focused files (this is the index). Read in order on first
   promoting with a role line under a **dilution guard** (true cluster member, not a metaphorical
   stretch — the run's `latentmoe`/`mtp` over-attraction) or dropping. (3) `gardening.md` — adds the
   structure-note duty and scopes gardening to the **kasten only (no brain)**; brain upkeep stays in
-  the consolidation pass. Paired with the roadmap restructure (ROADMAP Decision #18): gardening is
+  the consolidation pass. Paired with the roadmap restructure: gardening is
   **pulled up to become the next milestone, M4** (old M6), splitting M3 around it; brain → M5,
   usage → M6. Evidence in `docs/m3-stress/findings.md §F`.
 - **v0.10** (2026-06-30) — `concepts.md` admission bar reframed after the M3 5-doc growing-kasten
@@ -90,7 +100,7 @@ The spec is split into focused files (this is the index). Read in order on first
   `zettels.md §2` relevance-bar borderline guidance for ML papers; `concepts.md` admission-bar
   carve-out for a paper's own defining vocabulary (ROADMAP candidate-v0.9 items #4–5).
 - **v0.8** (2026-06-18) — M2 spec revisions after the first full cold ingest (`docs/m2-stress/attention/`).
-  **Literature notes reframed as engaged reading** (Decision #14): no longer a faithful-only,
+  **Literature notes reframed as engaged reading**: no longer a faithful-only,
   high-recall transcription but a reader's notes — *source notes* (faithful, anchored, the
   provenance layer) plus marked *reader notes* (`> question:`/`> comment:`/`> prediction:`/
   `> connection:` asides). Coverage over the whole document, but meaningful, not exhaustive
@@ -129,7 +139,7 @@ The spec is split into focused files (this is the index). Read in order on first
   axis is a guardrail, not a positive discriminator (links.md §1); tier-3 session log now has a
   format (brain.md).
 - **v0.5** (2026-06-15) — Second user review of the artifacts. **Two-axis link model**
-  (Decision #11) replaces the `extends` monoculture: anchoring (subsumption triad) ×
+  replaces the `extends` monoculture: anchoring (subsumption triad) ×
   logical relation, with an expanded relation vocabulary and relation-diversity / hierarchy /
   tension health signals (links.md rewritten). **Self-containment** split into its real failure
   modes — *dangling references* (cut, don't crutch) and *unstated scope conditions* (a scoped
@@ -147,7 +157,7 @@ The spec is split into focused files (this is the index). Read in order on first
   function** (target ≥1 non-distilled zettel per document; log it when none); allowed multi-kind
   `kind:`.
 - **v0.3** (2026-06-12) — Split into files. Major revisions from user review of the M1
-  role-play: bidirectional links (Decision #5R), contradiction-materialization mechanism
+  role-play: bidirectional links, contradiction-materialization mechanism
   removed, zettel spec substantially deepened (kinds of zettel, richness bar, self-containment),
   literature-note extraction made high-recall, reading process made explicitly multi-pass.
 - **v0.2** (2026-06-12) — Role-play revisions: dependency-ordered pass 2, no-forced-links rule,
