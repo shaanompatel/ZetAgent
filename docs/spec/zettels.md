@@ -8,7 +8,7 @@ broad, or not self-contained.
 ## 1. What a zettel is *for*
 
 The kasten's value is connections and synthesis, not factual coverage (raw documents stay
-cheap to re-read; the kasten is a connection layer over them — design doc §6.2). So the test
+cheap to re-read; the kasten is a connection layer over them). So the test
 of a zettel is not "is this true and from the source?" but **"is this a thought worth linking
 to?"**
 
@@ -154,7 +154,7 @@ One claim per zettel. Signs it is going wrong:
 - You are tempted to *edit* it when reading a new document. New evidence is a new zettel that
   `extends` or `contradicts` the old one (§5 immutability), not an edit.
 
-Atomicity is what makes claims have natural boundaries (design doc §2) and dissolves the
+Atomicity is what makes claims have natural boundaries and dissolves the
 merge/split pathology of topic pages.
 
 ## 5. Inference, ownership, and honesty
@@ -235,11 +235,11 @@ The filename is a **complete declarative assertion**, subject + predicate:
 - Target ≤ 9 words. If the claim doesn't fit, it is probably not atomic — split it.
 - Lowercase a–z, digits, hyphens only.
 
-## 8. Immutability (revised in v0.3)
+## 8. Immutability
 
 - The **claim** — H1 and body — is fixed once written. New evidence or refinement is a new
   zettel linked to this one, never an edit. This keeps claims stable link targets.
-- The **`## Links` section is append-only**: it grows as later notes link in (bidirectional
-  linking writes the inverse here). Appending a link line is not a claim edit.
+- The **`## Links` section is (mostly) append-only**: it grows as later notes link in (bidirectional
+  linking writes the inverse here). Appending a link line is not a claim edit. 
 - The **sole exception** is gardening (merge of confirmed duplicates, correction of a broken
   link, fixing an invalid tag). Gardening is the one sanctioned editor of existing zettels.

@@ -1,17 +1,18 @@
 # Spec — Links
 
-Links are where the kasten's compounding value lives (design doc §1, §3). Every link is
-**typed**, **justified**, and **bidirectional** (Decision #5R). No bare links anywhere.
+Links are where the kasten's compounding value lives. Every link is
+**typed**, **justified**, and **bidirectional**. No bare links anywhere.
 
-The single most common failure is a **monoculture of one relation** — labelling nearly every
-link `extends` (or, just as bad, forcing everything into one anchoring bucket). `extends` is
-only one kind of connection: "continues along the same line." Real knowledge also *supports*,
-*contradicts*, *qualifies*, *exemplifies*, *generalizes*, and *contextualizes*. Collapsing those
-into `extends` throws away exactly the structure traversal needs.
+Linking is not as simple as just "these two notes share something in common."
+Links instead belong to a taxonomy of types, where the type depends on the 
+nature of the relationship. As an example, `extends` means: "continues along the same line." 
+Real knowledge also *supports*, *contradicts*, *qualifies*, *exemplifies*, *generalizes*, 
+and *contextualizes*. Analyzing along and using these types is important to
+prevent collapse into one meaningless link type.
 
 ## 1. Two axes
 
-Choosing a link means answering **two questions at once** (Decision #11):
+Choosing a link means answering **two questions at once**:
 
 - **Anchoring — where does this note attach?** (the subsumption-theory triad)
   - *derivative*: this note is a concrete **instance** of the target's more general claim;
@@ -22,13 +23,11 @@ Choosing a link means answering **two questions at once** (Decision #11):
 - **Logical relation — what does this note *do* to the target?** supports it, contradicts it,
   qualifies it, exemplifies it, contextualizes it, continues it.
 
-The triad alone is too coarse to be the link label (three buckets is just a different
-monoculture — almost everything is "correlative"). So **the label is the logical relation**; the
-table below groups the relations by anchoring so both axes are visible when you pick one. In
-practice you will usually pick the logical relation first; the anchoring axis then works as a
-**guardrail** — it rules out a wrong choice (e.g. `contextualizes` for what is really a derivative
-instance-of relationship) rather than discriminating among plausible logical relations. The
-relation you choose must be consistent with *both* axes.
+The triad alone is too coarse to be the link label - it is just an initial framework
+to orient your thinking. Instead, **the logical relation is the link type**; the
+table below groups the relations by anchoring so both axes are visible when you pick one. 
+In practice, it is useful to first think along the anchoring axis, then refine your thinking
+down into a logical relation. The relation you choose must be consistent with *both* axes.
 
 ## 2. Relations and their inverses
 
@@ -45,8 +44,7 @@ label at the target so each note reads correctly on its own.
 G `generalizes` S. Write `exemplifies` at the instance, `generalizes` at the organizing concept.
 **⚠ These two words ARE each other's inverse — there is no `exemplified-by` or `generalized-by`.**
 This pair is the sole exception to the `-by` inverse convention that every correlative relation
-follows; the temptation to coin `exemplified-by` by analogy is a known trap. A kasten with **no**
-hierarchical links is flat — a health signal (§5).
+follows; the temptation to coin `exemplified-by` by analogy is a known trap.
 
 **Correlative (peer relations):**
 
@@ -65,8 +63,6 @@ hierarchical links is flat — a health signal (§5).
 |---|---|---|
 | `prerequisite` | `prerequisite-for` | the **dependency** — the target must be understood before this note makes sense |
 
-There is still **no "related"/"see-also" relation**: vague topical kinship is the job of
-structure notes ([structure-notes.md](structure-notes.md)), not a link.
 
 **⚠ Inverse, not the same label (the #1 materialization bug).** An asymmetric relation takes its
 **inverse** at the other end — `extends`↔`extended-by`, `supports`↔`supported-by`,
@@ -117,11 +113,9 @@ wrong in testing by reaching for `extended-by`):
 Note the inverse is `generalizes`↔`exemplifies`, **not** `extended-by` and **not** the same label
 twice.
 
-Worked example — the **mirror direction** (abstract → concrete), the one the sweep gets wrong most:
+Worked example — the **mirror direction** (abstract → concrete):
 you drafted the *instance* note first with `exemplifies [[the-abstraction]]`, and now the sweep
-visits the abstract note to materialize the inverse. The inverse is `generalizes` — the word that
-does **not** look like an inverse, which is exactly why the instinct to coin `exemplified-by` fires
-here:
+visits the abstract note to materialize the inverse. The inverse is `generalizes`:
 
 ```markdown
 # in selectivity-makes-larger-state-dimension-useful.md  (the concrete instance, drafted first)
@@ -132,10 +126,6 @@ here:
 - generalizes [[selectivity-makes-larger-state-dimension-useful]] — the compression bound is the
   higher-level principle that the state-dimension result instantiates.
 ```
-
-At the abstract note write `generalizes`, **never** `exemplified-by` (which does not exist) and
-**never** `exemplifies` again (the same-label bug). Whenever the edge you are completing is the
-hierarchical pair, stop and recall: one end says `exemplifies`, the other says `generalizes`.
 
 In batch ingestion this happens in the **bidirectionalization sweep** ([ingestion.md](ingestion.md)
 §2 step 4), after all the document's zettels exist; that step's four reconcile rules (inverse-not-
@@ -160,18 +150,17 @@ Every link (each end) must survive:
 
 **No link beats a forced link.** When no relation honestly fits but two claims feel connected,
 make no link. Their co-membership is a job for a **structure note**, which gardening creates from
-the kasten graph ([structure-notes.md](structure-notes.md)) — not a reason to force a typed link,
-and not something to record in the brain.
+the kasten graph ([structure-notes.md](structure-notes.md)) — not a reason to force a typed link.
 
 ## 5. Health signals (reported by the validity / health script; acted on by gardening)
 
-- **Relation diversity.** If `extends`/`extended-by` is more than ~half of all links, the kasten
+- **Relation diversity.** If one lin type is more than ~half of all links, the kasten
   is probably under-discriminating — re-audit (this is the monoculture alarm).
 - **Hierarchy present.** Near-zero `exemplifies`/`generalizes` means a flat kasten with no
   organizing concepts.
 - **Tension present.** Near-zero `qualifies`/`contradicts` means a suspiciously agreeable kasten;
   real bodies of knowledge contain limits and conflicts.
-- **`parallels` rate.** A rising `parallels` base rate signals lazy linking (design doc §7).
+- **`parallels` rate.** A rising `parallels` base rate signals lazy linking.
 
 ## 6. Traversal
 

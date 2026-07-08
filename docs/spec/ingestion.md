@@ -1,44 +1,35 @@
 # Spec — Ingestion, reading, search-before-create, task-time capture
 
-## 1. Reading process
+Ingestion refers to the full process of reading, interpreting, zettel-izing, and linking.
+Ingestion is the main driving force behind growing and enriching the kasten.  
 
-Reading a document — orient to a map, read region by region metabolizing each before advancing,
-navigating non-linearly (reconcile back, verify forward, re-read) when the material calls for it,
-then a recall sweep — is specified in its own file, [reading.md](reading.md). It produces the
-literature notes ([literature-notes.md](literature-notes.md)): faithful source notes plus the
-reader's own marked thinking. Large documents need no special windowing procedure; the same
-navigation handles them (reading.md §6).
+## 1. Two-pass ingestion
 
-**Invariant:** no zettel exists before its literature notes do — every zettel traces to a
-literature-note block ([zettels.md](zettels.md) §5–6). Pass 2 works *from* the literature notes
-(reading, analyzing, and exploring them) and **may re-enter the source** to reread, clarify, or
-search. Anything a source revisit turns up that becomes a zettel is first captured as a literature
-note (append-only, next block ID), so the provenance chain always holds.
-
-## 2. Two-pass ingestion
-
-**Pass 1 — literature notes (engaged reading).** Read the document per §1, producing the
+**Pass 1 — literature notes (engaged reading).** Read the document per [reading.md](reading.md), producing the
 literature file: faithful source notes covering the document's substance, plus your own marked
 reader notes (comments, questions, predictions, connections — [literature-notes.md](literature-notes.md)).
 No kasten searches, no linking, no zettel-selection judgment yet — read thoughtfully and cover
 what matters, not exhaustively.
 
 **Pass 2 — zettels (distilled + synthesized).** With the literature file in hand — *read and
-explore it*, and re-enter the source as needed to reread or clarify:
+explore it*, and re-enter the source as needed to reread or clarify. Also feel free to look at
+some existing zettels in the zettelkasten, as they could serve as a jumping-off-point for new zettels:
 
-1. **Harvest candidate claims and questions.** Read and explore the literature notes — both the
-   source notes and your own reader notes — and list the candidates worth keeping, judged for
-   **durability and richness** ("will this matter beyond this paper? does it add a thought, or
-   just compress a sentence?" — [zettels.md](zettels.md) §2). The candidates can be the author's
-   ideas or your own (a reader note's question, prediction, or connection is often the seed of
-   the richest zettels). Many literature notes yield no zettel; that is correct (the kasten is a
-   connection layer, not a coverage replacement). **Lead with the rich kinds:** before walking
-   the notes for distilled claims, ask "what is the interesting / non-obvious thing this document
-   lets me say?" — synthesis across several notes, abstractions future documents could attach to,
-   inferences the evidence supports, tensions, open questions. The non-distilled kinds are the
-   high-value output and take critical thinking and curiosity; hunt for them, don't stumble into
-   them. Apply the **relevance bar** ([zettels.md](zettels.md) §2): reject obvious/incidental
-   claims even when atomic, true, and sourced — they are noise.
+1. **Harvest candidate ideas/claims/questions.** Read and explore the literature notes — both the
+   source notes and your own reader notes. Since literature notes are anchored, it is easy and
+   useful to jump back into the source text if needed to clarify or deepen understanding. Also consider 
+   exploring relevant parts of the existing zettelkasten to see if any idea could manifest from the
+   relation to existing zettels. The goal in this stage is to find facts, ideas, insights, questions, etc. 
+   worth keeping and judged by **durability and richness** ("is this genuinely interesting? will this potentially 
+   matter beyond the scope of this document? does it add a thought, or just compress a sentence?"). 
+   See [zettels.md](zettels.md) for more information on zettel quality standards. Many literature notes 
+   yield no zettel; that is correct (the kasten is a connection layer, not a coverage replacement). 
+   **Lead with the rich kinds:** before walking the notes for distilled claims, ask "what is the 
+   interesting / non-obvious thing this document lets me say?" — synthesis across several notes, 
+   abstractions future documents could attach to, inferences the evidence supports, tensions, open 
+   questions. The non-distilled kinds are the high-value output and take critical thinking and curiosity; 
+   hunt for them, don't stumble into them. Apply the **relevance bar** ([zettels.md](zettels.md) §2): 
+   reject obvious/incidental claims even when atomic, true, and sourced — they are noise.
 
    **There is no quota — no minimum and no maximum.** The number of zettels follows the number of
    genuine insights, ideas, and questions the material raises: a rich document yields many, a thin
@@ -52,49 +43,38 @@ explore it*, and re-enter the source as needed to reread or clarify:
    train-time/inference-time asymmetry — qualifies); it does **not** mean everything the paper
    spends a section on (the training recipe — optimizer, warmup, dropout rate — is operational
    detail, correctly left in the literature notes). The test is "would this matter beyond this
-   paper?", not "how much space did the source give it?"
-2. **Draft the zettels.** For each surviving candidate, run search-before-create (§3); on
-   link / extend / create, write the zettel ([zettels.md](zettels.md) §6) with `## Sources`
-   into its literature blocks and its **forward-going** links — the relationships *this* note
-   asserts. **"Forward-going" means an edge *this* note introduces, regardless of which relation
-   label that edge carries** — the label follows the relationship, not the drafting direction, so
-   it is fine and often correct to write what is technically an *inverse* label here (a note you
-   are drafting can be `supported-by` or `qualified-by` an existing note when this note is the one
-   asserting the edge). Do **not** force every forward link into a canonical-direction label; pick
-   the label that is true, even if it is the inverse. (The sweep's skip-if-already-present rule in
-   step 4 keeps an inverse-labelled forward link from duplicating.)
-   Such links may target pre-existing zettels or others being created in the same
-   batch; same-batch zettels are first-class targets (this is what makes search-before-create
-   meaningful on the first document, when the kasten is otherwise empty). Order within the batch
-   does not affect link *completeness* — the sweep in step 4 supplies the other end — so process
-   candidates in whatever order reads naturally (roughly general-before-specific is easiest).
-3. **Link pass (the emphasis).** With drafts in hand, search each zettel for link targets
-   beyond the obvious: tag-overlap grep, title grep, and the neighborhoods of existing
-   **structure notes / hub zettels** — the kasten's own navigation layer is the cluster substrate
-   (not the brain; the brain does not track clusters). Budget ~10 candidate reads per zettel; on a
-   small early batch the whole pool is fair game. Add any
-   further forward links. For each link, pick the relation on **both axes** (anchoring +
-   logical relation, [links.md](links.md) §1) — do not default to `extends`; if most links are
-   coming out `extends`, you are under-discriminating (a `qualifies`, `supports`, `generalizes`,
-   or `exemplifies` is usually more accurate). Every link must pass the §4 quality bar in
-   [links.md](links.md); *no link beats a forced link.*
-4. **Bidirectionalization sweep.** Now that all of this document's zettels exist, walk every
-   forward link written in steps 2–3 and **materialize its inverse** at the target note's
-   `## Links` ([links.md](links.md) §1–2), justified from the target's side. This is a distinct
-   sweep, run after drafting — not interleaved — precisely because when you draft zettel B you
-   usually cannot yet append to a target A that is also being created this batch. **Procedure:
-   first build the complete forward-link table** (every `source → relation → target` triple across
-   all the document's zettels), *then* reconcile inverses from that table — do not append while
-   still reading/writing other zettels, or you will be appending against partially-updated files
-   and lose track of edges.
+   paper?" and "how central is this idea to the source?", not "how much space did the source give it?"
 
-   Four rules make this the step most prone to silent bugs survivable (each is a validity-script
-   check — see the run that motivated them):
+2. **Draft the zettels.** For each rough candidate, you now refine and draft the main zettel content.
+   Before going any further, you need to ensure that none of these proposed zettels are duplicates or
+   redundant with existing notes - throw out any such candidates. Next, elaborate from a rough, short idea 
+   to a full zettel body. This is where you enrich the idea and also the final point at which you can
+   dispose of the candidate before it becomes a permanent, uneditable note. In addition to filling the body,
+   you can also fill the frontmatter and the `## Sources` section with the the responsible literature blocks. 
+   The frontmatter includes zettel tags, which follow the covention outlined in [concepts.md](concepts.md) and
+   requires the maintenance of concepts.md. After this point, the new zettel markdowns 
+   (with descriptive filenames) should exist, with only the links section still being unpopulated. 
+
+3. **Link pass (the emphasis).** The almost finalized zettels now exist, but they are not yet
+   integrated with the existing zettelkasten. This stage is responsible for finding and materializing
+   the links between each new zettel and the existing zettels (as well as the other new zettels in the batch). 
+   See [links.md](links.md) for comprehensive linking conventions and quality standards. Quality 
+   standards are very important, and you should prioritize no link over a low-quality link every time. 
+   Some links may be obvious (for example, if the new zettel was inspired by an exising zettel to begin with),
+   but others will require more extensive search and reasoning. To make this process efficient, it can be useful 
+   to use the many avaliable query/navigation tools: zettel content grep, descriptive filenames, tags, and 
+   structure notes. These techniques are espeically important for larger zettelkastens.
+
+   Links in the zettelkasten are bidirectional. So, for every outgoing link you make, immediately 
+   materialize the inverse link in the target zettel. This includes adding justifcation. It is 
+   important that all new zettels exist (from step 2) before performing this linking pass so that
+   you don't run into this issue: when you draft zettel B you usually cannot yet append to a target A 
+   that is also being created this batch. Some other tips:
    - **Use the inverse label, never the same label.** For an asymmetric relation, the other end
      takes the *inverse* (`extends`→`extended-by`, `contextualizes`→`contextualized-by`,
      `exemplifies`→`generalizes`). Writing `extended-by` at *both* ends — or `contextualizes` at
      both ends — is the single most common sweep bug. Only `contradicts` and `parallels` are
-     symmetric (same label both ends, [links.md](links.md) §2).
+     symmetric (same label both ends)
    - **Append the inverse only if it is not already present.** If the target already carries the
      correct inverse as its own forward link, the edge is complete — do not add a duplicate.
    - **One relationship per pair.** Each unordered pair of zettels carries at most one
@@ -104,63 +84,19 @@ explore it*, and re-enter the source as needed to reread or clarify:
      `extended-by` but it should be `generalizes`), fix it at *both* notes and **delete the stale
      line** — a left-over old label is exactly the dup-relation bug above.
 
-   After the sweep, validity rule 4 (every link present at both ends with the correct inverse, one
-   relationship per pair) holds. Watch the hierarchical pair: the inverse of `exemplifies` is
-   `generalizes`, not `exemplified-by` ([links.md](links.md) §2).
-5. **Bookkeeping.** Append any new aliases encountered to `concepts.md`; set the literature
-   file's `status: distilled`; append an ingestion entry to the session log (documents, zettels
-   created with their `kind:`, search-before-create decisions, rejected candidates with reasons,
-   surprises). **Do not record cluster observations in the brain** — clustering is a deterministic
-   kasten-graph concern owned by gardening ([gardening.md](gardening.md)). The only structure-note
-   touch ingestion may make is appending a **candidate line** (a plain `- candidate: <slug> — …`
+5. **Bookkeeping.** The main edits are done. The ingestion process does not handle maintenance of
+   structure notes (that responsibility belongs to the gardening process), but you can still provide
+   suggestions if you feel a new zettel belongs to an existing structure note. This power is not
+   to be overused, but you can simply append a a **candidate line** (a plain `- candidate: <slug> — …`
    bullet, **never a `[[wikilink]]`**) to an existing MOC's `## Candidates (unreviewed)` section
-   ([structure-notes.md](structure-notes.md)); it never creates or curates one.
-6. **Commit.** Run the validator ([validity-script.md](validity-script.md)); it must pass. Then
-   **commit the kasten** as a single `ingest: <doc-slug> (+…)` commit
-   ([versioning.md](versioning.md)). An ingest that fails the validator is repaired before commit,
-   so every committed state is valid.
+   ([structure-notes.md](structure-notes.md)); it never creates or curates one. The gardening phase
+   will then review these and potentially factor them into the decisions made. 
 
-## 3. Search-before-create (Decision #10)
-
-Before creating **any** new zettel:
-
-1. **Canonicalize.** Extract the candidate's 2–5 concepts; map each through `concepts.md`
-   (canonical names *and* aliases). A genuinely new concept → run concept search-before-create
-   first ([concepts.md](concepts.md)).
-2. **Title grep.** Grep `kasten/zettels/` filenames for each canonical term and its aliases.
-3. **Tag grep.** Grep zettel frontmatter for the canonical tags; collect every zettel sharing
-   ≥1 tag, ranked by overlap count.
-4. **Decide** (read the top ≤10 candidates fully, then choose explicitly):
-   - **link** — distinct claim, related: create new zettel with typed bidirectional link(s);
-   - **extend** — same territory, new angle: create new zettel with `extends`;
-   - **merge** — same claim, different phrasing: do *not* create; if the new phrasing is
-     superior, log it for gardening to act on;
-   - **create** — genuinely unconnected (rare after the first documents): create unlinked (the
-     orphan audit is the safety net).
-
-   Record the decision and a one-line rationale in the session log — every dedup judgment
-   auditable.
-
-Escalation (Decision #7/#10): if the validity script's near-duplicate candidates (or a gardening
-audit) show grep-based search-before-create is missing semantically-same / lexically-different
-duplicates, the disposable embedding index gets built.
-
-## 4. Task-time capture (Decision #6)
-
-During knowledge tasks, insights ("eurekas") are **never written directly into the kasten** —
-that write-only, no-search, no-dedup path is exactly what rots wikis. They are appended to
-`brain/inbox.md`:
-
-```markdown
----
-type: brain-inbox
----
-
-- 2026-06-12 | candidate claim: ssm state size bounds recall the way kv-cache size does | context: answering Q3, comparing mamba-study to attention paper
-```
-
-The **consolidation pass** ([brain.md](brain.md)) drains the inbox: each item goes through full
-search-before-create at a calm moment and becomes a zettel, a tier-2 brain note (if
-agent-centric), or is discarded with a logged reason. The inbox is append-only between
-consolidations; consolidation removes processed items. (Matches Luhmann: fleeting notes
-captured immediately, processed into permanent notes later.)
+   The other part of bookeeping is to ensure that the zettelkasten still meets spec after all the
+   additions. Run the validity script, which does a comprehensive check of adherence to many
+   rules/conventions. The script will give feedback if there are any critical issues, and you must then
+   fix address those issues as per the spec. The validator must pass before moving on to the last step.
+  
+6. **Commit.** Commit the updated kasten as a single `ingest: <doc-slug> (+…)` commit
+   ([versioning.md](versioning.md)). It is critical that every kasten committed has
+   passed the validity script. 

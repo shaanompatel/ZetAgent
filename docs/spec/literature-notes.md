@@ -3,8 +3,10 @@
 One file per ingested document: `kasten/literature/<doc-slug>.md`, where `<doc-slug>` matches
 the corpus filename minus extension. Literature notes are the agent's **engaged reading** of the
 document — a mix of faithful, source-anchored capture and the reader's own marked thinking. The
-faithful captures are the first link of the provenance chain; the whole layer is what pass 2
-reads, explores, and distills from (pass 2 may also re-enter the source — [ingestion.md](ingestion.md)).
+faithful captures are the first link of the provenance chain; the zettel creation pass later
+uses the literature notes as resource for creating zettels (zettel creation may still also
+re-enter the source) - see [ingestion.md](ingestion.md) for more details on the full 
+reading-to-zettels workflow. 
 
 ## 1. Active reading, not transcription
 
@@ -34,10 +36,10 @@ Two kinds of line, always visibly distinct:
 **Coverage, not exhaustiveness.** Cover the document's substance — the important ideas across the
 *whole* document, not just the opening pages or the exciting parts. But coverage means *not
 missing what matters*, not *transcribing everything*: skip the obvious and the incidental,
-capture what an engaged reader would actually note and react to. Because pass 2 may re-enter the
-source ([ingestion.md](ingestion.md)), a missed idea is recoverable — so pass 1 does **not** have
-to be exhaustive to protect downstream work; it has to be *thoughtful*. (Selection of what
-becomes a *zettel* is still pass 2's job — but pass 1 is already a reading mind at work, not a
+capture what an engaged reader would actually note and react to. Because the zettel creation phase 
+may re-enter the source ([ingestion.md](ingestion.md)), a missed idea is recoverable — so notes do 
+**not** have to be exhaustive to protect downstream work; it has to be *thoughtful*. (Selection of what
+becomes a *zettel* is a later task — but this pass is already a reading mind at work, not a
 scanner.)
 
 ## 2. File format
@@ -103,4 +105,4 @@ Allowed **here only**, sparingly, as markdown blockquotes — and only when the 
 itself matters (a definition, a coined term, a precisely-hedged claim). A quote is a kind of
 source note (it reports the document verbatim); it is never a substitute for restating in the
 agent's words, and is distinct from a `> <tag>:` reader aside, which is the agent's own voice.
-Quotes never appear in zettels, structure notes, or the brain.
+Quotes never appear in zettels or structure notes.

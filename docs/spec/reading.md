@@ -1,19 +1,19 @@
 # Spec — Reading a document
 
-Reading is the act of *understanding* a document, not scanning it. It is the first half of
+Reading is the act of deeply *understanding* a document, not scanning it. It is the first half of
 ingestion ([ingestion.md](ingestion.md)): its product is the literature notes
 ([literature-notes.md](literature-notes.md)) — faithful source notes plus the reader's own marked
 thoughts — and good, engaged reading requires more than one look. This file specifies *how a
 document is read*; literature-notes.md owns the resulting artifact, and ingestion.md owns the
 two-pass flow that reading feeds.
 
-This is a spec for the *approach*, not a script of tool calls. It describes what good reading is;
-the mechanics of carrying it out are distilled into the plugin later (ROADMAP M7).
+This is a spec for the *approach*, not a rigid mechanical workflow. It describes what good reading is;
+
 
 ## 1. Reading is navigation, not a scan
 
 A document is a space you move through with intent, not a tape you play start to finish. Reading
-is usually linear, and linear progress is fine — most documents are written to be read in order.
+is often linear, and linear progress is fine — most documents are written to be read in order.
 But understanding the material naturally pulls a reader off the line:
 
 - **back**, to reconcile a new claim with something read earlier;
@@ -34,12 +34,14 @@ prevent.
 Begin with a **skim** that builds a *map* of the document: its regions, its main claims, its
 shape (abstract, intro, the core mechanism, results, limitations, and so on). Read the
 structure-bearing parts — abstract, headings, figure and table captions, conclusion — and not yet
-the body in depth. No notes yet beyond a skeleton; the goal is orientation.
+the body in depth. Also get a very high level understanding of the content. No notes yet beyond 
+a skeleton; the goal is orientation.
 
 Orientation is what *makes* the non-linear moves of §1 possible. You cannot jump back to reconcile
 against a claim you haven't located, or jump forward to where a question resolves, unless you
 already know the document has such a region. The map is the navigation surface for everything that
-follows.
+follows. And with the high level understanding already caputured in the skim, the subsequent reading 
+pass can focus on deeper understanding. 
 
 ## 3. Metabolize before advancing
 
@@ -84,10 +86,3 @@ Reading's own bar is understanding and meaningful coverage, not page-count compl
 transcription. Whether a *load-bearing* region was worth a durable claim is considered downstream,
 at zettel time (the coverage prompt in [ingestion.md](ingestion.md) §2) — reading does not also
 carry a separate coverage ledger.
-
-## 6. Large documents
-
-A document too large to hold in context at once is read the same way: skim to a map, then read
-region by region against it. The only difference is that working region-by-region is now
-*necessary* rather than optional — there is no whole-document-in-one-look shortcut to fall back on.
-The method of §§1–5 is unchanged; no separate windowing procedure is needed.

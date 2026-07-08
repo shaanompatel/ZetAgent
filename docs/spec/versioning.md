@@ -1,8 +1,9 @@
 # Spec — Kasten versioning (git)
 
-The kasten is a **git repository**, committed at every stage that changes it. Each ingestion is a
-commit; each gardening pass is a commit. The git history is the kasten's audit trail — every
-zettel, link, and concept-tag change is attributable to the ingest or garden that made it, and any
+The kasten is a **git repository**, committed at every stage that changes it. Create a repo 
+when the kasten is initialized and use it consistently to document the kasten's lifetime.
+Each ingestion is a commit; each gardening pass is a commit. The git history is the kasten's audit trail 
+— every zettel, link, and concept-tag change is attributable to the ingest or garden that made it, and any
 stage is diffable and revertible.
 
 This is the substrate the gardener leans on (see [gardening.md](gardening.md)): gardening reads the
@@ -11,8 +12,7 @@ diff since the last garden to scope its work, instead of re-scanning the whole k
 ## What is versioned
 
 The whole kasten working tree — `kasten/zettels/`, `kasten/literature/`, `kasten/structure/`, and
-`kasten/concepts.md`. A `brain/`, when present, shares the same repo (it is agent state too).
-`corpus/` stays **gitignored** (read-only sources, possibly large/copyrighted — CLAUDE.md).
+`kasten/concepts.md`. `corpus/` stays **gitignored** (read-only sources, possibly large/copyrighted — CLAUDE.md).
 
 ## Commit discipline
 

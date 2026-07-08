@@ -17,11 +17,11 @@ The spec is split into focused files (this is the index). Read in order on first
 | [spec/reading.md](spec/reading.md) | **How a document is read** — navigation not scan; orient → metabolize-before-advance → recall sweep; large docs |
 | [spec/ingestion.md](spec/ingestion.md) | Two-pass ingestion; search-before-create; task-time capture (reading lives in reading.md) |
 | [spec/structure-notes.md](spec/structure-notes.md) | Lazy MOCs; gardening-owned; non-wikilink candidate proposals |
-| [spec/brain.md](spec/brain.md) | Primary-brain tiers, consolidation, inbox |
-| [spec/gardening.md](spec/gardening.md) | **The M4 upkeep pass** — validity/linking/concepts/structure-notes; diff-driven; kasten-only |
+| [spec/gardening.md](spec/gardening.md) | **The upkeep pass** — validity/linking/concepts/structure-notes; diff-driven;|
 
 ## Version history
-
+- **v0.14** (2026-07-08) — Major manual cleanup of spec, CLAUDE.md and ROADMAP.md
+- **v0.13** (2026-07-02) — Removed all mentions of the agent brain.
 - **v0.12** (2026-06-30) — **The M4 gardening spec proper** + the git-versioning substrate it rests
   on. (1) New `versioning.md`: the **kasten is a git repository**, committed once per ingest (after
   the validator passes — every committed state is valid) and once per gardening pass (tagged
@@ -158,10 +158,7 @@ The spec is split into focused files (this is the index). Read in order on first
 
 The kasten is the sole home of world-knowledge, as a network of **atomic claims** (zettels)
 in the agent's own words, each tracing through **literature notes** to a **document span**.
-Compounding value lives in the **links** between zettels, not the zettels themselves, so the
-hard disciplines all protect link and claim quality: every link is typed, justified, and
-written at both ends; every new note is preceded by a search of what already exists; every
-zettel must stand on its own and say something worth linking to. The primary **brain** holds
-only agent-centric meta-knowledge (focus, observations, reasoning exhaust); any world-claim
-that lands there is promoted into a zettel. Everything is plain markdown, Obsidian-compatible,
-debuggable by reading files.
+Compounding value lives in zettels and the **links** between zettels. Artifacts like **structure notes** 
+and **tags** help keep the zettelkasten scalable and maintainable at scale (this is a system that should be 
+able to scale to tens of thousands of notes). Scaling a Zettelkasten while maintaining navigability and 
+interpretability requires a consistent, organized standard, which this doc details.   
