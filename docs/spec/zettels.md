@@ -244,5 +244,10 @@ The filename is a **complete declarative assertion**, subject + predicate:
   zettel linked to this one, never an edit. This keeps claims stable link targets.
 - The **`## Links` section is (mostly) append-only**: it grows as later notes link in (bidirectional
   linking writes the inverse here). Appending a link line is not a claim edit. 
-- The **sole exception** is gardening (merge of confirmed duplicates, correction of a broken
-  link, fixing an invalid tag). Gardening is the one sanctioned editor of existing zettels.
+- The **`concepts:` tag list may be appended to by the mint-time backfill sweep** ([concepts.md](concepts.md)):
+  when an ingesting agent mints a new concept, it retags qualifying existing zettels with that
+  concept immediately, rather than leaving the kasten under-tagged until the next garden. Like a
+  link append, this is additive metadata, not a claim edit.
+- **Beyond these two append-only cases, the sole exception is gardening** (merge of confirmed
+  duplicates, correction of a broken link, fixing an invalid tag). Gardening is the one sanctioned
+  editor of a zettel's claim.
