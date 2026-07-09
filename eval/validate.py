@@ -139,12 +139,14 @@ def parse_zettel(path: Path) -> Zettel:
     links, sources, blockquotes = [], [], []
     has_sources = False
     section = None
+    last_link = None
     for offset, line in enumerate(body.splitlines()):
         lineno = start + offset
         stripped = line.strip()
         if stripped.startswith('## '):
             heading = stripped[3:].strip().lower()
             section = heading
+            last_link = None
             if heading == 'sources':
                 has_sources = True
             continue
@@ -153,11 +155,21 @@ def parse_zettel(path: Path) -> Zettel:
         if section == 'links' and stripped.startswith('-'):
             m = LINK_RE.match(stripped)
             if m:
-                links.append(LinkLine(m.group(1), m.group(2).strip(),
-                                      (m.group(3) or '').strip(), lineno))
-            elif '[[' in stripped:
-                tm = WIKILINK_RE.search(stripped)
-                links.append(LinkLine('', tm.group(1).strip() if tm else '', '', lineno))
+                last_link = LinkLine(m.group(1), m.group(2).strip(),
+                                      (m.group(3) or '').strip(), lineno)
+                links.append(last_link)
+            else:
+                last_link = None
+                if '[[' in stripped:
+                    tm = WIKILINK_RE.search(stripped)
+                    links.append(LinkLine('', tm.group(1).strip() if tm else '', '', lineno))
+        elif section == 'links' and not stripped:
+            last_link = None
+        elif section == 'links' and last_link is not None:
+            # soft-wrapped continuation of the previous bullet's justification —
+            # markdown line-wraps are cosmetic, not a new entry, so fold the text
+            # back in rather than silently dropping it (see validate.py history).
+            last_link.justification = (last_link.justification + ' ' + stripped).strip()
         if section == 'sources':
             for doc, bid in SRC_RE.findall(line):
                 sources.append(SourceRef(doc.strip(), bid.strip(), lineno))
