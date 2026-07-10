@@ -244,6 +244,8 @@ Globally, once per run:
   (structure → zettel); reverse lookup is a backlinks query, not a stored edge. This keeps
   zettels pure content and keeps gardening the sole writer of the map.
 - **Rejection log.** Gardening keeps a lightweight record of rejected candidates (slug, target
-  note, reason). Its purpose is the candidate-pressure signal, not accountability.
+  note, reason). Its purpose is the candidate-pressure signal, not accountability. Like the
+  garden log itself ([versioning.md](versioning.md)), this lives in the garden commit message —
+  no separate log file — so a future garden can grep prior commit messages for a theme.
 - **Hierarchy is lazy too.** A top-level index of structure notes is itself a structure note,
   created only when the count of hubs (~10+) makes it earn the opening test.
