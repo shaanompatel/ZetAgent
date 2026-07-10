@@ -98,6 +98,11 @@ taxonomy; the point is that the aside is visibly *yours*, not the document's.
   inference recorded during reading). Assigned in **creation order**: a note added in a later
   reading pass takes the next unused number, so IDs may read non-monotonically against document
   order. That is correct; **never renumber** (renumbering breaks inbound zettel links).
+- **One physical line per note.** Unlike a zettel's `## Links` justifications (which may
+  soft-wrap across lines), a source or reader note here — anchor and block ID included — must sit
+  on a single physical line. The validity script checks each line independently and won't see an
+  anchor or block ID that wrapped onto a continuation line. Keep individual notes short rather
+  than wrapping them.
 
 ## 4. Quotes
 
