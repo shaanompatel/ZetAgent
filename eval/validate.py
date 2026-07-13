@@ -169,7 +169,11 @@ def parse_zettel(path: Path) -> Zettel:
             # soft-wrapped continuation of the previous bullet's justification —
             # markdown line-wraps are cosmetic, not a new entry, so fold the text
             # back in rather than silently dropping it (see validate.py history).
-            last_link.justification = (last_link.justification + ' ' + stripped).strip()
+            # A dash that wrapped onto this line (the whole "— text" moved down,
+            # not just an overflow of already-started prose) is punctuation, not
+            # content — strip it so it doesn't get preserved as literal justification text.
+            cont = re.sub(r'^[—–-]\s*', '', stripped) if not last_link.justification else stripped
+            last_link.justification = (last_link.justification + ' ' + cont).strip()
         if section == 'sources':
             for doc, bid in SRC_RE.findall(line):
                 sources.append(SourceRef(doc.strip(), bid.strip(), lineno))
