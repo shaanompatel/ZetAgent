@@ -18,6 +18,7 @@ The spec is split into focused files (this is the index). Read in order on first
 | [spec/ingestion.md](spec/ingestion.md) | Two-pass ingestion: harvest → draft → link → bookkeeping → commit (reading lives in reading.md) |
 | [spec/structure-notes.md](spec/structure-notes.md) | Lazy MOCs; gardening-owned; non-wikilink candidate proposals |
 | [spec/gardening.md](spec/gardening.md) | **The upkeep pass** — validity/linking/concepts/structure-notes; diff-driven |
+| [spec/brainstorming.md](spec/brainstorming.md) | **Using the kasten** — brainstorming for open-ended tasks; read-only; rounds of orient → enter → walk, then write; the brainstorm document and its three tests |
 
 ## Version history
 - **v0.15** (2026-07-08) — Consistency pass after the v0.14 cleanup. Two rule changes:

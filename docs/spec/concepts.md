@@ -1,7 +1,11 @@
 # Spec — Concept vocabulary
 
 `kasten/concepts.md` is the canonical vocabulary for tagging zettels. Every concept tag on every
-zettel must exist in this file. The vocabulary serves two purposes:
+zettel must exist in this file **at the moment the tag is written** — not added retroactively
+later in the same ingestion, and not merely planned for a future pass. If a needed concept isn't
+in the file yet, mint it (see below) and add the entry *before or as part of* tagging the zettel
+with it; do not defer concepts.md maintenance to a batch pass at the end of ingestion. The
+vocabulary serves two purposes:
 
 - **Searchability.** Tags are grep-able: pulling the `X` pile is a plain-text search, used for
   retrieval, dedup checks, and cluster detection. A concept earns its place by being something
@@ -42,7 +46,10 @@ One entry per concept, alphabetical:
 
 This is the deliberate asymmetry with structure notes. Structure notes are expensive and
 gardening-only; concepts are cheap enough that **ingestion may mint and tag directly**, because
-tagging must happen at zettel-writing time and a missing concept blocks it. The balancing
+tagging must happen at zettel-writing time and a missing concept blocks it. In practice this
+means: the moment you need a tag that doesn't yet exist, you stop and add it to `concepts.md`
+right then, so the entry exists before (or in the same edit as) the zettel that carries it —
+concepts.md is never a to-do list to reconcile once ingestion is otherwise finished. The balancing
 controls:
 
 - Minting carries the justification burden below — cheap in the moment, expensive forever.

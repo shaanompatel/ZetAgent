@@ -51,8 +51,10 @@ some existing zettels in the zettelkasten, as they could serve as a jumping-off-
    to a full zettel body. This is where you enrich the idea and also the final point at which you can
    dispose of the candidate before it becomes a permanent, uneditable note. In addition to filling the body,
    you can also fill the frontmatter and the `## Sources` section with the responsible literature blocks. 
-   The frontmatter includes zettel tags, which follow the convention outlined in [concepts.md](concepts.md) and
-   requires the maintenance of concepts.md. After this point, the new zettel markdowns 
+   The frontmatter includes zettel tags, which follow the convention outlined in [concepts.md](concepts.md). Any tag used
+   must already be a canonical entry in `concepts.md` at the moment you write it onto the zettel —
+   mint missing concepts inline, as part of drafting this zettel, rather than deferring
+   concepts.md updates to a later pass. After this point, the new zettel markdowns 
    (with descriptive filenames) should exist, with only the links section still being unpopulated. 
 
 3. **Link pass (the emphasis).** The almost finalized zettels now exist, but they are not yet

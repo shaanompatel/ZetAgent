@@ -91,3 +91,6 @@ structure notes for more info on this.
 - **Mint a structure note from an ingesting agent's in-the-moment view** — hub topics are
   identified by *gardening* from the graph after the fact (a single rich document may still warrant
   one; what is barred is the ingesting agent asserting it, not single-document origin).
+- **Feel inclined to make changes** Do not force any edits that aren't 100% justified. Especially 
+  with structure notes and concept list work, it is good to be conservative (especially when the 
+  zettelkasten is small).
